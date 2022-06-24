@@ -12,7 +12,8 @@ const SignIn = () => {
       title="Sign In"
       text="Enter your phone number to verify your account"
     >
-      <View style={{ display: "flex", height:  }}>
+      // check height
+      <View style={{ display: "flex", height: "auto" }}>
         <PhoneInput
           style={styles.phoneInput}
           onChangeText={changeNumber}
