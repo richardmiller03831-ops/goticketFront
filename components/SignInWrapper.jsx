@@ -13,21 +13,21 @@ const SignInWrapper = ({ title, text, children }) => {
 
 const styles = StyleSheet.create({
   container: {
-    paddingHorizontal: "15px",
-    paddingVertical: "60px",
+    paddingHorizontal: 15,
+    paddingVertical: 60,
   },
   title: {
     textAlign: "center",
-    fontSize: "20px",
-    marginBottom: "16px",
+    fontSize: 20,
+    marginBottom: 16,
     fontWeight: "bold",
     color: "#5B5B5B",
   },
   topText: {
     textAlign: "center",
     color: "#5B5B5B",
-    fontSize: "14px",
-    marginBottom: "27px",
+    fontSize: 14,
+    marginBottom: 27,
   },
 });
 

@@ -1,24 +1,25 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import SignInWrapper from "../components/SignInWrapper";
 import PhoneInput from "react-native-phone-input";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import AuthSkipButton from "../components/AuthSkipButton";
+import { useNavigation } from "@react-navigation/native";
 
 const SignIn = () => {
-  const [number, changeNumber] = useState("");
-  const ref = useRef();
+  const [number, setNumber] = useState("");
+
+  const navigation = useNavigation();
 
   return (
     <SignInWrapper
       title="Sign In"
       text="Enter your phone number to verify your account"
     >
-      // check height
-      <View style={{ display: "flex", height: "auto" }}>
+      <View style={{ display: "flex", height: "100%" }}>
         <PhoneInput
           style={styles.phoneInput}
-          onChangeText={changeNumber}
+          onChangeText={setNumber}
           value={number}
-          ref={ref}
           keyboardType="numeric"
         />
         <Text style={styles.agreementText}>
@@ -26,14 +27,17 @@ const SignIn = () => {
         </Text>
         <Text style={styles.agreementText}>Terms of Use & Privacy Policy</Text>
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity style={styles.continueButton}>
+          <TouchableOpacity
+            style={styles.continueButton}
+            onPress={() => {
+              navigation.navigate("SignInConfirm");
+            }}
+          >
             <Text style={[styles.buttonText, styles.continueText]}>
               Continue
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.skipButton}>
-            <Text style={[styles.buttonText, styles.skipText]}>Skip</Text>
-          </TouchableOpacity>
+          <AuthSkipButton />
         </View>
       </View>
     </SignInWrapper>
@@ -42,26 +46,18 @@ const SignIn = () => {
 
 const styles = StyleSheet.create({
   phoneInput: {
-    marginBottom: "27px",
+    marginBottom: 27,
     marginHorizontal: "auto",
   },
   agreementText: { textAlign: "center" },
   buttonsContainer: { flex: 1, marginTop: "auto" },
-  buttonText: { textTransform: "uppercase" },
   continueText: { color: "#FFFFFF" },
-  skipText: { color: "#000000" },
+  buttonText: { textTransform: "uppercase" },
   continueButton: {
-    color: "#FFFFFF",
     backgroundColor: "#000000",
-    marginBottom: "11px",
+    marginBottom: 11,
     alignItems: "center",
-    paddingVertical: "20px",
-  },
-  skipButton: {
-    color: "#4F4F4F",
-    backgroundColor: "#C4C4C4",
-    paddingVertical: "20px",
-    alignItems: "center",
+    paddingVertical: 20,
   },
 });
 
