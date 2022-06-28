@@ -3,12 +3,13 @@ import SignInWrapper from "../components/SignInWrapper";
 import PhoneInput from "react-native-phone-input";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import AuthSkipButton from "../components/AuthSkipButton";
-import { useNavigation } from "@react-navigation/native";
 
-const SignIn = () => {
-  const [number, setNumber] = useState("");
+const SignIn = ({ handleGetCode }) => {
+  const [phoneNumber, setPhoneNumber] = useState("");
 
-  const navigation = useNavigation();
+  const getCode = () => {
+    handleGetCode(phoneNumber);
+  };
 
   return (
     <SignInWrapper
@@ -18,8 +19,7 @@ const SignIn = () => {
       <View style={{ display: "flex", height: "100%" }}>
         <PhoneInput
           style={styles.phoneInput}
-          onChangeText={setNumber}
-          value={number}
+          onChangePhoneNumber={setPhoneNumber}
           keyboardType="numeric"
         />
         <Text style={styles.agreementText}>
@@ -27,12 +27,7 @@ const SignIn = () => {
         </Text>
         <Text style={styles.agreementText}>Terms of Use & Privacy Policy</Text>
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity
-            style={styles.continueButton}
-            onPress={() => {
-              navigation.navigate("SignInConfirm");
-            }}
-          >
+          <TouchableOpacity style={styles.continueButton} onPress={getCode}>
             <Text style={[styles.buttonText, styles.continueText]}>
               Continue
             </Text>

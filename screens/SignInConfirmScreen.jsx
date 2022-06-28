@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import SignInWrapper from "../components/SignInWrapper";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import AuthSkipButton from "../components/AuthSkipButton";
@@ -10,36 +10,48 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 import { useNavigation } from "@react-navigation/native";
+import getMinutesAndSeconds from "../helpers/getMinutesAndSeconds";
 
 const CELL_COUNT = 4;
+const SECONDS_TO_RESEND_CODE = 60;
 
-const SignInConfirmScreen = () => {
+const SignInConfirmScreen = ({
+  handleConfirm,
+  phoneNumber,
+  handleResendCode,
+}) => {
   const [code, setCode] = useState("");
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
     setValue: setCode,
   });
-  const [reverseTimeout, setReverseTimeout] = useState(59);
+  const [reversedTimeout, setReversedTimeout] = useState(
+    SECONDS_TO_RESEND_CODE
+  );
 
   useEffect(() => {
-    if (reverseTimeout === 0) return;
+    if (reversedTimeout === 0) return;
 
     const t = setTimeout(() => {
-      setReverseTimeout((prev) => --prev);
+      setReversedTimeout((prev) => --prev);
     }, 1000);
 
     return () => {
       clearTimeout(t);
     };
-  }, [reverseTimeout]);
+  }, [reversedTimeout]);
+
+  const confirm = () => {
+    handleConfirm(code);
+  };
 
   const navigation = useNavigation();
 
   return (
     <SignInWrapper
       title="Enter Code"
-      text="Check your SMS messages. We’ve sent you code at +44 20 7234 3456"
+      text={`Check your SMS messages. We’ve sent you code at ${phoneNumber}`}
     >
       <View style={{ display: "flex", height: "100%" }}>
         <View style={{ alignItems: "center", marginBottom: 32 }}>
@@ -66,15 +78,12 @@ const SignInConfirmScreen = () => {
         </View>
         <Text style={styles.centeredText}>Don’t you receive any code?</Text>
         <Text style={styles.centeredText}>
-          Send again in 00:{reverseTimeout}
+          {reversedTimeout
+            ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
+            : "Send again"}
         </Text>
         <View style={styles.buttonsContainer}>
-          <TouchableOpacity
-            style={styles.continueButton}
-            onPress={() => {
-              navigation.navigate("SignInProfile");
-            }}
-          >
+          <TouchableOpacity style={styles.continueButton} onPress={confirm}>
             <Text style={[styles.buttonText, styles.continueText]}>
               Continue
             </Text>
