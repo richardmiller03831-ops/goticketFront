@@ -1,10 +1,6 @@
 import { useNavigation } from "@react-navigation/native";
-import { useEffect } from "react";
 import Toast from "react-native-toast-message";
-import {
-  PhoneNumberUtil,
-  PhoneNumberFormat as PNF,
-} from "google-libphonenumber";
+import { PhoneNumberUtil } from "google-libphonenumber";
 
 const libphonenumber = PhoneNumberUtil.getInstance();
 
