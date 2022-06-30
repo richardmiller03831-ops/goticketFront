@@ -5,18 +5,33 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import NetInfo from "@react-native-community/netinfo";
 import { useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
+import ErrorBoundary from "react-native-error-boundary";
+
+import {
+  useFonts,
+  Roboto_400Regular,
+  Roboto_500Medium,
+  Roboto_700Bold,
+} from "@expo-google-fonts/roboto";
 
 import NoInternetConnection from "./components/NoInternetConnection";
 import GlobalLoader from "./components/GlobalLoader";
 import SignInContainer from "./containers/SignInContainer";
 import SignInConfirmContainer from "./containers/SignInConfirmContainer";
 import SignUpProfileContainer from "./containers/SignUpProfileContainer";
+import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
+import HomeScreen from "./screens/HomeScreen";
 // import { StateProvider } from "./globalState";
 
 const Stack = createNativeStackNavigator();
 
 const App = () => {
   const [connected, setConnected] = useState(null);
+  const [fontsLoaded] = useFonts({
+    Roboto_400Regular,
+    Roboto_500Medium,
+    Roboto_700Bold,
+  });
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
@@ -31,7 +46,7 @@ const App = () => {
   const theme = DefaultTheme;
   theme.colors.background = "#ffffff";
 
-  if (connected === null) {
+  if (connected === null || !fontsLoaded) {
     return <GlobalLoader />;
   }
 
@@ -54,36 +69,33 @@ const App = () => {
   // };
 
   return (
-    <SafeAreaProvider>
-      {/* <StateProvider initialState={initialState} reducer={reducer}> */}
-      <NavigationContainer theme={theme}>
-        <Stack.Navigator initialRouteName="SignIn">
-          {/* <Stack.Screen
-          name="Home"
-          component={HomeScreen}
-          options={{ title: "Home" }}
-        /> */}
-          <Stack.Screen
-            name="SignIn"
-            component={SignInContainer}
-            options={{ title: "Sign in" }}
-          />
-          <Stack.Screen
-            name="SignInConfirm"
-            component={SignInConfirmContainer}
-            options={{ title: "Sign in confirm" }}
-          />
-          <Stack.Screen
-            name="SignInProfile"
-            component={SignUpProfileContainer}
-            options={{ title: "Sign in personal info" }}
-          />
-        </Stack.Navigator>
-        <StatusBar styles="auto" />
-      </NavigationContainer>
-      {/* </StateProvider> */}
-      <Toast />
-    </SafeAreaProvider>
+    <ErrorBoundary FallbackComponent={ErrorBoundaryContent}>
+      <SafeAreaProvider>
+        {/* <StateProvider initialState={initialState} reducer={reducer}> */}
+        <NavigationContainer theme={theme}>
+          <Stack.Navigator
+            screenOptions={{
+              headerShown: false,
+            }}
+            initialRouteName="Home"
+          >
+            <Stack.Screen name="Home" component={HomeScreen} />
+            <Stack.Screen name="SignIn" component={SignInContainer} />
+            <Stack.Screen
+              name="SignInConfirm"
+              component={SignInConfirmContainer}
+            />
+            <Stack.Screen
+              name="SignInProfile"
+              component={SignUpProfileContainer}
+            />
+          </Stack.Navigator>
+          <StatusBar styles="auto" />
+        </NavigationContainer>
+        {/* </StateProvider> */}
+        <Toast />
+      </SafeAreaProvider>
+    </ErrorBoundary>
   );
 };
 

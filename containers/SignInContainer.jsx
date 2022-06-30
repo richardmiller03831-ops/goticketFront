@@ -1,5 +1,12 @@
 import { useNavigation } from "@react-navigation/native";
+import { useEffect } from "react";
 import Toast from "react-native-toast-message";
+import {
+  PhoneNumberUtil,
+  PhoneNumberFormat as PNF,
+} from "google-libphonenumber";
+
+const libphonenumber = PhoneNumberUtil.getInstance();
 
 import useQuery from "../hooks/useQuery";
 import SignIn from "../screens/SignInScreen";
@@ -9,21 +16,27 @@ const SignInContainer = () => {
   const navigation = useNavigation();
 
   const handleGetCode = async (phoneNumber) => {
-    try {
-      const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
+    const parsedPhoneNumber = libphonenumber.parseAndKeepRawInput(phoneNumber);
+    const isValidNumber = libphonenumber.isValidNumber(parsedPhoneNumber);
 
-      if (ok) {
-        Toast.show({
-          type: "success",
-          text1: "Hello",
-          text2: "This is some something 👋",
-        });
-
-        navigation.navigate("SignInConfirm", { phoneNumber });
-      }
-    } catch (error) {
-      console.log("error", error);
+    if (!isValidNumber) {
+      return Toast.show({
+        type: "error",
+        text1: "Number is not valid",
+      });
     }
+
+    const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
+
+    if (!ok) {
+      Toast.show({
+        type: "error",
+        text1: message,
+      });
+      return;
+    }
+
+    navigation.navigate("SignInConfirm", { phoneNumber });
   };
 
   return <SignIn handleGetCode={handleGetCode} />;

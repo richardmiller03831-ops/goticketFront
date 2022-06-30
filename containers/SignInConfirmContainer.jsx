@@ -1,5 +1,7 @@
 import { useNavigation } from "@react-navigation/native";
 import { useEffect } from "react";
+import Toast from "react-native-toast-message";
+
 import useQuery from "../hooks/useQuery";
 import SignInConfirmScreen from "../screens/SignInConfirmScreen";
 import { auth } from "../server";
@@ -16,18 +18,19 @@ const SignInConfirmContainer = ({ route }) => {
   }, [phoneNumber]);
 
   const handleConfirm = async (code) => {
-    const { ok, data, message } = await useQuery(auth.login(code));
+    const { ok, data, message } = await useQuery(auth.signIn(code));
 
-    if (ok) {
-      navigation.navigate("SignInProfile");
+    if (!ok) {
+      Toast.show({ type: "error", text1: message });
     }
+    navigation.navigate("SignInProfile");
   };
 
   const handleResendCode = async () => {
     const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
 
-    if (ok) {
-      console.log("ok");
+    if (!ok) {
+      Toast.show({ type: "error", text1: message });
     }
   };
 
@@ -35,6 +38,7 @@ const SignInConfirmContainer = ({ route }) => {
     <SignInConfirmScreen
       handleConfirm={handleConfirm}
       phoneNumber={phoneNumber}
+      handleResendCode={handleResendCode}
     />
   );
 };

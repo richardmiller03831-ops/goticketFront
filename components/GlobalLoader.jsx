@@ -3,7 +3,7 @@ import { ActivityIndicator, StyleSheet, View } from "react-native";
 
 const GlobalLoader = () => (
   <View style={styles.container}>
-    <ActivityIndicator size="large" color="#636366" />
+    <ActivityIndicator color="#636366" />
   </View>
 );
 

@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import SignInWrapper from "../components/SignInWrapper";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import AuthSkipButton from "../components/AuthSkipButton";
+import AuthWrapper from "../components/AuthWrapper";
+import { StyleSheet, Text, View } from "react-native";
 
 import {
   CodeField,
@@ -9,7 +8,7 @@ import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
-import { useNavigation } from "@react-navigation/native";
+
 import getMinutesAndSeconds from "../helpers/getMinutesAndSeconds";
 
 const CELL_COUNT = 4;
@@ -22,7 +21,7 @@ const SignInConfirmScreen = ({
 }) => {
   const [code, setCode] = useState("");
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT });
-  const [props, getCellOnLayoutHandler] = useClearByFocusCell({
+  const [codeFieldProps, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
     setValue: setCode,
   });
@@ -46,19 +45,18 @@ const SignInConfirmScreen = ({
     handleConfirm(code);
   };
 
-  const navigation = useNavigation();
-
   return (
-    <SignInWrapper
+    <AuthWrapper
       title="Enter Code"
       text={`Check your SMS messages. We’ve sent you code at ${phoneNumber}`}
+      onContinueClick={handleConfirm}
     >
       <View style={{ display: "flex", height: "100%" }}>
         <View style={{ alignItems: "center", marginBottom: 32 }}>
           <View style={{ width: 220 }}>
             <CodeField
+              {...codeFieldProps}
               ref={ref}
-              {...props}
               value={code}
               onChangeText={setCode}
               cellCount={CELL_COUNT}
@@ -77,21 +75,16 @@ const SignInConfirmScreen = ({
           </View>
         </View>
         <Text style={styles.centeredText}>Don’t you receive any code?</Text>
-        <Text style={styles.centeredText}>
+        <Text
+          style={styles.centeredText}
+          onPress={() => (reversedTimeout ? null : handleResendCode())}
+        >
           {reversedTimeout
             ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
             : "Send again"}
         </Text>
-        <View style={styles.buttonsContainer}>
-          <TouchableOpacity style={styles.continueButton} onPress={confirm}>
-            <Text style={[styles.buttonText, styles.continueText]}>
-              Continue
-            </Text>
-          </TouchableOpacity>
-          <AuthSkipButton />
-        </View>
       </View>
-    </SignInWrapper>
+    </AuthWrapper>
   );
 };
 

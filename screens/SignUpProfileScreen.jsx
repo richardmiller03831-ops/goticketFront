@@ -1,19 +1,10 @@
 import { useState } from "react";
-import SignInWrapper from "../components/SignInWrapper";
-import {
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
-import AuthSkipButton from "../components/AuthSkipButton";
-import { useNavigation } from "@react-navigation/native";
-import { Picker } from "@react-native-picker/picker";
+import AuthWrapper from "../components/AuthWrapper";
+import { ScrollView, StyleSheet, View } from "react-native";
 import AppInput from "../components/AppInput";
 import AppPicker from "../components/AppPicker";
 
-const SignIn = () => {
+const SignUpProfileScreen = ({ handleSignUp }) => {
   const [name, setName] = useState("");
   const [surname, setSurname] = useState("");
   const [email, setEmail] = useState("");
@@ -28,13 +19,16 @@ const SignIn = () => {
     { label: "Female", value: "female" },
   ];
 
-  const navigation = useNavigation();
+  const signUp = () => {
+    handleSignUp(name, surname, email, birtday, idCode, instagram, selectedSex);
+  };
 
   return (
     <ScrollView>
-      <SignInWrapper
+      <AuthWrapper
         title="Personal Info"
         text="Please provide the information to finish you profile creation"
+        onContinueClick={signUp}
       >
         <View style={{ display: "flex", height: "100%" }}>
           <AppInput label="Name*" onChangeText={setName} value={name} />
@@ -60,21 +54,8 @@ const SignIn = () => {
             selectedValue={selectedSex}
             onValueChange={setSelectedSex}
           />
-          <View style={styles.buttonsContainer}>
-            <TouchableOpacity
-              style={styles.continueButton}
-              onPress={() => {
-                navigation.navigate("Home");
-              }}
-            >
-              <Text style={[styles.buttonText, styles.continueText]}>
-                Continue
-              </Text>
-            </TouchableOpacity>
-            <AuthSkipButton />
-          </View>
         </View>
-      </SignInWrapper>
+      </AuthWrapper>
     </ScrollView>
   );
 };
@@ -96,4 +77,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SignIn;
+export default SignUpProfileScreen;
