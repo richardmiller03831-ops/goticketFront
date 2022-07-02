@@ -2,6 +2,15 @@ import React, { useState } from "react";
 import { View, Text, TextInput, StyleSheet, Platform } from "react-native";
 
 const AppInput = (props) => {
+  const {
+    label,
+    value,
+    onChangeText,
+    textAlignVertical = "top",
+    styleInput,
+    styleLabel,
+    styleWrap,
+  } = props;
   const [focused, setFocused] = useState(false);
 
   return (
@@ -9,6 +18,7 @@ const AppInput = (props) => {
       style={[
         styles.formControl,
         focused ? styles.focusedInputColor : styles.inputColor,
+        styleWrap,
       ]}
     >
       <Text
@@ -17,9 +27,10 @@ const AppInput = (props) => {
           styles.endLabel,
           styles.basic,
           focused ? styles.focusedInputColor : styles.inputColor,
+          styleLabel,
         ]}
       >
-        {props.label}
+        {label}
       </Text>
       <TextInput
         onFocus={() => {
@@ -28,12 +39,13 @@ const AppInput = (props) => {
         onBlur={() => {
           setFocused(false);
         }}
-        textAlignVertical="top"
-        onChangeText={props.onChangeText}
-        value={props.value}
+        textAlignVertical={textAlignVertical}
+        onChangeText={onChangeText}
+        value={value}
         style={[
           styles.input,
           focused ? styles.focusedInputColor : styles.inputColor,
+          styleInput,
         ]}
       />
     </View>

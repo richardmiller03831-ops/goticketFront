@@ -22,6 +22,8 @@ import SignUpProfileContainer from "./containers/SignUpProfileContainer";
 import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
 import HomeScreen from "./screens/HomeScreen";
 import ProfileScreen from "./screens/Profile/ProfileScreen";
+import ProfileEdit from "./screens/Profile/ProfileEdit";
+import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
 // import { StateProvider } from "./globalState";
 
 const Stack = createNativeStackNavigator();
@@ -78,9 +80,14 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName="Profile"
+            initialRouteName="FollowingOrganizersList"
           >
             <Stack.Screen name="Profile" component={ProfileScreen} />
+            <Stack.Screen
+              name="FollowingOrganizersList"
+              component={FollowingOrganizersList}
+            />
+            <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
             <Stack.Screen name="Home" component={HomeScreen} />
             <Stack.Screen name="SignIn" component={SignInContainer} />
             <Stack.Screen

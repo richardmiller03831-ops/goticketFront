@@ -12,6 +12,7 @@ import userIMG from "../../assets/User.png";
 import notificationsIMG from "../../assets/notifications.png";
 import LogOut from "../../components/Profile/LogOut";
 import ParamsContainer from "../../containers/ParamsContainer";
+import { Avatar } from "../../components/Profile/Avatar";
 
 const ProfileScreen = () => {
   return (
@@ -27,10 +28,7 @@ const ProfileScreen = () => {
         </View>
         <View style={styles.container}>
           <View style={styles.containerHeading}>
-            <View style={styles.imageWrap}>
-              <Image style={styles.image} source={userIMG} />
-            </View>
-            <Text style={styles.name}>John Ivanov</Text>
+            <Avatar name="John Ivanov" img={userIMG} />
             <View style={styles.infoWrap}>
               <View style={styles.infoContent}>
                 <Text style={styles.infoCount}>45</Text>
@@ -79,23 +77,6 @@ const styles = StyleSheet.create({
     backgroundColor: "rgba(49, 52, 63, 0.05)",
     height: 150,
     paddingHorizontal: 27,
-  },
-  imageWrap: {
-    width: 84.55,
-    height: 84.55,
-    marginBottom: 10,
-  },
-  image: {
-    width: "auto",
-    height: "100%",
-  },
-  name: {
-    fontFamily: "Roboto",
-    fontStyle: "normal",
-    fontWeight: "700",
-    fontSize: 28,
-    lineHeight: 33,
-    color: "#5B5B5B",
   },
 
   infoWrap: {

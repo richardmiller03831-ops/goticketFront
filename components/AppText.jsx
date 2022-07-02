@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Text } from "react-native";
 
-const AppText = ({ weight, children }) => {
+const AppText = ({ weight, children, style }) => {
   const fontFamily = {
     400: "Roboto_400Regular",
     500: "Roboto_500Medium",
@@ -12,7 +12,7 @@ const AppText = ({ weight, children }) => {
     fontFamily: fontFamily[weight || 400],
   }));
 
-  return <Text style={componentStyle}>{children}</Text>;
+  return <Text style={[componentStyle, style]}>{children}</Text>;
 };
 
 export default AppText;

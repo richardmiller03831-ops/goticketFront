@@ -2,6 +2,7 @@ import { StyleSheet, TextInput, TouchableOpacity } from "react-native";
 import { Text, View } from "react-native";
 
 import AuthSkipButton from "./AuthSkipButton";
+import { NextButton } from "./NextButton";
 
 const AuthWrapper = ({ title, text, onContinueClick, children }) => {
   return (
@@ -13,14 +14,7 @@ const AuthWrapper = ({ title, text, onContinueClick, children }) => {
         {children}
         <View style={styles.buttonsContainer}>
           <View>
-            <TouchableOpacity
-              style={styles.continueButton}
-              onPress={onContinueClick}
-            >
-              <Text style={[styles.buttonText, styles.continueText]}>
-                Continue
-              </Text>
-            </TouchableOpacity>
+            <NextButton onPress={onContinueClick} />
             <AuthSkipButton />
           </View>
         </View>
@@ -50,14 +44,6 @@ const styles = StyleSheet.create({
   buttonsContainer: {
     flex: 1,
     justifyContent: "center",
-  },
-  continueText: { color: "#FFFFFF" },
-  buttonText: { textTransform: "uppercase" },
-  continueButton: {
-    backgroundColor: "#000000",
-    marginBottom: 11,
-    alignItems: "center",
-    paddingVertical: 20,
   },
 });
 
