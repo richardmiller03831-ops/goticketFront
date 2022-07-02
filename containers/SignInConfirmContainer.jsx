@@ -28,7 +28,11 @@ const SignInConfirmContainer = ({ route }) => {
       return;
     }
 
-    await AsyncStorage.setItem("accessToken", data.token);
+    if (data?.token) {
+      await AsyncStorage.setItem("accessToken", data.token).catch((err) =>
+        console.log("Sign in confirm AsyncStorage error", err)
+      );
+    }
 
     navigation.navigate("SignInProfile");
   };

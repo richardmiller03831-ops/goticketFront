@@ -3,31 +3,56 @@ import Toast from "react-native-toast-message";
 import useQuery from "../hooks/useQuery";
 import { auth } from "../server";
 import { useNavigation } from "@react-navigation/native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const SignUpProfileContainer = (
-  name,
-  surname,
-  phone,
-  email,
-  bithdate,
-  IDcode,
-  instagram
-) => {
-  const handleSignUp = async (phoneNumber) => {
-    const parsedPhoneNumber = libphonenumber.parseAndKeepRawInput(phoneNumber);
-    const isValidNumber = libphonenumber.isValidNumber(parsedPhoneNumber);
+import isValid from "../helpers/isValid";
 
-    const navigation = useNavigation();
+const SignUpProfileContainer = () => {
+  const phoneNumber = route.params?.phoneNumber;
 
-    if (!isValidNumber) {
-      return Toast.show({
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    if (!phoneNumber) {
+      navigation.navigate("SignIn");
+    }
+  }, [phoneNumber]);
+
+  const handleSignUp = async (
+    name,
+    surname,
+    email,
+    birthday,
+    IDcode,
+    instagram,
+    sex
+  ) => {
+    if (!name || !surname) {
+      Toast.show({
         type: "error",
-        text1: "Number is not valid",
+        text1: "Name and surname is required",
+      });
+      return;
+    }
+
+    if (email && !isValid.email(email)) {
+      Toast.show({
+        type: "error",
+        text1: "Write correct email",
       });
     }
 
     const { ok, data, message } = await useQuery(
-      auth.signUp(name, surname, phone, email, bithdate, IDcode, instagram)
+      auth.signUp(
+        name,
+        surname,
+        phoneNumber,
+        email,
+        birthday,
+        IDcode,
+        instagram,
+        sex
+      )
     );
 
     if (!ok) {
@@ -37,6 +62,8 @@ const SignUpProfileContainer = (
       });
       return;
     }
+
+    await AsyncStorage.setItem("accessToken", data.token);
 
     navigation.navigate("Home");
   };

@@ -8,7 +8,7 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
   const [name, setName] = useState("");
   const [surname, setSurname] = useState("");
   const [email, setEmail] = useState("");
-  const [birtday, setBirthday] = useState("");
+  const [birthday, setBirthday] = useState("");
   const [idCode, setIdCode] = useState("");
   const [instagram, setInstagram] = useState("");
   const [selectedSex, setSelectedSex] = useState("selectSex");
@@ -20,7 +20,15 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
   ];
 
   const signUp = () => {
-    handleSignUp(name, surname, email, birtday, idCode, instagram, selectedSex);
+    handleSignUp(
+      name,
+      surname,
+      email,
+      birthday,
+      idCode,
+      instagram,
+      selectedSex
+    );
   };
 
   return (
@@ -33,7 +41,11 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
         <AppInput label="Name*" onChangeText={setName} value={name} />
         <AppInput label="Surname*" onChangeText={setSurname} value={surname} />
         <AppInput label="Email" onChangeText={setEmail} value={email} />
-        <AppInput label="Birthday" onChangeText={setBirthday} value={birtday} />
+        <AppInput
+          label="Birthday"
+          onChangeText={setBirthday}
+          value={birthday}
+        />
         <AppInput label="ID code" onChangeText={setIdCode} value={idCode} />
         <AppInput
           label="Instagram"

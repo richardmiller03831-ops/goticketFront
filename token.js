@@ -4,4 +4,4 @@ const setToken = (newToken) => (token = newToken);
 
 const getToken = () => token;
 
-export default { setToken, getToken };
+export { setToken, getToken };
