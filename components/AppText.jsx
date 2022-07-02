@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { StyleSheet, Text } from "react-native";
+import { Text } from "react-native";
 
 const AppText = ({ weight, children }) => {
   const fontFamily = {

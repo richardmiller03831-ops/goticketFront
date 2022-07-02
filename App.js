@@ -21,6 +21,7 @@ import SignInConfirmContainer from "./containers/SignInConfirmContainer";
 import SignUpProfileContainer from "./containers/SignUpProfileContainer";
 import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
 import HomeScreen from "./screens/HomeScreen";
+import ProfileScreen from "./screens/Profile/ProfileScreen";
 // import { StateProvider } from "./globalState";
 
 const Stack = createNativeStackNavigator();
@@ -79,16 +80,22 @@ const App = () => {
             }}
             initialRouteName="Home"
           >
-            <Stack.Screen name="Home" component={HomeScreen} />
-            <Stack.Screen name="SignIn" component={SignInContainer} />
-            <Stack.Screen
-              name="SignInConfirm"
-              component={SignInConfirmContainer}
-            />
-            <Stack.Screen
-              name="SignInProfile"
-              component={SignUpProfileContainer}
-            />
+            {/*Profile*/}
+            <Stack.Screen name="Profile" component={ProfileScreen} />
+
+            {/*<Stack.Screen name="Home" component={HomeScreen} />*/}
+            {/*<Stack.Screen name="SignIn" component={SignInContainer} />*/}
+            {/*<Stack.Screen*/}
+            {/*  name="SignInConfirm"*/}
+            {/*  component={SignInConfirmContainer}*/}
+            {/*/>*/}
+            {/*<Stack.Screen*/}
+            {/*  name="SignInProfile"*/}
+            {/*  component={SignUpProfileContainer}*/}
+            {/*/>*/}
+
+
+
           </Stack.Navigator>
           <StatusBar styles="auto" />
         </NavigationContainer>

@@ -1,0 +1,102 @@
+import React from "react";
+import { StyleSheet, Text, View } from "react-native";
+import Params from "../components/Profile/Params";
+
+const ParamsContainer = () => {
+  const onBankAccounts = () => {
+    alert("Bank accounts");
+  };
+
+  const onFollowingOrganizers = () => {
+    alert("onFollowingOrganizers");
+  };
+
+  const onEventHistory = () => {
+    alert("Event history");
+  };
+
+  const onSelectedEvents = () => {
+    alert("Selected Events");
+  };
+
+  const onPrimaryCity = () => {
+    alert("Primary city");
+  };
+
+  const onEditPersonalInfo = () => {
+    alert("Edit personal info");
+  };
+
+  const onLanguage = () => {
+    alert("Language");
+  };
+
+  const onManageNotifications = () => {
+    alert("Manage notifications");
+  };
+
+  const onSupport = () => {
+    alert("onSupport");
+  };
+
+  const onAboutApp = () => {
+    alert("onAboutApp");
+  };
+
+  return (
+    <View>
+      <Text style={styles.paramsTitle}>Profile</Text>
+      <Params text={"Bank accounts"} isArrow onPress={onBankAccounts} />
+      <Params
+        text={"Following organizers"}
+        onPress={onFollowingOrganizers}
+        contentWithRights={"45"}
+      />
+      <Params text={"Event history"} onPress={onEventHistory} isArrow />
+      <Params
+        text={"Selected Events"}
+        onPress={onSelectedEvents}
+        contentWithRights={"16"}
+      />
+
+      <Text style={[styles.paramsTitle, { marginTop: "19px" }]}>Settings</Text>
+      <Params
+        text={"Primary city"}
+        onPress={onPrimaryCity}
+        contentWithRights={"Kharkiv"}
+      />
+      <Params
+        text={"Edit personal info"}
+        onPress={onEditPersonalInfo}
+        isArrow
+      />
+      <Params
+        text={"Language"}
+        onPress={onLanguage}
+        contentWithRights={"English"}
+      />
+      <Params
+        text={"Manage notifications"}
+        onPress={onManageNotifications}
+        contentWithRights={"English"}
+      />
+
+      <Text style={styles.paramsTitle}>Support</Text>
+      <Params text={"Support"} onPress={onSupport} isArrow />
+      <Params text={"About app"} onPress={onAboutApp} isArrow />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  paramsTitle: {
+    marginTop: "35px",
+    fontFamily: "Roboto",
+    fontWeight: 700,
+    fontSize: "16px",
+    lineHeight: "19px",
+    color: "#5B5B5B",
+  },
+});
+
+export default ParamsContainer;
