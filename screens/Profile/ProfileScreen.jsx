@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Image,
   Pressable,
@@ -12,8 +12,16 @@ import userIMG from "../../assets/User.png";
 import notificationsIMG from "../../assets/notifications.png";
 import LogOut from "../../components/Profile/LogOut";
 import ParamsContainer from "../../containers/ParamsContainer";
+import { user } from "../../server";
 
 const ProfileScreen = () => {
+  useEffect(() => {
+    (async () => {
+      const res = await user.getUserProfile();
+      console.log("USER", res);
+    })();
+  }, []);
+
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>

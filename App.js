@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
@@ -24,15 +25,38 @@ import HomeScreen from "./screens/HomeScreen";
 import ProfileScreen from "./screens/Profile/ProfileScreen";
 // import { StateProvider } from "./globalState";
 
+import { setToken } from "./token";
+
 const Stack = createNativeStackNavigator();
 
 const App = () => {
   const [connected, setConnected] = useState(null);
+  const [hasToken, setHasToken] = useState(null);
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
     Roboto_700Bold,
   });
+
+  useEffect(() => {
+    (async () => {
+      await AsyncStorage.setItem(
+        "accessToken",
+        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjU2NzgxMTA5LCJleHAiOjE2NTczODU5MDl9.wo5pY0dHDx08pkODKh2CwKQDdQBD4pP7uakLiKB6fAQ"
+      );
+      const token = await AsyncStorage.getItem("accessToken").catch((err) =>
+        console.log("App AsyncStorage error", err)
+      );
+      console.log("TOKEN", token);
+      if (token) {
+        setToken(token);
+        setHasToken(true);
+        return;
+      }
+
+      setHasToken(false);
+    })();
+  }, []);
 
   useEffect(() => {
     const unsubscribe = NetInfo.addEventListener((state) => {
@@ -47,7 +71,7 @@ const App = () => {
   const theme = DefaultTheme;
   theme.colors.background = "#ffffff";
 
-  if (connected === null || !fontsLoaded) {
+  if (connected === null || !fontsLoaded || hasToken === null) {
     return <GlobalLoader />;
   }
 
@@ -78,7 +102,7 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName="Profile"
+            initialRouteName={hasToken ? "Profile" : "SignIn"}
           >
             <Stack.Screen name="Profile" component={ProfileScreen} />
             <Stack.Screen name="Home" component={HomeScreen} />
