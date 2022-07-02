@@ -8,6 +8,7 @@ const Params = ({
   isArrow = false,
   onPress,
 }) => {
+  console.log("contentWithRights", typeof contentWithRights);
   return (
     <View style={styles.container}>
       <Pressable style={styles.paramsButton} onPress={onPress}>
@@ -15,9 +16,13 @@ const Params = ({
         {isArrow ? (
           <Image style={{ width: "8px", height: "10px" }} source={rightArrow} />
         ) : null}
-        {contentWithRights && (
-          <View style={styles.contentWithRights}> {contentWithRights} </View>
-        )}
+        {contentWithRights ? (
+          typeof contentWithRights === "string" ? (
+            <Text style={styles.contentWithRights}>{contentWithRights}</Text>
+          ) : (
+            <View> {contentWithRights} </View>
+          )
+        ) : null}
       </Pressable>
     </View>
   );

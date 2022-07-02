@@ -80,7 +80,7 @@ const styles = StyleSheet.create({
   image: {
     width: "auto",
     height: "100%",
-    background: "#C4C4C4",
+    backgroundColor: "#C4C4C4",
   },
   name: {
     width: "max-content",
