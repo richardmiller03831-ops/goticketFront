@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     paddingVertical: 20,
     borderRadius: 4,
-    elevation: 3,
     borderColor: "none",
   },
   text: {
