@@ -1,6 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Params from "../components/Profile/Params";
+import { SwitchButton } from "../components/SwitchButton";
 
 const ParamsContainer = () => {
   const onBankAccounts = () => {
@@ -59,7 +60,7 @@ const ParamsContainer = () => {
         contentWithRights={"16"}
       />
 
-      <Text style={[styles.paramsTitle, { marginTop: "19px" }]}>Settings</Text>
+      <Text style={[styles.paramsTitle, { marginTop: 19 }]}>Settings</Text>
       <Params
         text={"Primary city"}
         onPress={onPrimaryCity}
@@ -77,10 +78,9 @@ const ParamsContainer = () => {
       />
       <Params
         text={"Manage notifications"}
-        onPress={onManageNotifications}
-        contentWithRights={"English"}
+        onPress={() => false}
+        contentWithRights={<SwitchButton />}
       />
-
       <Text style={styles.paramsTitle}>Support</Text>
       <Params text={"Support"} onPress={onSupport} isArrow />
       <Params text={"About app"} onPress={onAboutApp} isArrow />
@@ -90,11 +90,11 @@ const ParamsContainer = () => {
 
 const styles = StyleSheet.create({
   paramsTitle: {
-    marginTop: "35px",
     fontFamily: "Roboto",
-    fontWeight: 700,
-    fontSize: "16px",
-    lineHeight: "19px",
+    fontWeight: "700",
+    marginTop: 35,
+    fontSize: 16,
+    lineHeight: 19,
     color: "#5B5B5B",
   },
 });

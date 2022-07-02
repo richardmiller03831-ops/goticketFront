@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import rightArrow from "../../assets/rightArrow.svg";
+import rightArrow from "../../assets/rightArrow.png";
 
 const Params = ({
   text,
@@ -8,19 +8,19 @@ const Params = ({
   isArrow = false,
   onPress,
 }) => {
-  console.log("contentWithRights", typeof contentWithRights);
+  console.log(" typeof contentWithRights", typeof contentWithRights);
   return (
     <View style={styles.container}>
       <Pressable style={styles.paramsButton} onPress={onPress}>
         <Text style={styles.paramsText}>{text}</Text>
         {isArrow ? (
-          <Image style={{ width: "8px", height: "10px" }} source={rightArrow} />
+          <Image style={{ width: 8, height: 10 }} source={rightArrow} />
         ) : null}
         {contentWithRights ? (
           typeof contentWithRights === "string" ? (
             <Text style={styles.contentWithRights}>{contentWithRights}</Text>
           ) : (
-            <View> {contentWithRights} </View>
+            contentWithRights
           )
         ) : null}
       </Pressable>
@@ -37,23 +37,23 @@ const styles = StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingVertical: "10px",
+    paddingVertical: 10,
     borderBottomWidth: 1,
     borderColor: "#E4E4E4",
     alignItems: "center",
   },
   paramsText: {
     fontFamily: "Roboto",
-    fontWeight: 400,
-    fontSize: "12px",
-    lineHeight: "24px",
-    letterSpacing: "0.2px",
+    fontWeight: "400",
+    fontSize: 12,
+    lineHeight: 24,
+    letterSpacing: 0.2,
     color: "#828282",
   },
   contentWithRights: {
-    fontWeight: 500,
-    fontSize: "14px",
-    lineHeight: "16px",
+    fontWeight: "500",
+    fontSize: 14,
+    lineHeight: 16,
     color: "#5B5B5B",
   },
 });
