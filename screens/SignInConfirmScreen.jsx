@@ -49,41 +49,42 @@ const SignInConfirmScreen = ({
     <AuthWrapper
       title="Enter Code"
       text={`Check your SMS messages. We’ve sent you code at ${phoneNumber}`}
-      onContinueClick={handleConfirm}
+      onContinueClick={confirm}
     >
-      <View style={{ display: "flex", height: "100%" }}>
-        <View style={{ alignItems: "center", marginBottom: 32 }}>
-          <View style={{ width: 220 }}>
-            <CodeField
-              {...codeFieldProps}
-              ref={ref}
-              value={code}
-              onChangeText={setCode}
-              cellCount={CELL_COUNT}
-              keyboardType="number-pad"
-              textContentType="oneTimeCode"
-              renderCell={({ index, symbol, isFocused }) => (
-                <Text
-                  key={index}
-                  style={[styles.cell, isFocused && styles.focusCell]}
-                  onLayout={getCellOnLayoutHandler(index)}
-                >
-                  {symbol || (isFocused ? <Cursor /> : null)}
-                </Text>
-              )}
-            />
-          </View>
+      <View style={{ alignItems: "center", marginBottom: 32 }}>
+        <View style={{ width: 220 }}>
+          <CodeField
+            {...codeFieldProps}
+            ref={ref}
+            value={code}
+            onChangeText={(text, value) => {
+              console.log("onChangeText codeField", text, value);
+              setCode(text);
+            }}
+            cellCount={CELL_COUNT}
+            keyboardType="number-pad"
+            textContentType="oneTimeCode"
+            renderCell={({ index, symbol, isFocused }) => (
+              <Text
+                key={index}
+                style={[styles.cell, isFocused && styles.focusCell]}
+                onLayout={getCellOnLayoutHandler(index)}
+              >
+                {symbol || (isFocused ? <Cursor /> : null)}
+              </Text>
+            )}
+          />
         </View>
-        <Text style={styles.centeredText}>Don’t you receive any code?</Text>
-        <Text
-          style={styles.centeredText}
-          onPress={() => (reversedTimeout ? null : handleResendCode())}
-        >
-          {reversedTimeout
-            ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
-            : "Send again"}
-        </Text>
       </View>
+      <Text style={styles.centeredText}>Don’t you receive any code?</Text>
+      <Text
+        style={styles.centeredText}
+        onPress={() => (reversedTimeout ? null : handleResendCode())}
+      >
+        {reversedTimeout
+          ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
+          : "Send again"}
+      </Text>
     </AuthWrapper>
   );
 };

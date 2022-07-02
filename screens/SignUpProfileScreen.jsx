@@ -30,31 +30,21 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
         text="Please provide the information to finish you profile creation"
         onContinueClick={signUp}
       >
-        <View style={{ display: "flex", height: "100%" }}>
-          <AppInput label="Name*" onChangeText={setName} value={name} />
-          <AppInput
-            label="Surname*"
-            onChangeText={setSurname}
-            value={surname}
-          />
-          <AppInput label="Email" onChangeText={setEmail} value={email} />
-          <AppInput
-            label="Birthday"
-            onChangeText={setBirthday}
-            value={birtday}
-          />
-          <AppInput label="ID code" onChangeText={setIdCode} value={idCode} />
-          <AppInput
-            label="Instagram"
-            onChangeText={setInstagram}
-            value={instagram}
-          />
-          <AppPicker
-            items={sexItems}
-            selectedValue={selectedSex}
-            onValueChange={setSelectedSex}
-          />
-        </View>
+        <AppInput label="Name*" onChangeText={setName} value={name} />
+        <AppInput label="Surname*" onChangeText={setSurname} value={surname} />
+        <AppInput label="Email" onChangeText={setEmail} value={email} />
+        <AppInput label="Birthday" onChangeText={setBirthday} value={birtday} />
+        <AppInput label="ID code" onChangeText={setIdCode} value={idCode} />
+        <AppInput
+          label="Instagram"
+          onChangeText={setInstagram}
+          value={instagram}
+        />
+        <AppPicker
+          items={sexItems}
+          selectedValue={selectedSex}
+          onValueChange={setSelectedSex}
+        />
       </AuthWrapper>
     </ScrollView>
   );

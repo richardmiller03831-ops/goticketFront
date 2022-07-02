@@ -78,24 +78,19 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName="Home"
+            initialRouteName="Profile"
           >
-            {/*Profile*/}
             <Stack.Screen name="Profile" component={ProfileScreen} />
-
-            {/*<Stack.Screen name="Home" component={HomeScreen} />*/}
-            {/*<Stack.Screen name="SignIn" component={SignInContainer} />*/}
-            {/*<Stack.Screen*/}
-            {/*  name="SignInConfirm"*/}
-            {/*  component={SignInConfirmContainer}*/}
-            {/*/>*/}
-            {/*<Stack.Screen*/}
-            {/*  name="SignInProfile"*/}
-            {/*  component={SignUpProfileContainer}*/}
-            {/*/>*/}
-
-
-
+            <Stack.Screen name="Home" component={HomeScreen} />
+            <Stack.Screen name="SignIn" component={SignInContainer} />
+            <Stack.Screen
+              name="SignInConfirm"
+              component={SignInConfirmContainer}
+            />
+            <Stack.Screen
+              name="SignInProfile"
+              component={SignUpProfileContainer}
+            />
           </Stack.Navigator>
           <StatusBar styles="auto" />
         </NavigationContainer>

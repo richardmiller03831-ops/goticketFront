@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import { useEffect } from "react";
 import Toast from "react-native-toast-message";
@@ -7,7 +8,7 @@ import SignInConfirmScreen from "../screens/SignInConfirmScreen";
 import { auth } from "../server";
 
 const SignInConfirmContainer = ({ route }) => {
-  const { phoneNumber } = route.params;
+  const phoneNumber = route.params?.phoneNumber;
 
   const navigation = useNavigation();
 
@@ -18,11 +19,17 @@ const SignInConfirmContainer = ({ route }) => {
   }, [phoneNumber]);
 
   const handleConfirm = async (code) => {
-    const { ok, data, message } = await useQuery(auth.signIn(code));
+    const { ok, data, message } = await useQuery(
+      auth.signIn(phoneNumber, Number(code))
+    );
 
     if (!ok) {
       Toast.show({ type: "error", text1: message });
+      return;
     }
+
+    await AsyncStorage.setItem("accessToken", data.token);
+
     navigation.navigate("SignInProfile");
   };
 
