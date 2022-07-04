@@ -1,9 +1,13 @@
+import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
+import AppText from "../components/AppText";
 import Params from "../components/Profile/Params";
 import { SwitchButton } from "../components/SwitchButton";
 
 const ParamsContainer = () => {
+  const navigation = useNavigation();
+
   const onBankAccounts = () => {
     alert("Bank accounts");
   };
@@ -26,6 +30,7 @@ const ParamsContainer = () => {
 
   const onEditPersonalInfo = () => {
     alert("Edit personal info");
+    navigation.navigate("ProfileEdit");
   };
 
   const onLanguage = () => {
@@ -46,7 +51,9 @@ const ParamsContainer = () => {
 
   return (
     <View>
-      <Text style={styles.paramsTitle}>Profile</Text>
+      <AppText weight={700} style={styles.paramsTitle}>
+        Profile
+      </AppText>
       <Params text={"Bank accounts"} isArrow onPress={onBankAccounts} />
       <Params
         text={"Following organizers"}
@@ -90,8 +97,6 @@ const ParamsContainer = () => {
 
 const styles = StyleSheet.create({
   paramsTitle: {
-    fontFamily: "Roboto",
-    fontWeight: "700",
     marginTop: 35,
     fontSize: 16,
     lineHeight: 19,
