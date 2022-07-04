@@ -6,6 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import isValid from "../helpers/isValid";
+import { useEffect } from "react";
 
 const SignUpProfileContainer = () => {
   const phoneNumber = route.params?.phoneNumber;

@@ -8,13 +8,15 @@ import {
   Text,
   View,
 } from "react-native";
-import userIMG from "../../assets/User.png";
-import notificationsIMG from "../../assets/notifications.png";
+
 import LogOut from "../../components/Profile/LogOut";
 import ParamsContainer from "../../containers/ParamsContainer";
 import { user } from "../../server";
 import { Avatar } from "../../components/Profile/Avatar";
 import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
+
+import userIMG from "../../assets/User.png";
+import notificationsIMG from "../../assets/notifications.png";
 
 const ProfileScreen = () => {
   useEffect(() => {

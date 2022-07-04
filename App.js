@@ -6,6 +6,7 @@ import NetInfo from "@react-native-community/netinfo";
 import { useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 import ErrorBoundary from "react-native-error-boundary";
+import * as Location from "expo-location";
 
 import {
   useFonts,
@@ -23,10 +24,12 @@ import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
 import HomeScreen from "./screens/HomeScreen";
 import ProfileScreen from "./screens/Profile/ProfileScreen";
 import ProfileEdit from "./screens/Profile/ProfileEdit";
-import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
+// import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
 // import { StateProvider } from "./globalState";
 
 import { setToken } from "./token";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import TabNavigation from "./navigation/TabNavigation";
 import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
 
 const Stack = createNativeStackNavigator();
@@ -42,6 +45,19 @@ const App = () => {
 
   useEffect(() => {
     (async () => {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      if (status !== "granted") {
+        setErrorMsg("Permission to access location was denied");
+        return;
+      }
+
+      let location = await Location.getCurrentPositionAsync({});
+      console.log("location", location);
+    })();
+  }, []);
+
+  useEffect(() => {
+    (async () => {
       await AsyncStorage.setItem(
         "accessToken",
         "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjU2NzgxMTA5LCJleHAiOjE2NTczODU5MDl9.wo5pY0dHDx08pkODKh2CwKQDdQBD4pP7uakLiKB6fAQ"
@@ -49,7 +65,6 @@ const App = () => {
       const token = await AsyncStorage.getItem("accessToken").catch((err) =>
         console.log("App AsyncStorage error", err)
       );
-      console.log("TOKEN", token);
       if (token) {
         setToken(token);
         setHasToken(true);
@@ -104,8 +119,13 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName={hasToken ? "Profile" : "SignIn"}
+            // initialRouteName={hasToken ? "Profile" : "SignIn"}
+            initialRouteName={"TabNavigation"}
           >
+            {/* <Stack.Screen
+              name="FollowingOrganizersList"
+              component={FollowingOrganizersList}
+            /> */}
             {/*<Stack.Screen name="Profile" component={ProfileScreen} />*/}
             <Stack.Screen
               name="FollowingOrganizersList"
@@ -116,16 +136,18 @@ const App = () => {
               component={FollowingOrganizersEvents}
             />
             <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
-            <Stack.Screen name="Home" component={HomeScreen} />
-            <Stack.Screen name="SignIn" component={SignInContainer} />
-            <Stack.Screen
-              name="SignInConfirm"
-              component={SignInConfirmContainer}
-            />
-            <Stack.Screen
-              name="SignInProfile"
-              component={SignUpProfileContainer}
-            />
+            <Stack.Screen name="TabNavigation" component={TabNavigation} />
+            <Stack.Group>
+              <Stack.Screen name="SignIn" component={SignInContainer} />
+              <Stack.Screen
+                name="SignInConfirm"
+                component={SignInConfirmContainer}
+              />
+              <Stack.Screen
+                name="SignInProfile"
+                component={SignUpProfileContainer}
+              />
+            </Stack.Group>
           </Stack.Navigator>
           <StatusBar styles="auto" />
         </NavigationContainer>
