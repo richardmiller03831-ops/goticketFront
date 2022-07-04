@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   Image,
   Pressable,
@@ -14,6 +14,7 @@ import LogOut from "../../components/Profile/LogOut";
 import ParamsContainer from "../../containers/ParamsContainer";
 import { user } from "../../server";
 import { Avatar } from "../../components/Profile/Avatar";
+import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 
 const ProfileScreen = () => {
   useEffect(() => {
@@ -26,14 +27,16 @@ const ProfileScreen = () => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
-        <View style={styles.topNavigate}>
-          <Pressable style={{ height: 19 }} onPress={() => alert("ssss")}>
-            <Image
-              style={{ width: 14, height: "100%" }}
-              source={notificationsIMG}
-            />
-          </Pressable>
-        </View>
+        {/*<View style={styles.topNavigate}>*/}
+        {/*  <Pressable style={{ height: 19 }} onPress={() => alert("ssss")}>*/}
+        {/*    <Image*/}
+        {/*      style={{ width: 14, height: "100%" }}*/}
+        {/*      source={notificationsIMG}*/}
+        {/*    />*/}
+        {/*  </Pressable>*/}
+        {/*</View>*/}
+
+        <HeaderNavigate subscribe onSubscribe={() => alert("subscribe")} />
         <View style={styles.container}>
           <View style={styles.containerHeading}>
             <Avatar name="John Ivanov" img={userIMG} />
@@ -78,13 +81,6 @@ const styles = StyleSheet.create({
   containerHeading: {
     display: "flex",
     alignItems: "center",
-  },
-  topNavigate: {
-    alignItems: "flex-end",
-    justifyContent: "center",
-    backgroundColor: "rgba(49, 52, 63, 0.05)",
-    height: 150,
-    paddingHorizontal: 27,
   },
 
   infoWrap: {
