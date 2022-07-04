@@ -27,6 +27,7 @@ import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrgani
 // import { StateProvider } from "./globalState";
 
 import { setToken } from "./token";
+import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
 
 const Stack = createNativeStackNavigator();
 
@@ -105,10 +106,14 @@ const App = () => {
             }}
             initialRouteName={hasToken ? "Profile" : "SignIn"}
           >
-            <Stack.Screen name="Profile" component={ProfileScreen} />
+            {/*<Stack.Screen name="Profile" component={ProfileScreen} />*/}
             <Stack.Screen
               name="FollowingOrganizersList"
               component={FollowingOrganizersList}
+            />
+            <Stack.Screen
+              name="FollowingOrganizersEvents"
+              component={FollowingOrganizersEvents}
             />
             <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
             <Stack.Screen name="Home" component={HomeScreen} />
