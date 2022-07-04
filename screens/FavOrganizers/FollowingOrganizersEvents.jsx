@@ -10,6 +10,9 @@ import {
 import userIMG from "../../assets/User.png";
 import AppText from "../../components/AppText";
 import { CustomCarousel } from "../../components/CustomCarousel";
+import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
+import { useNavigation } from "@react-navigation/native";
+import { ButtonFollowing } from "../../components/Profile/ButtonFollowing";
 
 const Card = (props) => {
   const { name = "", img, onClick } = props;
@@ -19,14 +22,13 @@ const Card = (props) => {
         <Image style={styles.image} source={img ? img : userIMG} />
       </View>
       <AppText style={styles.name}>{name}</AppText>
-      <Pressable style={styles.button} onPress={onClick}>
-        <AppText style={styles.buttonText}>Follow</AppText>
-      </Pressable>
+      <ButtonFollowing onPress={onClick} />
     </View>
   );
 };
 
 export const FollowingOrganizersEvents = () => {
+  const navigation = useNavigation();
   const [cardOrganizers, setCardOrganizers] = useState([
     {
       id: 1,
@@ -48,6 +50,24 @@ export const FollowingOrganizersEvents = () => {
 
   return (
     <View style={styles.container}>
+      <View>
+        <HeaderNavigate
+          style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
+          arrowBack
+          onBack={() => navigation.navigate("Profile")}
+        />
+        <AppText
+          style={{
+            color: "#000000",
+            fontSize: 24,
+            lineHeight: 28,
+            fontWeight: "700",
+          }}
+        >
+          Following organizers
+        </AppText>
+      </View>
+
       <AppText style={[styles.text, { marginBottom: 25 }]}>
         Follow event organisers
       </AppText>
@@ -71,7 +91,6 @@ export const FollowingOrganizersEvents = () => {
 };
 
 const styles = StyleSheet.create({
-  // надо сделать глобальний стиль контейнера
   container: {
     marginTop: 106,
     paddingHorizontal: "5%",
@@ -118,17 +137,5 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     color: "#000000",
-  },
-
-  button: {
-    marginTop: 15,
-  },
-
-  buttonText: {
-    textTransform: "uppercase",
-    letterSpacing: 0.18,
-    fontWeight: "600",
-    lineHeight: 17,
-    color: "#4F4F4F",
   },
 });

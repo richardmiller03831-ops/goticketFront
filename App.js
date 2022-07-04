@@ -24,13 +24,14 @@ import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
 import HomeScreen from "./screens/HomeScreen";
 import ProfileScreen from "./screens/Profile/ProfileScreen";
 import ProfileEdit from "./screens/Profile/ProfileEdit";
-// import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
+import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
 // import { StateProvider } from "./globalState";
 
 import { setToken } from "./token";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import TabNavigation from "./navigation/TabNavigation";
 import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
+import OrganizerProfile from "./screens/OrganizerProfile/OrganizerProfile";
 
 const Stack = createNativeStackNavigator();
 
@@ -122,14 +123,14 @@ const App = () => {
             // initialRouteName={hasToken ? "Profile" : "SignIn"}
             initialRouteName={"TabNavigation"}
           >
-            {/* <Stack.Screen
-              name="FollowingOrganizersList"
-              component={FollowingOrganizersList}
-            /> */}
-            {/*<Stack.Screen name="Profile" component={ProfileScreen} />*/}
+            <Stack.Screen name="Profile" component={ProfileScreen} />
             <Stack.Screen
               name="FollowingOrganizersList"
               component={FollowingOrganizersList}
+            />
+            <Stack.Screen
+              name="OrganizerProfile"
+              component={OrganizerProfile}
             />
             <Stack.Screen
               name="FollowingOrganizersEvents"

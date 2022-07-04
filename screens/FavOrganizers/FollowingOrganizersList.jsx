@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, View } from "react-native";
 import userIMG from "../../assets/User.png";
 import AppText from "../../components/AppText";
 import rightArrow from "../../assets/rightArrow.png";
+import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 
 const CardOrganizers = (props) => {
   const { name = "", img, city, events, soon } = props;
@@ -49,6 +50,7 @@ const CardOrganizers = (props) => {
 };
 
 export const FollowingOrganizersList = () => {
+  const navigation = useNavigation();
   const [cardOrganizers, setCardOrganizers] = useState([
     {
       id: 1,
@@ -78,6 +80,24 @@ export const FollowingOrganizersList = () => {
 
   return (
     <View style={styles.container}>
+      <View style={{ marginBottom: 20 }}>
+        <HeaderNavigate
+          style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
+          arrowBack
+          onBack={() => navigation.navigate("Profile")}
+        />
+        <AppText
+          style={{
+            color: "#000000",
+            fontSize: 24,
+            lineHeight: 28,
+            fontWeight: "700",
+          }}
+        >
+          Following organizers
+        </AppText>
+      </View>
+
       {cardOrganizers.map((item) => (
         <CardOrganizers
           key={item.id}
@@ -95,8 +115,8 @@ export const FollowingOrganizersList = () => {
 const styles = StyleSheet.create({
   // надо сделать глобальний стиль контейнера
   container: {
-    marginTop: 106,
-    paddingHorizontal: "3%",
+    marginTop: 60,
+    paddingHorizontal: "5%",
   },
 
   cardOrganizers: {

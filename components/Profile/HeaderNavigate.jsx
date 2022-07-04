@@ -12,11 +12,11 @@ export const HeaderNavigate = ({
   onSubscribe,
   share = false,
   onShare,
+  style,
 }) => {
   return (
-    <View style={styles.topNavigate}>
-      {arrowBack && <HeaderBack onPress={onBack} />}
-
+    <View style={[styles.topNavigate, style]}>
+      {arrowBack && <HeaderBack onBack={onBack} />}
       {subscribe && (
         <Pressable
           style={{ marginLeft: "auto", height: 19 }}
@@ -48,6 +48,5 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     backgroundColor: "rgba(49, 52, 63, 0.05)",
     height: 150,
-    paddingHorizontal: 27,
   },
 });

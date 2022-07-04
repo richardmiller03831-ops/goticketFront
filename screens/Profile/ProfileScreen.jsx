@@ -1,13 +1,5 @@
 import React, { useEffect } from "react";
-import {
-  Image,
-  Pressable,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 
 import LogOut from "../../components/Profile/LogOut";
 import ParamsContainer from "../../containers/ParamsContainer";
@@ -16,7 +8,6 @@ import { Avatar } from "../../components/Profile/Avatar";
 import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 
 import userIMG from "../../assets/User.png";
-import notificationsIMG from "../../assets/notifications.png";
 
 const ProfileScreen = () => {
   useEffect(() => {
@@ -29,16 +20,11 @@ const ProfileScreen = () => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
-        {/*<View style={styles.topNavigate}>*/}
-        {/*  <Pressable style={{ height: 19 }} onPress={() => alert("ssss")}>*/}
-        {/*    <Image*/}
-        {/*      style={{ width: 14, height: "100%" }}*/}
-        {/*      source={notificationsIMG}*/}
-        {/*    />*/}
-        {/*  </Pressable>*/}
-        {/*</View>*/}
-
-        <HeaderNavigate subscribe onSubscribe={() => alert("subscribe")} />
+        <HeaderNavigate
+          style={{ paddingHorizontal: 25 }}
+          subscribe
+          onSubscribe={() => alert("subscribe")}
+        />
         <View style={styles.container}>
           <View style={styles.containerHeading}>
             <Avatar name="John Ivanov" img={userIMG} />

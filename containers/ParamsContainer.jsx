@@ -10,10 +10,11 @@ const ParamsContainer = () => {
 
   const onBankAccounts = () => {
     alert("Bank accounts");
+    navigation.navigate("OrganizerProfile");
   };
 
   const onFollowingOrganizers = () => {
-    alert("onFollowingOrganizers");
+    navigation.navigate("FollowingOrganizersList");
   };
 
   const onEventHistory = () => {
@@ -29,7 +30,6 @@ const ParamsContainer = () => {
   };
 
   const onEditPersonalInfo = () => {
-    alert("Edit personal info");
     navigation.navigate("ProfileEdit");
   };
 
