@@ -30,6 +30,7 @@ import ProfileEdit from "./screens/Profile/ProfileEdit";
 import { setToken } from "./token";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import TabNavigation from "./navigation/TabNavigation";
+import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
 
 const Stack = createNativeStackNavigator();
 
@@ -125,6 +126,15 @@ const App = () => {
               name="FollowingOrganizersList"
               component={FollowingOrganizersList}
             /> */}
+            {/*<Stack.Screen name="Profile" component={ProfileScreen} />*/}
+            <Stack.Screen
+              name="FollowingOrganizersList"
+              component={FollowingOrganizersList}
+            />
+            <Stack.Screen
+              name="FollowingOrganizersEvents"
+              component={FollowingOrganizersEvents}
+            />
             <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
             <Stack.Screen name="TabNavigation" component={TabNavigation} />
             <Stack.Group>
