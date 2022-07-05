@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Image, Pressable, StyleSheet, View } from "react-native";
-import userIMG from "../../assets/User.png";
-import AppText from "../../components/AppText";
-import rightArrow from "../../assets/rightArrow.png";
-import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 import { useNavigation } from "@react-navigation/native";
-import { Container } from "../../components/Container";
+
+import userIMG from "@Assets/User.png";
+import AppText from "@Components/AppText";
+import rightArrow from "@Assets/rightArrow.png";
+import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 
 const CardOrganizers = (props) => {
   const { name = "", img, city, events, soon } = props;

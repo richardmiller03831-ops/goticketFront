@@ -1,10 +1,12 @@
+import { setToken } from "../token";
+
 const useQuery = async (query) => {
   try {
     const res = await query;
 
     return { data: res.data, ok: true, message: null };
   } catch (error) {
-    console.log("UseQuery error", error);
+    setToken("");
     return {
       data: null,
       ok: false,

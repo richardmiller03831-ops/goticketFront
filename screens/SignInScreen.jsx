@@ -1,7 +1,9 @@
 import { useState } from "react";
-import AuthWrapper from "../components/AuthWrapper";
 import PhoneInput from "react-native-phone-input";
 import { StyleSheet, Text, View } from "react-native";
+
+import AuthWrapper from "@Components/AuthWrapper";
+
 const SignIn = ({ handleGetCode }) => {
   const [phoneNumber, setPhoneNumber] = useState("");
 

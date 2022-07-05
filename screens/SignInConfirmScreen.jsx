@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import AuthWrapper from "../components/AuthWrapper";
 import { StyleSheet, Text, View } from "react-native";
 
 import {
@@ -9,7 +8,8 @@ import {
   useClearByFocusCell,
 } from "react-native-confirmation-code-field";
 
-import getMinutesAndSeconds from "../helpers/getMinutesAndSeconds";
+import AuthWrapper from "@Components/AuthWrapper";
+import getMinutesAndSeconds from "@Helpers/getMinutesAndSeconds";
 
 const CELL_COUNT = 4;
 const SECONDS_TO_RESEND_CODE = 60;

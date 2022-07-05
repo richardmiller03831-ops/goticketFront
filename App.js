@@ -15,24 +15,22 @@ import {
   Roboto_700Bold,
 } from "@expo-google-fonts/roboto";
 
-import NoInternetConnection from "./components/NoInternetConnection";
-import GlobalLoader from "./components/GlobalLoader";
-import SignInContainer from "./containers/SignInContainer";
-import SignInConfirmContainer from "./containers/SignInConfirmContainer";
-import SignUpProfileContainer from "./containers/SignUpProfileContainer";
-import ErrorBoundaryContent from "./components/ErrorBoundaryContent";
-import HomeScreen from "./screens/HomeScreen";
-import ProfileScreen from "./screens/Profile/ProfileScreen";
-import ProfileEdit from "./screens/Profile/ProfileEdit";
-import { FollowingOrganizersList } from "./screens/FavOrganizers/FollowingOrganizersList";
+import NoInternetConnection from "@Components/NoInternetConnection";
+import GlobalLoader from "@Components/GlobalLoader";
+import SignInContainer from "@Containers/SignInContainer";
+import SignInConfirmContainer from "@Containers/SignInConfirmContainer";
+import SignUpProfileContainer from "@Containers/SignUpProfileContainer";
+import ErrorBoundaryContent from "@Components/ErrorBoundaryContent";
+import ProfileEdit from "@Screens/Profile/ProfileEdit";
+import { FollowingOrganizersList } from "@Screens/FavOrganizers/FollowingOrganizersList";
 // import { StateProvider } from "./globalState";
 
 import { setToken } from "./token";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import TabNavigation from "./navigation/TabNavigation";
-import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
-import OrganizerProfile from "./screens/OrganizerProfile/OrganizerProfile";
-import NotificationsScene from "./screens/Notifications/Notifications";
+import TabNavigation from "@Navigation/TabNavigation";
+import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrganizersEvents";
+import initApp from "./initApp";
+import ProfileContainer from "@Containers/Profile/ProfileContainer";
+import NotificationsScene from "@Screens/Notifications/Notifications";
 
 const Stack = createNativeStackNavigator();
 
@@ -60,19 +58,13 @@ const App = () => {
 
   useEffect(() => {
     (async () => {
-      await AsyncStorage.setItem(
-        "accessToken",
-        "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNjU2NzgxMTA5LCJleHAiOjE2NTczODU5MDl9.wo5pY0dHDx08pkODKh2CwKQDdQBD4pP7uakLiKB6fAQ"
-      );
-      const token = await AsyncStorage.getItem("accessToken").catch((err) =>
-        console.log("App AsyncStorage error", err)
-      );
+      const { token } = await initApp();
+
       if (token) {
         setToken(token);
         setHasToken(true);
         return;
       }
-
       setHasToken(false);
     })();
   }, []);
@@ -121,18 +113,16 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            // initialRouteName={hasToken ? "Profile" : "SignIn"}
-            initialRouteName={"TabNavigation"}
+            initialRouteName={hasToken ? "TabNavigation" : "SignIn"}
           >
-            <Stack.Screen name="Profile" component={ProfileScreen} />
             <Stack.Screen
               name="FollowingOrganizersList"
               component={FollowingOrganizersList}
             />
-            <Stack.Screen
+            {/* <Stack.Screen
               name="OrganizerProfile"
               component={OrganizerProfile}
-            />
+            /> */}
             <Stack.Screen
               name="NotificationsScene"
               component={NotificationsScene}
@@ -150,7 +140,7 @@ const App = () => {
                 component={SignInConfirmContainer}
               />
               <Stack.Screen
-                name="SignInProfile"
+                name="SignUpProfile"
                 component={SignUpProfileContainer}
               />
             </Stack.Group>

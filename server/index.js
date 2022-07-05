@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import axiosJwt from "../plugins/axios/axiosJwt";
+import axiosJwt from "@Plugins/axios/axiosJwt";
 
 axios.defaults.baseURL = "https://go-ticket-back.herokuapp.com";
 

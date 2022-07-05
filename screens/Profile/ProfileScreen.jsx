@@ -1,24 +1,12 @@
-import React, { useEffect } from "react";
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import LogOut from "../../components/Profile/LogOut";
-import ParamsContainer from "../../containers/ParamsContainer";
-import { user } from "../../server";
-import { Avatar } from "../../components/Profile/Avatar";
-import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
+import LogOut from "@Components/Profile/LogOut";
+import ParamsContainer from "@Containers/ParamsContainer";
+import { Avatar } from "@Components/Profile/Avatar";
+import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import userIMG from "@Assets/User.png";
 
-import userIMG from "../../assets/User.png";
-import { useNavigation } from "@react-navigation/native";
-
-const ProfileScreen = () => {
-  const navigation = useNavigation();
-  useEffect(() => {
-    (async () => {
-      const res = await user.getUserProfile();
-      console.log("USER", res);
-    })();
-  }, []);
-
+const ProfileScreen = ({ user }) => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
@@ -29,7 +17,10 @@ const ProfileScreen = () => {
         />
         <View style={styles.container}>
           <View style={styles.containerHeading}>
-            <Avatar name="John Ivanov" img={userIMG} />
+            <Avatar
+              name={`${user.name} ${user.surname}`}
+              img={user.avatar || userIMG}
+            />
             <View style={styles.infoWrap}>
               <View style={styles.infoContent}>
                 <Text style={styles.infoCount}>45</Text>

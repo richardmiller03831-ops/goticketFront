@@ -3,8 +3,8 @@ import { useNavigation } from "@react-navigation/native";
 import { useEffect } from "react";
 import Toast from "react-native-toast-message";
 
-import useQuery from "../hooks/useQuery";
-import SignInConfirmScreen from "../screens/SignInConfirmScreen";
+import useQuery from "@Hooks/useQuery";
+import SignInConfirmScreen from "@Screens/SignInConfirmScreen";
 import { auth } from "../server";
 
 const SignInConfirmContainer = ({ route }) => {
@@ -32,9 +32,14 @@ const SignInConfirmContainer = ({ route }) => {
       await AsyncStorage.setItem("accessToken", data.token).catch((err) =>
         console.log("Sign in confirm AsyncStorage error", err)
       );
+      navigation.navigate("TabNavigation");
+      return;
     }
 
-    navigation.navigate("SignInProfile");
+    if (!data?.authorized) {
+      navigation.navigate("SignUpProfile", { phoneNumber });
+      return;
+    }
   };
 
   const handleResendCode = async () => {

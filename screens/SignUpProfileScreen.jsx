@@ -1,8 +1,8 @@
 import { useState } from "react";
-import AuthWrapper from "../components/AuthWrapper";
-import { ScrollView, StyleSheet, View } from "react-native";
-import AppInput from "../components/AppInput";
-import AppPicker from "../components/AppPicker";
+import AuthWrapper from "@Components/AuthWrapper";
+import { ScrollView, StyleSheet } from "react-native";
+import AppInput from "@Components/AppInput";
+import AppPicker from "@Components/AppPicker";
 
 const SignUpProfileScreen = ({ handleSignUp }) => {
   const [name, setName] = useState("");
@@ -37,6 +37,7 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
         title="Personal Info"
         text="Please provide the information to finish you profile creation"
         onContinueClick={signUp}
+        buttonsAlign={"flex-start"}
       >
         <AppInput label="Name*" onChangeText={setName} value={name} />
         <AppInput label="Surname*" onChangeText={setSurname} value={surname} />
@@ -56,6 +57,7 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
           items={sexItems}
           selectedValue={selectedSex}
           onValueChange={setSelectedSex}
+          style={styles.appPicker}
         />
       </AuthWrapper>
     </ScrollView>
@@ -63,19 +65,8 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
 };
 
 const styles = StyleSheet.create({
-  phoneInput: {
-    marginBottom: 27,
-    marginHorizontal: "auto",
-  },
-  agreementText: { textAlign: "center" },
-  buttonsContainer: { flex: 1, marginTop: "auto" },
-  continueText: { color: "#FFFFFF" },
-  buttonText: { textTransform: "uppercase" },
-  continueButton: {
-    backgroundColor: "#000000",
-    marginBottom: 11,
-    alignItems: "center",
-    paddingVertical: 20,
+  appPicker: {
+    marginBottom: 40,
   },
 });
 

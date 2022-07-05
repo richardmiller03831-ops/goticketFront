@@ -3,10 +3,10 @@ const getMinutesAndSeconds = (seconds) => {
   const secondsLeft = seconds - minutes * 60 || "0";
 
   if (secondsLeft < 10) {
-    return `${minutes}:0${secondsLeft}`;
+    return `0${minutes}:0${secondsLeft}`;
   }
 
-  return `${minutes}:${secondsLeft}`;
+  return `0${minutes}:${secondsLeft}`;
 };
 
 export default getMinutesAndSeconds;

@@ -1,10 +1,11 @@
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
-import HomeScreen from "../screens/HomeScreen";
-import ProfileScreen from "../screens/Profile/ProfileScreen";
-import navigationIcon from "../assets/navigationIcon.png";
-import activeNavigateIon from "../assets/activeNavigateIon.png";
+import HomeScreen from "@Screens/HomeScreen";
+import navigationIcon from "@Assets/navigationIcon.png";
+import activeNavigateIon from "@Assets/activeNavigateIon.png";
 import { Image } from "react-native";
-import AppText from "../components/AppText";
+import AppText from "@Components/AppText";
+
+import ProfileContainer from "@Containers/Profile/ProfileContainer";
 const Tab = createBottomTabNavigator();
 
 const TabNavigation = () => {
@@ -74,7 +75,7 @@ const TabNavigation = () => {
       />
       <Tab.Screen
         name="Profile"
-        component={ProfileScreen}
+        component={ProfileContainer}
         options={() => ({
           tabBarLabel: ({ focused }) => (
             <AppText

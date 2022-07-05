@@ -1,12 +1,19 @@
 import React, { useState } from "react";
-import { Image, StyleSheet, View } from "react-native";
-import userIMG from "../../assets/User.png";
-import AppText from "../../components/AppText";
-import { CustomCarousel } from "../../components/CustomCarousel";
-import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
-import { ButtonFollowing } from "../../components/Profile/ButtonFollowing";
+import {
+  Dimensions,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { useNavigation } from "@react-navigation/native";
-import { Container } from "../../components/Container";
+
+import userIMG from "@Assets/User.png";
+import AppText from "@Components/AppText";
+import { CustomCarousel } from "@Components/CustomCarousel";
+import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import { ButtonFollowing } from "@Components/Profile/ButtonFollowing";
 
 const Card = (props) => {
   const { name = "", img, onClick } = props;

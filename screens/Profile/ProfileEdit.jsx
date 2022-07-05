@@ -6,10 +6,11 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { Avatar } from "../../components/Profile/Avatar";
-import userIMG from "../../assets/User.png";
-import AppInput from "../../components/AppInput";
-import { NextButton } from "../../components/NextButton";
+
+import { Avatar } from "@Components/Profile/Avatar";
+import userIMG from "@Assets/User.png";
+import AppInput from "@Components/AppInput";
+import { NextButton } from "@Components/NextButton";
 
 const ProfileEdit = () => {
   const onUpdatePhoto = () => {

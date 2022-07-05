@@ -1,9 +1,9 @@
 import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import AppText from "../components/AppText";
-import Params from "../components/Profile/Params";
-import { SwitchButton } from "../components/SwitchButton";
+import AppText from "@Components/AppText";
+import Params from "@Components/Profile/Params";
+import { SwitchButton } from "@Components/SwitchButton";
 
 const ParamsContainer = () => {
   const navigation = useNavigation();

@@ -8,7 +8,6 @@ const Params = ({
   isArrow = false,
   onPress,
 }) => {
-  console.log(" typeof contentWithRights", typeof contentWithRights);
   return (
     <View style={styles.container}>
       <Pressable style={styles.paramsButton} onPress={onPress}>

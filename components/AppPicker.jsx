@@ -1,9 +1,9 @@
 import { StyleSheet, View } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 
-const AppPicker = ({ items, selectedValue, onValueChange }) => {
+const AppPicker = ({ items, selectedValue, onValueChange, style }) => {
   return (
-    <View style={styles.picker}>
+    <View style={[styles.picker, { ...style }]}>
       <Picker selectedValue={selectedValue} onValueChange={onValueChange}>
         {items.map(({ label, value }, index) => (
           <Picker.Item key={index} label={label} value={value} />

@@ -4,15 +4,26 @@ import { Text, View } from "react-native";
 import AuthSkipButton from "./AuthSkipButton";
 import { NextButton } from "./NextButton";
 
-const AuthWrapper = ({ title, text, onContinueClick, children }) => {
+const AuthWrapper = ({
+  title,
+  text,
+  onContinueClick,
+  children,
+  buttonsAlign,
+}) => {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.topText}>{text}</Text>
 
-      <View style={{ display: "flex", height: "100%" }}>
+      <View style={styles.childrenContainer}>
         {children}
-        <View style={styles.buttonsContainer}>
+        <View
+          style={[
+            styles.buttonsContainer,
+            { justifyContent: buttonsAlign || "center" },
+          ]}
+        >
           <View>
             <NextButton onPress={onContinueClick} />
             <AuthSkipButton />
@@ -43,7 +54,10 @@ const styles = StyleSheet.create({
   },
   buttonsContainer: {
     flex: 1,
-    justifyContent: "center",
+  },
+  childrenContainer: {
+    display: "flex",
+    height: "100%",
   },
 });
 

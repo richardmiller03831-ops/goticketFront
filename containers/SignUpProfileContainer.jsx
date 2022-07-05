@@ -1,14 +1,14 @@
-import SignUpProfileScreen from "../screens/SignUpProfileScreen";
 import Toast from "react-native-toast-message";
-import useQuery from "../hooks/useQuery";
-import { auth } from "../server";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-import isValid from "../helpers/isValid";
 import { useEffect } from "react";
 
-const SignUpProfileContainer = () => {
+import useQuery from "@Hooks/useQuery";
+import { auth } from "@Server";
+import isValid from "@Helpers/isValid";
+import SignUpProfileScreen from "@Screens/SignUpProfileScreen";
+
+const SignUpProfileContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
 
   const navigation = useNavigation();
@@ -52,7 +52,7 @@ const SignUpProfileContainer = () => {
         birthday,
         IDcode,
         instagram,
-        sex
+        (sex = sex === "selectSex" ? undefined : sex)
       )
     );
 

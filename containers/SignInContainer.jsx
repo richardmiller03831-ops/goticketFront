@@ -4,9 +4,9 @@ import { PhoneNumberUtil } from "google-libphonenumber";
 
 const libphonenumber = PhoneNumberUtil.getInstance();
 
-import useQuery from "../hooks/useQuery";
-import SignIn from "../screens/SignInScreen";
-import { auth } from "../server";
+import useQuery from "@Hooks/useQuery";
+import SignIn from "@Screens/SignInScreen";
+import { auth } from "@Server";
 
 const SignInContainer = () => {
   const navigation = useNavigation();

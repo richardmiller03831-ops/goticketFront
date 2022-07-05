@@ -1,6 +1,5 @@
-import { Image } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import AppText from "../components/AppText";
+import AppText from "@Components/AppText";
 // import TabNavigationStar from "./../assets/tabNavigationStar.svg";
 
 const HomeScreen = () => {

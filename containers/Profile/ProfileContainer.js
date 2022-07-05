@@ -1,0 +1,45 @@
+import GlobalLoader from "@Components/GlobalLoader";
+import useQuery from "@Hooks/useQuery";
+import { useNavigation } from "@react-navigation/native";
+import ProfileScreen from "@Screens/Profile/ProfileScreen";
+import { user as userRequest } from "@Server";
+import { useEffect, useState } from "react";
+import Toast from "react-native-toast-message";
+
+const ProfileContainer = () => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(false);
+
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const { data, ok, message } = await useQuery(
+        userRequest.getUserProfile()
+      );
+
+      if (ok) {
+        setUser(data);
+        setLoading(false);
+      } else {
+        Toast.show({
+          type: "error",
+          text1: message,
+        });
+        setLoading(false);
+        navigation.navigate("TabNavigation");
+      }
+    })();
+  }, []);
+
+  if (loading) return <GlobalLoader />;
+
+  if (!user) {
+    return null;
+  }
+
+  return <ProfileScreen user={user} />;
+};
+
+export default ProfileContainer;
