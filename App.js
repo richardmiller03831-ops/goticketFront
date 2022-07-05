@@ -32,6 +32,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import TabNavigation from "./navigation/TabNavigation";
 import { FollowingOrganizersEvents } from "./screens/FavOrganizers/FollowingOrganizersEvents";
 import OrganizerProfile from "./screens/OrganizerProfile/OrganizerProfile";
+import NotificationsScene from "./screens/Notifications/Notifications";
 
 const Stack = createNativeStackNavigator();
 
@@ -131,6 +132,10 @@ const App = () => {
             <Stack.Screen
               name="OrganizerProfile"
               component={OrganizerProfile}
+            />
+            <Stack.Screen
+              name="NotificationsScene"
+              component={NotificationsScene}
             />
             <Stack.Screen
               name="FollowingOrganizersEvents"
