@@ -1,15 +1,14 @@
 import React from "react";
 import { Image, Pressable, StyleSheet, View } from "react-native";
 import { HeaderBack } from "../HeaderBack";
-import AppText from "../AppText";
 import notificationsIMG from "../../assets/notifications.png";
 import shareIMG from "../../assets/share.png";
 
 export const HeaderNavigate = ({
   arrowBack = false,
   onBack,
-  subscribe = false,
-  onSubscribe,
+  notifications = false,
+  onNotifications,
   share = false,
   onShare,
   style,
@@ -17,10 +16,10 @@ export const HeaderNavigate = ({
   return (
     <View style={[styles.topNavigate, style]}>
       {arrowBack && <HeaderBack onBack={onBack} />}
-      {subscribe && (
+      {notifications && (
         <Pressable
           style={{ marginLeft: "auto", height: 19 }}
-          onPress={onSubscribe}
+          onPress={onNotifications}
         >
           <Image
             style={{ width: 14, height: "100%" }}

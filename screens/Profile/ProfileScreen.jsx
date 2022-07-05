@@ -8,8 +8,10 @@ import { Avatar } from "../../components/Profile/Avatar";
 import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 
 import userIMG from "../../assets/User.png";
+import { useNavigation } from "@react-navigation/native";
 
 const ProfileScreen = () => {
+  const navigation = useNavigation();
   useEffect(() => {
     (async () => {
       const res = await user.getUserProfile();
@@ -22,8 +24,8 @@ const ProfileScreen = () => {
       <ScrollView decelerationRate={3}>
         <HeaderNavigate
           style={{ paddingHorizontal: 25 }}
-          subscribe
-          onSubscribe={() => alert("subscribe")}
+          notifications
+          onNotifications={() => navigation.navigate("NotificationsScene")}
         />
         <View style={styles.container}>
           <View style={styles.containerHeading}>

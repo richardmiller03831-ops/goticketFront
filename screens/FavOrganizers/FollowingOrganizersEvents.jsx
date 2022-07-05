@@ -1,18 +1,12 @@
 import React, { useState } from "react";
-import {
-  Dimensions,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import userIMG from "../../assets/User.png";
 import AppText from "../../components/AppText";
 import { CustomCarousel } from "../../components/CustomCarousel";
 import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
-import { useNavigation } from "@react-navigation/native";
 import { ButtonFollowing } from "../../components/Profile/ButtonFollowing";
+import { useNavigation } from "@react-navigation/native";
+import { Container } from "../../components/Container";
 
 const Card = (props) => {
   const { name = "", img, onClick } = props;
@@ -49,8 +43,8 @@ export const FollowingOrganizersEvents = () => {
   ]);
 
   return (
-    <View style={styles.container}>
-      <View>
+    <Container>
+      <View style={{ marginBottom: 32 }}>
         <HeaderNavigate
           style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
           arrowBack
@@ -86,16 +80,11 @@ export const FollowingOrganizersEvents = () => {
           <Card img={item.img} name={item.name} onClick={() => alert("wwww")} />
         )}
       />
-    </View>
+    </Container>
   );
 };
 
 const styles = StyleSheet.create({
-  container: {
-    marginTop: 106,
-    paddingHorizontal: "5%",
-  },
-
   text: {
     fontSize: 14,
     fontWeight: "400",

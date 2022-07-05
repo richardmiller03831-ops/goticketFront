@@ -4,6 +4,8 @@ import userIMG from "../../assets/User.png";
 import AppText from "../../components/AppText";
 import rightArrow from "../../assets/rightArrow.png";
 import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
+import { useNavigation } from "@react-navigation/native";
+import { Container } from "../../components/Container";
 
 const CardOrganizers = (props) => {
   const { name = "", img, city, events, soon } = props;
@@ -79,7 +81,7 @@ export const FollowingOrganizersList = () => {
   ]);
 
   return (
-    <View style={styles.container}>
+    <Container>
       <View style={{ marginBottom: 20 }}>
         <HeaderNavigate
           style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
@@ -108,17 +110,11 @@ export const FollowingOrganizersList = () => {
           soon={item.soon}
         />
       ))}
-    </View>
+    </Container>
   );
 };
 
 const styles = StyleSheet.create({
-  // надо сделать глобальний стиль контейнера
-  container: {
-    marginTop: 60,
-    paddingHorizontal: "5%",
-  },
-
   cardOrganizers: {
     borderWidth: 1,
     borderColor: "#BDBDBD",
