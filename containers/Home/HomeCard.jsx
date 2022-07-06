@@ -15,7 +15,14 @@ export const HomeCard = (props) => {
     price = "",
     textInfo = "",
     img = crashIMG,
+    onByTicket,
   } = props;
+
+  const byTicket = () => {
+    alert("ByTicket");
+    if (onByTicket) onByTicket();
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
@@ -52,7 +59,7 @@ export const HomeCard = (props) => {
         >
           {textInfo}
         </AppText>
-        <NextButton style={{ marginTop: 16 }} onPress={() => false}>
+        <NextButton style={{ marginTop: 16 }} onPress={byTicket}>
           Buy ticket
         </NextButton>
       </View>

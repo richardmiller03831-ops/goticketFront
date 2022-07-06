@@ -32,6 +32,7 @@ import initApp from "./initApp";
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import NotificationsScene from "@Screens/Notifications/Notifications";
 import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
+import { HomeFilters } from "@Containers/Home/Filters";
 
 const Stack = createNativeStackNavigator();
 
@@ -116,24 +117,30 @@ const App = () => {
             }}
             initialRouteName={hasToken ? "TabNavigation" : "SignIn"}
           >
-            <Stack.Screen
-              name="FollowingOrganizersList"
-              component={FollowingOrganizersList}
-            />
-            <Stack.Screen
-              name="OrganizerProfile"
-              component={OrganizerProfile}
-            />
+            <Stack.Screen name="TabNavigation" component={TabNavigation} />
+            <Stack.Screen name="HomeFilters" component={HomeFilters} />
+
+            <Stack.Group>
+              <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
+              <Stack.Screen
+                name="FollowingOrganizersEvents"
+                component={FollowingOrganizersEvents}
+              />
+              <Stack.Screen
+                name="OrganizerProfile"
+                component={OrganizerProfile}
+              />
+              <Stack.Screen
+                name="FollowingOrganizersList"
+                component={FollowingOrganizersList}
+              />
+            </Stack.Group>
+
             <Stack.Screen
               name="NotificationsScene"
               component={NotificationsScene}
             />
-            <Stack.Screen
-              name="FollowingOrganizersEvents"
-              component={FollowingOrganizersEvents}
-            />
-            <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
-            <Stack.Screen name="TabNavigation" component={TabNavigation} />
+
             <Stack.Group>
               <Stack.Screen name="SignIn" component={SignInContainer} />
               <Stack.Screen
