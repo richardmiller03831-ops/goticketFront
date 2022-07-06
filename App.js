@@ -31,6 +31,7 @@ import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrgan
 import initApp from "./initApp";
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import NotificationsScene from "@Screens/Notifications/Notifications";
+import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
 
 const Stack = createNativeStackNavigator();
 
@@ -119,10 +120,10 @@ const App = () => {
               name="FollowingOrganizersList"
               component={FollowingOrganizersList}
             />
-            {/* <Stack.Screen
+            <Stack.Screen
               name="OrganizerProfile"
               component={OrganizerProfile}
-            /> */}
+            />
             <Stack.Screen
               name="NotificationsScene"
               component={NotificationsScene}

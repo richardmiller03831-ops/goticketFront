@@ -5,6 +5,7 @@ import notificationsIMG from "../../assets/notifications.png";
 import shareIMG from "../../assets/share.png";
 
 export const HeaderNavigate = ({
+  children,
   arrowBack = false,
   onBack,
   notifications = false,
@@ -36,6 +37,7 @@ export const HeaderNavigate = ({
           <Image style={{ height: "100%" }} source={shareIMG} />
         </Pressable>
       )}
+      {children}
     </View>
   );
 };

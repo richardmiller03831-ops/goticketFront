@@ -1,0 +1,96 @@
+import React from "react";
+import crashIMG from "@Assets/crashIMG.png";
+import like from "@Assets/like.png";
+import { Image, Pressable, StyleSheet, View } from "react-native";
+import AppText from "@Components/AppText";
+import { NextButton } from "@Components/NextButton";
+import { Like } from "@Components/Like";
+
+export const HomeCard = (props) => {
+  const {
+    name = "",
+    date = "",
+    location = "",
+    tickets = "",
+    price = "",
+    textInfo = "",
+    img = crashIMG,
+  } = props;
+  return (
+    <View style={styles.container}>
+      <View style={styles.containerImg}>
+        <Like />
+        <Image source={img} style={{ width: "auto", height: "100%" }} />
+      </View>
+      <View style={styles.info}>
+        <AppText style={styles.boldText}>{name}</AppText>
+        <View
+          style={{
+            flexDirection: "row",
+            justifyContent: "space-between",
+            alignItems: "flex-end",
+          }}
+        >
+          <View>
+            <AppText style={styles.textInfo}>{date}</AppText>
+            <AppText style={styles.textInfo}>{location}</AppText>
+          </View>
+          <View>
+            <AppText
+              style={[styles.boldText, { fontSize: 16, marginLeft: "auto" }]}
+            >
+              {price}
+            </AppText>
+            <AppText style={styles.textInfo}>Tickets: {tickets}</AppText>
+          </View>
+        </View>
+        <AppText
+          style={[
+            styles.textInfo,
+            { fontSize: 14, color: "#BDBDBD", marginTop: 9 },
+          ]}
+        >
+          {textInfo}
+        </AppText>
+        <NextButton style={{ marginTop: 16 }} onPress={() => false}>
+          Buy ticket
+        </NextButton>
+      </View>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    marginVertical: 10,
+    justifyContent: "space-between",
+  },
+
+  containerImg: {
+    width: "100%",
+    maxHeight: 220,
+  },
+
+  info: {
+    width: "auto",
+    padding: "5%",
+    justifyContent: "space-between",
+    borderWidth: 1,
+    borderColor: "#D8D8D8",
+  },
+
+  boldText: {
+    color: "#4F4F4F",
+    fontWeight: "500",
+    fontSize: 20,
+    lineHeight: 19,
+  },
+
+  textInfo: {
+    marginTop: 3,
+    fontWeight: "400",
+    fontSize: 12,
+    lineHeight: 17,
+    color: "#5B5B5B",
+  },
+});
