@@ -25,4 +25,50 @@ const user = {
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
 };
 
-export { auth, user };
+const guest = {
+  getList: async () => await axios.get("/guest"),
+  getList: async (id) => await axios.get(`/guest?id=${id}`),
+};
+
+const ticket = {
+  getList: async () => await axios.get("/ticket"),
+  getTicket: async (id) => await axios.get(`/ticket?id=${id}`),
+  buy: async (id, tickets) =>
+    await axios.post("/event/buy-tickets", {
+      id,
+      tickets,
+    }),
+};
+
+const event = {
+  getMe: async () => await axios.get("/event/me"),
+  getList: async () => await axios.get("/event"),
+  create: async (
+    name,
+    shortDescription,
+    fullDescription,
+    startDate,
+    endDate,
+    demo,
+    type,
+    bank,
+    address,
+    location,
+    tickets
+  ) =>
+    await axios.post("/event", {
+      name,
+      shortDescription,
+      fullDescription,
+      startDate,
+      endDate,
+      demo,
+      type,
+      bank,
+      address,
+      location,
+      tickets,
+    }),
+};
+
+export { auth, user, guest, ticket, event };

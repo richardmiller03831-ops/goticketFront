@@ -13,7 +13,6 @@ import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import AppText from "@Components/AppText";
 import { Wrapper } from "@Components/Wrapper";
 import userIMG from "@Assets/User.png";
-import rightArrow from "@Assets/rightArrow.png";
 
 const Item = (props) => {
   const { name, img, message, time } = props;

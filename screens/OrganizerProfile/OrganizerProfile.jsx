@@ -1,14 +1,14 @@
 import React, { useState } from "react";
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
-import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
-import { Avatar } from "../../components/Profile/Avatar";
+import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import { Avatar } from "@Components/Profile/Avatar";
 import userIMG from "../../assets/User.png";
-import { ButtonFollowing } from "../../components/Profile/ButtonFollowing";
-import { TabsCustom } from "../../components/Tabs";
+import { ButtonFollowing } from "@Components/Profile/ButtonFollowing";
+import { TabsCustom } from "@Components/Tabs";
 import { useNavigation } from "@react-navigation/native";
 import { SceneMap } from "react-native-tab-view";
-import AppText from "../../components/AppText";
-import CardItem from "../../components/Profile/CardItem";
+import AppText from "@Components/AppText";
+import CardItem from "@Components/Profile/CardItem";
 
 const EventsRoute = () => {
   const [cars, setCards] = useState([
