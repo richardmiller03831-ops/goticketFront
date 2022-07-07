@@ -4,13 +4,13 @@ import { NextButton } from "@Components/NextButton";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import closeICO from "@Assets/close.png";
 import AppText from "@Components/AppText";
-import { Container } from "@Components/Container";
+import { Wrapper } from "@/components/Wrapper";
 import CheckBox from "react-native-check-box";
 import { useNavigation } from "@react-navigation/native";
 
 const Block = ({ title, children, style }) => {
   return (
-    <View style={[{ marginBottom: 50 }, style]}>
+    <View style={style}>
       <AppText
         style={{
           fontSize: 24,
@@ -206,7 +206,7 @@ export const HomeFilters = () => {
           Filter
         </AppText>
       </HeaderNavigate>
-      <Container style={{ marginTop: 100 }}>
+      <Wrapper style={{ marginTop: 100 }}>
         <Block title="Date">
           <DateBlock />
         </Block>
@@ -217,7 +217,7 @@ export const HomeFilters = () => {
           <TicketsBlock />
         </Block>
         <NextButton onPress={addFilters}>Add filter</NextButton>
-      </Container>
+      </Wrapper>
     </SafeAreaView>
   );
 };

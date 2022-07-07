@@ -10,7 +10,7 @@ import searchIMG from "../assets/search.png";
 import filtersIMG from "../assets/filters.png";
 
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import { HomeContainer } from "@Containers/Home/HomeContainer";
+import { HomeContainer } from "@/containers/HomeContainer";
 
 const screenWidth = Dimensions.get("window").width;
 

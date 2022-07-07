@@ -1,3 +1,4 @@
+import React from "react";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
@@ -32,7 +33,7 @@ import initApp from "./initApp";
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import NotificationsScene from "@Screens/Notifications/Notifications";
 import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
-import { HomeFilters } from "@Containers/Home/Filters";
+import { HomeFilters } from "@/components/Home/Filters";
 
 const Stack = createNativeStackNavigator();
 
