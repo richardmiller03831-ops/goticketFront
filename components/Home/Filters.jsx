@@ -4,7 +4,7 @@ import { NextButton } from "@Components/NextButton";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import closeICO from "@Assets/close.png";
 import AppText from "@Components/AppText";
-import { Container } from "@Components/Container";
+import { Wrapper } from "@/components/Wrapper";
 import CheckBox from "react-native-check-box";
 import { useNavigation } from "@react-navigation/native";
 
@@ -97,12 +97,12 @@ export const HomeFilters = () => {
           Filter
         </AppText>
       </HeaderNavigate>
-      <Container style={{ marginTop: 100 }}>
+      <Wrapper style={{ marginTop: 100 }}>
         <Block title="Date">
           <DateBlock />
         </Block>
         <NextButton onPress={addFilters}>Buy ticket</NextButton>
-      </Container>
+      </Wrapper>
     </SafeAreaView>
   );
 };

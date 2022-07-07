@@ -1,10 +1,11 @@
 import React from "react";
-import crashIMG from "@Assets/crashIMG.png";
 import like from "@Assets/like.png";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import AppText from "@Components/AppText";
 import { NextButton } from "@Components/NextButton";
 import { Like } from "@Components/Like";
+import { SvgXml } from "react-native-svg";
+import crash from "@Assets/crash.svg";
 
 export const HomeCard = (props) => {
   const {
@@ -14,7 +15,7 @@ export const HomeCard = (props) => {
     tickets = "",
     price = "",
     textInfo = "",
-    img = crashIMG,
+    img = crash,
     onByTicket,
   } = props;
 
@@ -27,7 +28,8 @@ export const HomeCard = (props) => {
     <View style={styles.container}>
       <View style={styles.containerImg}>
         <Like />
-        <Image source={img} style={{ width: "auto", height: "100%" }} />
+
+        <SvgXml xml={img} height="100%" />
       </View>
       <View style={styles.info}>
         <AppText style={styles.boldText}>{name}</AppText>

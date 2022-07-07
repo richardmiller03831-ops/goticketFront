@@ -7,12 +7,13 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import { HeaderNavigate } from "../../components/Profile/HeaderNavigate";
 import { useNavigation } from "@react-navigation/native";
-import AppText from "../../components/AppText";
-import { Container } from "../../components/Container";
-import userIMG from "../../assets/User.png";
-import rightArrow from "../../assets/rightArrow.png";
+
+import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import AppText from "@Components/AppText";
+import { Wrapper } from "@Components/Wrapper";
+import userIMG from "@Assets/User.png";
+import rightArrow from "@Assets/rightArrow.png";
 
 const Item = (props) => {
   const { name, img, message, time } = props;
@@ -71,7 +72,7 @@ const NotificationsScene = () => {
   return (
     <SafeAreaView>
       <ScrollView>
-        <Container>
+        <Wrapper>
           <View>
             <HeaderNavigate
               style={{
@@ -104,7 +105,7 @@ const NotificationsScene = () => {
               />
             ))}
           </View>
-        </Container>
+        </Wrapper>
       </ScrollView>
     </SafeAreaView>
   );

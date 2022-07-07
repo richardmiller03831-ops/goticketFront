@@ -1,10 +1,10 @@
 import React, { useState } from "react";
 import { FlatList, View } from "react-native";
-import { HomeCard } from "@Containers/Home/HomeCard";
-import { Container } from "@Components/Container";
+import { HomeCard } from "@Components/Home/HomeCard";
+import { Wrapper } from "@Components/Wrapper";
 
 const renderItem = ({ item }) => (
-  <Container style={{ marginTop: 0 }}>
+  <Wrapper style={{ marginTop: 0 }}>
     <HomeCard
       key={item.id}
       name={item.name}
@@ -14,7 +14,7 @@ const renderItem = ({ item }) => (
       textInfo={item.textInfo}
       price={item.price}
     />
-  </Container>
+  </Wrapper>
 );
 
 export const HomeContainer = () => {
@@ -108,8 +108,26 @@ export const HomeContainer = () => {
       price: "$ 56",
     },
   ]);
+
+  const [skeletonData] = useState([
+    {
+      id: 1,
+      name: "",
+      date: "",
+      location: "",
+      tickets: "",
+      textInfo: "",
+      price: "",
+    },
+  ]);
+
   return (
     <View style={{ marginTop: 60 }}>
+      {/* <FlatList
+        data={skeletonData}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+      /> */}
       <FlatList
         data={data}
         renderItem={renderItem}

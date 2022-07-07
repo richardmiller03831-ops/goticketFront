@@ -1,11 +1,11 @@
+import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import HomeScreen from "@Screens/HomeScreen";
-import navigationIcon from "@Assets/navigationIcon.png";
-import activeNavigateIon from "@Assets/activeNavigateIon.png";
-import { Image } from "react-native";
 import AppText from "@Components/AppText";
 
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
+import { SvgXml } from "react-native-svg";
+import tabNavigationStar from "@Assets/tabNavigationStar.svg";
 const Tab = createBottomTabNavigator();
 
 const TabNavigation = () => {
@@ -28,10 +28,7 @@ const TabNavigation = () => {
             </AppText>
           ),
           tabBarIcon: ({ focused }) => (
-            <Image
-              source={focused ? activeNavigateIon : navigationIcon}
-              style={{ width: 20, height: 20 }}
-            />
+            <SvgXml width="20" height="20" xml={tabNavigationStar} />
           ),
         })}
       />
@@ -47,10 +44,7 @@ const TabNavigation = () => {
             </AppText>
           ),
           tabBarIcon: ({ focused }) => (
-            <Image
-              source={focused ? activeNavigateIon : navigationIcon}
-              style={{ width: 20, height: 20 }}
-            />
+            <SvgXml width="20" height="20" xml={tabNavigationStar} />
           ),
         })}
       />
@@ -66,10 +60,7 @@ const TabNavigation = () => {
             </AppText>
           ),
           tabBarIcon: ({ focused }) => (
-            <Image
-              source={focused ? activeNavigateIon : navigationIcon}
-              style={{ width: 20, height: 20 }}
-            />
+            <SvgXml width="20" height="20" xml={tabNavigationStar} />
           ),
         })}
       />
@@ -85,10 +76,7 @@ const TabNavigation = () => {
             </AppText>
           ),
           tabBarIcon: ({ focused }) => (
-            <Image
-              source={focused ? activeNavigateIon : navigationIcon}
-              style={{ width: 20, height: 20 }}
-            />
+            <SvgXml width="20" height="20" xml={tabNavigationStar} />
           ),
         })}
       />

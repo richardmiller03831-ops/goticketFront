@@ -50,7 +50,7 @@
   "devDependencies": {
     "@babel/core": "^7.12.9",
     "@expo/webpack-config": "^0.16.25",
-    "react-native-svg-transformer": "^1.0.0"
+    "babel-plugin-inline-import": "^3.0.0"
   },
   "private": true
 }
