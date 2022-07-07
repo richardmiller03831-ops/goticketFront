@@ -10,7 +10,7 @@ import { useNavigation } from "@react-navigation/native";
 
 const Block = ({ title, children, style }) => {
   return (
-    <View style={style}>
+    <View style={[{ marginBottom: 50 }, style]}>
       <AppText
         style={{
           fontSize: 24,
@@ -39,14 +39,8 @@ const DateBlock = () => {
     setOfAdding((prev) => !prev);
   };
   return (
-    <View style={{ flexDirection: "row", paddingTop: 18 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          marginRight: 30,
-        }}
-      >
+    <View style={{ flexDirection: "row" }}>
+      <View style={styles.checkBoxContainer}>
         <CheckBox
           checkedCheckBoxColor="#4F4F4F"
           onClick={ofTheEvent}
@@ -56,7 +50,7 @@ const DateBlock = () => {
           of the event
         </AppText>
       </View>
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
+      <View style={styles.checkBoxContainer}>
         <CheckBox
           checkedCheckBoxColor="#4F4F4F"
           onClick={ofAdding}
@@ -64,6 +58,121 @@ const DateBlock = () => {
         />
         <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
           of adding
+        </AppText>
+      </View>
+    </View>
+  );
+};
+
+//Type of event
+const TicketsOfEvent = () => {
+  const [checkBoxes, setCheckBoxes] = useState([
+    {
+      id: 1,
+      value: "Music",
+      active: false,
+    },
+    {
+      id: 2,
+      value: "Concert",
+      active: false,
+    },
+    {
+      id: 3,
+      value: "Dance",
+      active: false,
+    },
+    {
+      id: 4,
+      value: "Education",
+      active: false,
+    },
+    {
+      id: 5,
+      value: "Conference",
+      active: false,
+    },
+    {
+      id: 6,
+      value: "Workshop",
+      active: false,
+    },
+    {
+      id: 7,
+      value: "Festival",
+      active: false,
+    },
+    {
+      id: 8,
+      value: "DJ-set",
+      active: false,
+    },
+    {
+      id: 9,
+      value: "Аrt",
+      active: false,
+    },
+    {
+      id: 10,
+      value: "Theater",
+      active: false,
+    },
+    {
+      id: 11,
+      value: "Cinema",
+      active: false,
+    },
+    {
+      id: 12,
+      value: "Exhibition",
+      active: false,
+    },
+  ]);
+
+  const onlyInStock = (id) => {
+    setCheckBoxes((prev) =>
+      prev.map((element) =>
+        element.id === id ? { ...element, active: !element.active } : element
+      )
+    );
+  };
+
+  return (
+    <View style={{ flexDirection: "row", paddingTop: 18, flexWrap: "wrap" }}>
+      {checkBoxes.map((item) => (
+        <View style={styles.checkBoxContainer}>
+          <CheckBox
+            checkedCheckBoxColor="#4F4F4F"
+            onClick={() => onlyInStock(item.id)}
+            isChecked={item.active}
+          />
+          <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+            {item.value}
+          </AppText>
+        </View>
+      ))}
+    </View>
+  );
+};
+
+//Tickets
+const TicketsBlock = () => {
+  const [isOnlyInStock, setOnlyInStock] = useState(false);
+
+  const onlyInStock = () => {
+    setOnlyInStock((prev) => !prev);
+  };
+
+  return (
+    <View style={{ flexDirection: "row" }}>
+      <View style={styles.checkBoxContainer}>
+        <CheckBox
+          checkedCheckBoxColor="#4F4F4F"
+          onClick={onlyInStock}
+          isChecked={isOnlyInStock}
+        />
+        <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+          only in stock
         </AppText>
       </View>
     </View>
@@ -101,7 +210,13 @@ export const HomeFilters = () => {
         <Block title="Date">
           <DateBlock />
         </Block>
-        <NextButton onPress={addFilters}>Buy ticket</NextButton>
+        <Block title="Type of event">
+          <TicketsOfEvent />
+        </Block>
+        <Block title="Tickets">
+          <TicketsBlock />
+        </Block>
+        <NextButton onPress={addFilters}>Add filter</NextButton>
       </Container>
     </SafeAreaView>
   );
@@ -117,5 +232,20 @@ const styles = StyleSheet.create({
     position: "absolute",
     zIndex: 2,
     backgroundColor: "white",
+  },
+
+  checkBoxWrapper: {
+    width: "23.3%",
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 22,
+    marginRight: 30,
+  },
+  checkBoxContainer: {
+    width: "23.3%",
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 22,
+    marginRight: 30,
   },
 });
