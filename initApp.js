@@ -4,11 +4,21 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { setToken } from "./token";
 
 const initApp = async () => {
-  const token = await AsyncStorage.getItem("accessToken").catch((err) => {
-    console.log("initApp AsyncStorage error:", err);
-  });
+  let token;
+  try {
+    token = await AsyncStorage.getItem("accessToken").catch((err) => {
+      console.log("initApp AsyncStorage error:", err);
+    });
+  } catch (error) {
+    return { token: null };
+  }
 
-  const decodedToken = await jwtDecode(token);
+  let decodedToken;
+  try {
+    decodedToken = await jwtDecode(token);
+  } catch (error) {
+    return { token: null };
+  }
 
   if (decodedToken.exp > Date.now() / 1000) {
     setToken(token);
