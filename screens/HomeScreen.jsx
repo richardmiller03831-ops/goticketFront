@@ -2,15 +2,16 @@ import React from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Dimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { Image, Pressable, StyleSheet, View } from "react-native";
+import { Image, Pressable, StyleSheet } from "react-native";
+
+import locationIMG from "@Assets/location.png";
+import searchIMG from "@Assets/search.png";
+import filtersSVG from "@Assets/filters.svg";
 
 import AppText from "@Components/AppText";
-import locationIMG from "../assets/location.png";
-import searchIMG from "../assets/search.png";
-import filtersIMG from "../assets/filters.png";
-
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { HomeContainer } from "@/containers/HomeContainer";
+import { SvgXml } from "react-native-svg";
 
 const screenWidth = Dimensions.get("window").width;
 
@@ -35,7 +36,7 @@ const HomeScreen = () => {
         style={styles.buttonFilter}
         onPress={() => navigation.navigate("HomeFilters")}
       >
-        <Image source={filtersIMG} />
+        <SvgXml xml={filtersSVG} />
       </Pressable>
     </SafeAreaView>
   );

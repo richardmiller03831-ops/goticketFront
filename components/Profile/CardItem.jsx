@@ -1,7 +1,8 @@
 import React from "react";
 import { Image, StyleSheet, View } from "react-native";
 import AppText from "../AppText";
-import crashIMG from "../../assets/crashIMG.png";
+import crash from "@Assets/crash.svg";
+import { SvgXml } from "react-native-svg";
 
 const CardItem = (props) => {
   const {
@@ -10,12 +11,12 @@ const CardItem = (props) => {
     location = "",
     tickets = "",
     price = "",
-    img = crashIMG,
+    img = crash,
   } = props;
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
-        <Image source={img} style={{ width: "100%" }} />
+        <SvgXml xml={img} height="100%" />
       </View>
       <View style={styles.info}>
         <AppText style={styles.boldText}>{name}</AppText>

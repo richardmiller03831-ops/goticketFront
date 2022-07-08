@@ -6,7 +6,15 @@ import AppText from "@Components/AppText";
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import { SvgXml } from "react-native-svg";
 import tabNavigationStar from "@Assets/tabNavigationStar.svg";
+import tabNavigationStarOn from "@Assets/tabNavigationStarOn.svg";
 const Tab = createBottomTabNavigator();
+
+const TabBarIcon = ({ focused }) =>
+  focused ? (
+    <SvgXml width="20" height="20" xml={tabNavigationStarOn} />
+  ) : (
+    <SvgXml width="20" height="20" xml={tabNavigationStar} />
+  );
 
 const TabNavigation = () => {
   return (
@@ -27,9 +35,7 @@ const TabNavigation = () => {
               Home
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => (
-            <SvgXml width="20" height="20" xml={tabNavigationStar} />
-          ),
+          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -43,9 +49,7 @@ const TabNavigation = () => {
               Tickets
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => (
-            <SvgXml width="20" height="20" xml={tabNavigationStar} />
-          ),
+          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -59,9 +63,7 @@ const TabNavigation = () => {
               Events
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => (
-            <SvgXml width="20" height="20" xml={tabNavigationStar} />
-          ),
+          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -75,9 +77,7 @@ const TabNavigation = () => {
               Profile
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => (
-            <SvgXml width="20" height="20" xml={tabNavigationStar} />
-          ),
+          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
         })}
       />
     </Tab.Navigator>
