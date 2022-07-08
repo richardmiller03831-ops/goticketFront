@@ -4,7 +4,7 @@ import useQuery from "@Hooks/useQuery";
 import { useNavigation } from "@react-navigation/native";
 import ProfileScreen from "@Screens/Profile/ProfileScreen";
 import { user as userRequest } from "@Server";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
 
 const ProfileContainer = () => {

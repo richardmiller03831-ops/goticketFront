@@ -1,6 +1,6 @@
 import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import rightArrow from "../../assets/rightArrow.png";
+import rightArrow from "@Assets/rightArrow.png";
 
 const Params = ({
   text,

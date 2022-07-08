@@ -1,4 +1,5 @@
-import { setToken } from "../token";
+import React from "react";
+import { setToken } from "@/token";
 
 const useQuery = async (query) => {
   try {
