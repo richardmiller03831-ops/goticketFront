@@ -1,8 +1,8 @@
 import React from "react";
 import { Image, Pressable, StyleSheet, View } from "react-native";
 import { HeaderBack } from "../HeaderBack";
-import notificationsIMG from "../../assets/notifications.png";
-import shareIMG from "../../assets/share.png";
+import notificationsIMG from "@Assets/notifications.png";
+import shareIMG from "@Assets/share.png";
 
 export const HeaderNavigate = ({
   children,

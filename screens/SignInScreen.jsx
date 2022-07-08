@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import PhoneInput from "react-native-phone-input";
 import { StyleSheet, Text, View } from "react-native";
 
