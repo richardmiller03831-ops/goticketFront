@@ -11,7 +11,7 @@ import AppText from "@Components/AppText";
 import CardItem from "@Components/Profile/CardItem";
 
 const EventsRoute = () => {
-  const [cars, setCards] = useState([
+  const [cards, setCards] = useState([
     {
       id: 1,
       name: "Rhythm Büro: Natura 2021",
@@ -80,7 +80,7 @@ const EventsRoute = () => {
   return (
     <SafeAreaView>
       <ScrollView>
-        {cars.map((item) => (
+        {cards.map((item) => (
           <CardItem
             key={item.id}
             name={item.name}
