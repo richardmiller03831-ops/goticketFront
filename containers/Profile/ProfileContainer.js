@@ -1,3 +1,4 @@
+import React from "react";
 import GlobalLoader from "@Components/GlobalLoader";
 import useQuery from "@Hooks/useQuery";
 import { useNavigation } from "@react-navigation/native";

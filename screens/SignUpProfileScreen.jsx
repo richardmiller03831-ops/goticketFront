@@ -1,3 +1,4 @@
+import React from "react";
 import { useState } from "react";
 import AuthWrapper from "@Components/AuthWrapper";
 import { ScrollView, StyleSheet } from "react-native";

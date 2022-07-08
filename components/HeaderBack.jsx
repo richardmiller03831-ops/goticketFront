@@ -1,3 +1,4 @@
+import React from "react";
 import { Image, Pressable } from "react-native";
 import arrowBack from "../assets/arrowBack.png";
 
