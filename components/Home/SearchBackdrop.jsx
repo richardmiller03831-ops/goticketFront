@@ -1,0 +1,93 @@
+import React, { useState } from "react";
+import { StyleSheet, View } from "react-native";
+import AppText from "@Components/AppText";
+import { Backdrop } from "react-native-backdrop";
+import RadioGroup from "react-native-radio-buttons-group";
+
+export const SearchBackdrop = ({ showBackdrop, setSelectedSort }) => {
+  const [radioButtons] = useState([
+    {
+      id: "1",
+      label: "Relevance",
+      value: "relevance",
+      containerStyle: {
+        display: "flex",
+        flexDirection: "row-reverse",
+        justifyContent: "space-between",
+        width: "100%",
+        marginBottom: "7%",
+      },
+      selected: true,
+    },
+    {
+      id: "2",
+      label: "Date",
+      value: "date",
+      containerStyle: {
+        display: "flex",
+        flexDirection: "row-reverse",
+        justifyContent: "space-between",
+        width: "100%",
+      },
+    },
+  ]);
+
+  function onPressRadioButton(buttons) {
+    console.log("BUTTONS", buttons);
+    const selectedValue = buttons.find((button) => button.selected);
+    console.log("SELECTED", selectedValue);
+    setSelectedSort({ value: selectedValue.value, label: selectedValue.label });
+  }
+
+  return (
+    <Backdrop
+      visible={showBackdrop}
+      //   handleOpen={handleOpen}
+      //   handleClose={handleClose}
+      onClose={() => {}}
+      swipeConfig={{
+        velocityThreshold: 0.3,
+        directionalOffsetThreshold: 80,
+      }}
+      animationConfig={{
+        speed: 14,
+        bounciness: 4,
+      }}
+      overlayColor="rgba(0,0,0,0.32)"
+      containerStyle={{
+        borderColor: "#fff",
+        backgroundColor: "#fff",
+        borderTopStartRadius: 10,
+        borderTopEndRadius: 10,
+      }}
+    >
+      <View
+        style={{
+          minHeight: "30%",
+          padding: 16,
+          display: "flex",
+          justifyContent: "space-around",
+          flexDirection: "column",
+        }}
+      >
+        <AppText
+          weight={700}
+          style={{ fontSize: 22, marginTop: 8, marginBottom: 4 }}
+        >
+          Sort events by
+        </AppText>
+        <RadioGroup
+          containerStyle={{
+            width: "100%",
+          }}
+          radioButtons={radioButtons}
+          onPress={onPressRadioButton}
+        />
+      </View>
+    </Backdrop>
+  );
+};
+
+const styles = StyleSheet.create({
+  test: {},
+});

@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 import { Picker } from "@react-native-picker/picker";
 
-const AppPicker = ({ items, selectedValue, onValueChange, style }) => {
+const AppPicker = ({ items = [], selectedValue, onValueChange, style }) => {
   return (
     <View style={[styles.picker, { ...style }]}>
       <Picker selectedValue={selectedValue} onValueChange={onValueChange}>

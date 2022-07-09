@@ -1,6 +1,6 @@
 import React from "react";
 import like from "@Assets/like.png";
-import { StyleSheet, View } from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import AppText from "@Components/AppText";
 import { NextButton } from "@Components/NextButton";
 import { Like } from "@Components/Like";
@@ -15,7 +15,7 @@ export const HomeCard = (props) => {
     tickets = "",
     price = "",
     textInfo = "",
-    img = crash,
+    img = null,
     onByTicket,
   } = props;
 
@@ -29,7 +29,11 @@ export const HomeCard = (props) => {
       <View style={styles.containerImg}>
         <Like />
 
-        <SvgXml xml={img} height="100%" />
+        {img ? (
+          <Image source={img} style={{ height: "100%" }} />
+        ) : (
+          <SvgXml xml={crash} height="100%" />
+        )}
       </View>
       <View style={styles.info}>
         <AppText style={styles.boldText}>{name}</AppText>

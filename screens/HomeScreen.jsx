@@ -27,7 +27,10 @@ const HomeScreen = () => {
         <AppText style={{ color: "#000000", fontWeight: "800", fontSize: 14 }}>
           Events
         </AppText>
-        <Pressable style={{ height: 18 }} onPress={() => alert("search")}>
+        <Pressable
+          style={{ height: 18 }}
+          onPress={() => navigation.navigate("HomeSearch")}
+        >
           <Image style={{ height: "100%" }} source={searchIMG} />
         </Pressable>
       </HeaderNavigate>
