@@ -6,6 +6,7 @@ import userIMG from "@Assets/User.png";
 import AppText from "@Components/AppText";
 import rightArrow from "@Assets/rightArrow.png";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import { Wrapper } from "@Components/Wrapper";
 
 const CardOrganizers = (props) => {
   const { name = "", img, city, events, soon } = props;
@@ -81,7 +82,7 @@ export const FollowingOrganizersList = () => {
   ]);
 
   return (
-    <Container>
+    <Wrapper>
       <View style={{ marginBottom: 20 }}>
         <HeaderNavigate
           style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
@@ -110,7 +111,7 @@ export const FollowingOrganizersList = () => {
           soon={item.soon}
         />
       ))}
-    </Container>
+    </Wrapper>
   );
 };
 
