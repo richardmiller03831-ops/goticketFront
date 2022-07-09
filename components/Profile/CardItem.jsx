@@ -1,7 +1,8 @@
 import React from "react";
-import { Image, StyleSheet, View } from "react-native";
+import { Pressable, StyleSheet, View } from "react-native";
 import AppText from "../AppText";
 import crash from "@Assets/crash.svg";
+import close from "@Assets/close.svg";
 import { SvgXml } from "react-native-svg";
 
 const CardItem = (props) => {
@@ -9,35 +10,54 @@ const CardItem = (props) => {
     name = "",
     date = "",
     location = "",
-    tickets = "",
     price = "",
     img = crash,
+    values = {
+      name: 0,
+      value: "",
+    },
+    deleteButton = false,
+    onDelete,
+    children,
   } = props;
+
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
-        <SvgXml xml={img} height="100%" />
+        <SvgXml xml={img} width="100%" height="100%" />
       </View>
       <View style={styles.info}>
-        <AppText style={styles.boldText}>{name}</AppText>
-        <View
-          style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-          }}
-        >
-          <View>
-            <AppText style={styles.textInfo}>{date}</AppText>
-            <AppText style={styles.textInfo}>{location}</AppText>
-            <AppText style={[styles.textInfo, { fontSize: 13 }]}>
-              Tickets: {tickets}
-            </AppText>
+        <View style={{ width: deleteButton ? "85%" : "100%" }}>
+          <AppText style={styles.boldText}>{name}</AppText>
+          <View
+            style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "flex-end",
+            }}
+          >
+            <View>
+              <AppText style={styles.textInfo}>{date}</AppText>
+              <AppText style={styles.textInfo}>{location}</AppText>
+              {!!values.name && (
+                <AppText style={[styles.textInfo, { fontSize: 13 }]}>
+                  {values.name}: {values.value}
+                </AppText>
+              )}
+            </View>
+
+            {!!price && <AppText style={styles.boldText}>{price}</AppText>}
           </View>
-          <View>
-            <AppText style={styles.boldText}>{price}</AppText>
-          </View>
+          {children}
         </View>
+        {deleteButton && (
+          <Pressable
+            style={{ height: 20, marginLeft: "auto" }}
+            onPress={onDelete}
+          >
+            <SvgXml xml={close} />
+          </Pressable>
+        )}
       </View>
     </View>
   );
@@ -50,13 +70,15 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   containerImg: {
-    width: 130,
+    width: "45%",
+    height: 102,
+    marginRight: 13,
   },
 
   info: {
-    width: "auto",
+    width: "55%",
     paddingRight: "5%",
-    justifyContent: "space-between",
+    flexDirection: "row",
   },
 
   boldText: {
