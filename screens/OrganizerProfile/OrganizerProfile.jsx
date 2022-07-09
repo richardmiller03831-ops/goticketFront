@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
+import {
+  Dimensions,
+  FlatList,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { Avatar } from "@Components/Profile/Avatar";
 import userIMG from "../../assets/User.png";
@@ -14,7 +22,7 @@ const EventsRoute = () => {
   const [cards, setCards] = useState([
     {
       id: 1,
-      name: "Rhythm Büro: Natura 2021",
+      name: "Rhythm Büro: Natura 2022",
       date: "Jul 3th 2022, 19:99",
       location: "Kyiv, Soborna, 6",
       tickets: "1200/945",
@@ -77,21 +85,23 @@ const EventsRoute = () => {
       price: "$ 56",
     },
   ]);
+
   return (
-    <SafeAreaView>
-      <ScrollView>
-        {cards.map((item) => (
+    <View style={{ height: 400 }}>
+      <FlatList
+        data={cards}
+        renderItem={({ item }) => (
           <CardItem
             key={item.id}
             name={item.name}
             date={item.date}
             location={item.location}
-            tickets={item.tickets}
+            values={{ name: "Tickets", value: item.tickets }}
             price={item.price}
           />
-        ))}
-      </ScrollView>
-    </SafeAreaView>
+        )}
+      />
+    </View>
   );
 };
 
@@ -141,14 +151,30 @@ const OrganizerProfile = () => {
           <ButtonFollowing onPress={() => alert("Following")} />
         </View>
       </View>
-      <View style={{ marginTop: 20, paddingHorizontal: "5%" }}>
-        <TabsCustom renderScene={renderScene} routes={routes} />
-      </View>
+      <SafeAreaView>
+        <View style={{ marginTop: 20, paddingHorizontal: "5%" }}>
+          <TabsCustom renderScene={renderScene} routes={routes} />
+        </View>
+      </SafeAreaView>
     </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginTop: StatusBar.currentHeight || 0,
+  },
+  item: {
+    backgroundColor: "#f9c2ff",
+    padding: 20,
+    marginVertical: 8,
+    marginHorizontal: 16,
+  },
+  title: {
+    fontSize: 32,
+  },
+
   containerHeading: {
     display: "flex",
     alignItems: "center",
