@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import {
   Dimensions,
@@ -15,6 +14,7 @@ import AppText from "@Components/AppText";
 import { CustomCarousel } from "@Components/CustomCarousel";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { ButtonFollowing } from "@Components/Profile/ButtonFollowing";
+import { Wrapper } from "@Components/Wrapper";
 
 const Card = (props) => {
   const { name = "", img, onClick } = props;
@@ -51,7 +51,7 @@ export const FollowingOrganizersEvents = () => {
   ]);
 
   return (
-    <Container>
+    <Wrapper>
       <View style={{ marginBottom: 32 }}>
         <HeaderNavigate
           style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
@@ -88,7 +88,7 @@ export const FollowingOrganizersEvents = () => {
           <Card img={item.img} name={item.name} onClick={() => alert("wwww")} />
         )}
       />
-    </Container>
+    </Wrapper>
   );
 };
 
