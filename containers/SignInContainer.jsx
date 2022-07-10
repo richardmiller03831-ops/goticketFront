@@ -25,6 +25,8 @@ const SignInContainer = () => {
 
     const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
 
+    console.log("DATA", data);
+
     if (!ok) {
       Toast.show({
         type: "error",

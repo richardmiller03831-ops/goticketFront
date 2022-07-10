@@ -20,6 +20,8 @@ import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
 import { useNavigation } from "@react-navigation/native";
 import { AppIconInput } from "../AppIconInput";
 
+import searchIcon from "@Assets/searchIcon.svg";
+
 const SearchCard = (props) => {
   const { name = "", date = "", location = "", img = null } = props;
 
@@ -132,7 +134,13 @@ export const HomeSearch = () => {
           </Pressable>
         </HeaderNavigate>
         <Wrapper style={{ marginTop: 100 }}>
-          <AppIconInput />
+          <AppIconInput
+            icon={searchIcon}
+            onChangeText={setSearchText}
+            value={searchText}
+            placeholder="Search"
+            style={{ marginBottom: 36 }}
+          />
           <View
             style={{
               display: "flex",
