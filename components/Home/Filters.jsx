@@ -15,9 +15,70 @@ import { Wrapper } from "@/components/Wrapper";
 import CheckBox from "react-native-check-box";
 import { useNavigation } from "@react-navigation/native";
 import { Calendar } from "react-native-calendars";
-import Slider from "@react-native-community/slider";
 
 import getTimeForCalendar from "@Helpers/getTimeForCalendar";
+import { Slider } from "@miblanchard/react-native-slider";
+
+const DEFAULT_VALUE = 0.2;
+const borderWidth = 2;
+const trackMarkStyles = StyleSheet.create({
+  activeMark: {
+    borderColor: "red",
+    borderWidth,
+    left: -borderWidth / 2,
+  },
+  inactiveMark: {
+    borderColor: "grey",
+    borderWidth,
+    left: -borderWidth / 2,
+  },
+});
+
+const SliderContainer = (props) => {
+  const { caption, sliderValue, trackMarks } = props;
+  const [value, setValue] = React.useState(
+    sliderValue ? sliderValue : DEFAULT_VALUE
+  );
+  let renderTrackMarkComponent;
+
+  if (trackMarks?.length && (!Array.isArray(value) || value?.length === 1)) {
+    renderTrackMarkComponent = (index) => {
+      const currentMarkValue = trackMarks[index];
+      const currentSliderValue =
+        value || (Array.isArray(value) && value[0]) || 0;
+      const style =
+        currentMarkValue > Math.max(currentSliderValue)
+          ? trackMarkStyles.activeMark
+          : trackMarkStyles.inactiveMark;
+      return <View style={style} />;
+    };
+  }
+
+  const renderChildren = () => {
+    return React.Children.map(props.children, (child) => {
+      if (!!child && child.type === Slider) {
+        return React.cloneElement(child, {
+          onValueChange: setValue,
+          renderTrackMarkComponent,
+          trackMarks,
+          value,
+        });
+      }
+
+      return child;
+    });
+  };
+
+  return (
+    <View style={styles.sliderContainer}>
+      <View style={styles.titleContainer}>
+        <AppText>{caption}</AppText>
+        <AppText>{Array.isArray(value) ? value.join(" - ") : value}</AppText>
+      </View>
+      {renderChildren()}
+    </View>
+  );
+};
 
 const Block = ({ title, children, style }) => {
   return (
@@ -186,6 +247,7 @@ const TicketsOfEvent = () => {
   );
 };
 
+// Place
 const PlaceSlider = () => {
   return (
     <View>
@@ -193,13 +255,17 @@ const PlaceSlider = () => {
         show places near you at a distance, km
       </AppText>
       <AppText style={styles.placeText}>min —100m, max — 400m</AppText>
-      <Slider
-        style={{ width: "100%", height: 40 }}
-        minimumValue={0}
-        maximumValue={1}
-        minimumTrackTintColor="#FFFFFF"
-        maximumTrackTintColor="#000000"
-      />
+      <SliderContainer trackMarks={[100, 200, 300, 400]}>
+        <Slider
+          animateTransitions
+          maximumTrackTintColor="#d3d3d3"
+          maximumValue={400}
+          minimumTrackTintColor="#1fb28a"
+          minimumValue={100}
+          step={2}
+          thumbTintColor="#1a9274"
+        />
+      </SliderContainer>
     </View>
   );
 };
