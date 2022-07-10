@@ -7,6 +7,7 @@ import useQuery from "@Hooks/useQuery";
 import { auth } from "@Server";
 import isValid from "@Helpers/isValid";
 import SignUpProfileScreen from "@Screens/SignUpProfileScreen";
+import sleep from "@/helpers/sleep";
 
 const SignUpProfileContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
@@ -56,7 +57,19 @@ const SignUpProfileContainer = ({ route }) => {
       )
     );
 
+    console.log("message", message);
+
     if (!ok) {
+      if (Array.isArray(message)) {
+        message.forEach(async (content) => {
+          Toast.show({
+            type: "error",
+            text1: content,
+          });
+          await sleep(1500);
+        });
+        return;
+      }
       Toast.show({
         type: "error",
         text1: message,
