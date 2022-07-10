@@ -4,9 +4,8 @@ import { HomeCard } from "@Components/Home/HomeCard";
 import { Wrapper } from "@Components/Wrapper";
 
 const renderItem = ({ item }) => (
-  <Wrapper style={{ marginTop: 0 }}>
+  <Wrapper key={item.id} style={{ marginTop: 0 }}>
     <HomeCard
-      key={item.id}
       name={item.name}
       date={item.date}
       location={item.location}

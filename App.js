@@ -30,10 +30,11 @@ import { setToken } from "./token";
 import TabNavigation from "@Navigation/TabNavigation";
 import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrganizersEvents";
 import initApp from "./initApp";
-import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import NotificationsScene from "@Screens/Notifications/Notifications";
 import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
-import { HomeFilters } from "@/components/Home/Filters";
+import { HomeFilters } from "@Components/Home/Filters";
+import { HomeSearch } from "@Components/Home/Search";
+import { CitySelect } from "@Components/Home/CitySelect";
 
 const Stack = createNativeStackNavigator();
 
@@ -120,6 +121,8 @@ const App = () => {
           >
             <Stack.Screen name="TabNavigation" component={TabNavigation} />
             <Stack.Screen name="HomeFilters" component={HomeFilters} />
+            <Stack.Screen name="HomeSearch" component={HomeSearch} />
+            <Stack.Screen name="CitySelect" component={CitySelect} />
 
             <Stack.Group>
               <Stack.Screen name="ProfileEdit" component={ProfileEdit} />

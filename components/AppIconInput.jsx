@@ -1,0 +1,39 @@
+import React from "react";
+import { StyleSheet, TextInput, View } from "react-native";
+import { SvgXml } from "react-native-svg";
+import searchIcon from "@Assets/searchIcon.svg";
+
+export const AppIconInput = () => {
+  return (
+    <View style={styles.searchSection}>
+      <SvgXml xml={searchIcon} />
+      <TextInput
+        style={styles.input}
+        placeholder="User Nickname"
+        underlineColorAndroid="transparent"
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  searchSection: {
+    flex: 1,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "#fff",
+  },
+  searchIcon: {
+    padding: 10,
+  },
+  input: {
+    flex: 1,
+    paddingTop: 10,
+    paddingRight: 10,
+    paddingBottom: 10,
+    paddingLeft: 0,
+    backgroundColor: "#fff",
+    color: "#424242",
+  },
+});
