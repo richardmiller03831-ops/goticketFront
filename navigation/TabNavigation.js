@@ -1,6 +1,7 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import HomeScreen from "@Screens/HomeScreen";
+import TicketsScreen from "@Screens/TicketsScreen";
 import AppText from "@Components/AppText";
 
 import ProfileContainer from "@Containers/Profile/ProfileContainer";
@@ -40,7 +41,7 @@ const TabNavigation = () => {
       />
       <Tab.Screen
         name="Tickets"
-        component={HomeScreen}
+        component={TicketsScreen}
         options={() => ({
           tabBarLabel: ({ focused }) => (
             <AppText
