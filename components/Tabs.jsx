@@ -1,5 +1,5 @@
 import React from "react";
-import { Dimensions, Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 
 const FirstRoute = () => (
@@ -14,31 +14,24 @@ const renderTabBarC = (props) => (
   <View>
     <TabBar
       {...props}
-      indicatorStyle={{ backgroundColor: "white" }}
-      // renderTabBarItem={({
-      //   route,
-      //   focused,
-      //   navigationState: { routes },
-      //   ...propss
-      // }) => {
-      //   console.log("routes", routes);
-      //   console.log("props", props);
-      //   return (
-      //     <Pressable onPress={() => props.jumpTo(route.key)}>
-      //       <Text
-      //         style={{
-      //           color: "black",
-      //           fontSize: 15,
-      //           minWidth: 100,
-      //           textAlign: "center",
-      //         }}
-      //       >
-      //         {propss.key}
-      //       </Text>
-      //     </Pressable>
-      //   );
-      // }}
-
+      indicatorStyle={{
+        backgroundColor: "#636366",
+        height: "100%",
+        borderRadius: 7,
+        borderWidth: 1,
+        borderColor: "rgba(0, 0, 0, 0.04)",
+      }}
+      initialLayout={{ backgroundColor: "white" }}
+      tabStyle={{
+        minHeight: 32,
+        padding: 0,
+        borderRadius: 7,
+      }}
+      renderLabel={({ route, focused, color }) => (
+        <Text style={{ color: focused ? color : "#A9A9A9" }}>
+          {route.title}
+        </Text>
+      )}
       labelStyle={styles.tabLabel}
       style={styles.tab}
     />
@@ -51,12 +44,12 @@ export const TabsCustom = ({
   renderTabBar = renderTabBarC,
   style,
 }) => {
-  const [index, setIndex] = React.useState(1);
+  const [index, setIndex] = React.useState(0);
   return (
     <View style={[{ width: "100%", height: "100%" }, style]}>
       <TabView
         navigationState={{ index, routes }}
-        renderScene={renderScene}
+        renderScene={(props) => renderScene(props)}
         renderTabBar={renderTabBar}
         onIndexChange={setIndex}
       />
@@ -66,7 +59,7 @@ export const TabsCustom = ({
 
 const styles = StyleSheet.create({
   tab: {
-    backgroundColor: "#636366",
+    backgroundColor: "#dedee0",
     borderWidth: 0.5,
     borderColor: "rgba(0, 0, 0, 0.04)",
     borderRadius: 9,
