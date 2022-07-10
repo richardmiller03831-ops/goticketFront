@@ -27,7 +27,11 @@ const user = {
 
 const guest = {
   getList: async () => await axios.get("/guest"),
-  getList: async (id) => await axios.get(`/guest?id=${id}`),
+  // getList: async (id) => await axios.get(`/guest?id=${id}`),
+};
+
+const profile = {
+  updateProfile: async (data) => await axios.put("/user/profile", data),
 };
 
 const ticket = {
@@ -71,4 +75,4 @@ const event = {
     }),
 };
 
-export { auth, user, guest, ticket, event };
+export { auth, user, guest, ticket, event, profile };
