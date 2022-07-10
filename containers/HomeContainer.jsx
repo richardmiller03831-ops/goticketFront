@@ -16,6 +16,7 @@ const renderItem = ({ item }) => (
       tickets={item.tickets}
       textInfo={item.textInfo}
       price={item.price}
+      event={item.event}
     />
   </Wrapper>
 );
@@ -106,6 +107,7 @@ export const HomeContainer = () => {
   useEffect(() => {
     (async () => {
       const { data, message, ok } = await useQuery(event.getList());
+      console.log({ data, message, ok });
 
       if (!ok) {
         Toast.show({
@@ -116,7 +118,6 @@ export const HomeContainer = () => {
       }
 
       const mappedData = data.map((item) => {
-        console.log("item.id", item.id);
         return {
           id: item?.id || "id:",
           name: item?.name || "name",
@@ -125,6 +126,7 @@ export const HomeContainer = () => {
           tickets: item?.bank || "tickets",
           textInfo: item?.fullDescription || "textInfo",
           price: "12 $",
+          event: item
         };
       });
       setData(mappedData);

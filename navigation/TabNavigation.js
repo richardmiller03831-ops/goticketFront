@@ -8,6 +8,7 @@ import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import { SvgXml } from "react-native-svg";
 import tabNavigationStar from "@Assets/tabNavigationStar.svg";
 import tabNavigationStarOn from "@Assets/tabNavigationStarOn.svg";
+import TicketsScreen from "@/screens/TicketsScreen";
 const Tab = createBottomTabNavigator();
 
 const TabBarIcon = ({ focused }) =>
