@@ -1,12 +1,19 @@
-import React from "react";
+import React, { useState } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { SvgXml } from "react-native-svg";
 import AppText from "../AppText";
 import { HeaderNavigate } from "../Profile/HeaderNavigate";
 import arrowBackIcon from "@Assets/arrowBackIcon.svg";
+import { useNavigation } from "@react-navigation/native";
+import { AppIconInput } from "../AppIconInput";
+
+import searchIcon from "@Assets/searchIcon.svg";
 
 export const CitySelect = () => {
+  const [searchText, setSearchText] = useState("");
+  const navigation = useNavigation();
+
   return (
     <SafeAreaView>
       <View>
@@ -21,10 +28,16 @@ export const CitySelect = () => {
               marginRight: "auto",
             }}
           >
-            <AppText>Kharkiv</AppText>
+            <AppText>City</AppText>
           </View>
         </HeaderNavigate>
       </View>
+      <AppIconInput
+        icon={searchIcon}
+        onChangeText={setSearchText}
+        value={searchText}
+        placeholder="Find events in..."
+      />
     </SafeAreaView>
   );
 };

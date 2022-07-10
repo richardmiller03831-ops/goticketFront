@@ -45,6 +45,11 @@ const SignInConfirmScreen = ({
     handleConfirm(code);
   };
 
+  const resendCode = async () => {
+    await handleResendCode();
+    setReversedTimeout(SECONDS_TO_RESEND_CODE);
+  };
+
   return (
     <AuthWrapper
       title="Enter Code"
@@ -79,7 +84,7 @@ const SignInConfirmScreen = ({
       <Text style={styles.centeredText}>Don’t you receive any code?</Text>
       <Text
         style={styles.centeredText}
-        onPress={() => (reversedTimeout ? null : handleResendCode())}
+        onPress={() => (reversedTimeout ? null : resendCode())}
       >
         {reversedTimeout
           ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
