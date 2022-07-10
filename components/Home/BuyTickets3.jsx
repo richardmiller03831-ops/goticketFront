@@ -6,13 +6,17 @@ import closeICO from "@Assets/close.png";
 import AppText from "@Components/AppText";
 import { Wrapper } from "@/components/Wrapper";
 import CheckBox from "react-native-check-box";
-import { useNavigation } from "@react-navigation/native";
+import { useNavigation, useRoute } from "@react-navigation/native";
 import AppInput from "../AppInput";
 import optional from "@Assets/optional.svg";
 import { SvgXml } from "react-native-svg";
+import { event as eventServer } from "@/server";
 
 export const BuyTickets3 = () => {
   const navigation = useNavigation();
+  const { params: { event, tickets } } = useRoute()
+
+  console.log('{ event, tickets }', { event, tickets })
 
   return (
     <SafeAreaView>
@@ -72,7 +76,7 @@ export const BuyTickets3 = () => {
                 <AppText style={styles.default}>+ $ {45} Fee</AppText>
               </View>
             </View>
-            <NextButton>Buy tickets</NextButton>
+            <NextButton onPress={() => eventServer.buyTickets({id: event.id, tickets: tickets.map(({id, count = 1}) => ({id, count}))})}>Buy tickets</NextButton>
           </View>
           <View style={styles.payBlock}>
             <AppText style={styles.bold}>Pay cash</AppText>

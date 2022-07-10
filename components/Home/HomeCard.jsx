@@ -17,6 +17,7 @@ export const HomeCard = (props) => {
     price = "",
     textInfo = "",
     img = crash,
+    event
   } = props;
 
   const navigation = useNavigation();
@@ -62,7 +63,7 @@ export const HomeCard = (props) => {
         >
           {textInfo}
         </AppText>
-        <NextButton style={{ marginTop: 16 }} onPress={() => navigation.navigate("BuyTickets")}>
+        <NextButton style={{ marginTop: 16 }} onPress={() => navigation.navigate("BuyTickets", {event})}>
           Buy ticket
         </NextButton>
       </View>
