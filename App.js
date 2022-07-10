@@ -32,7 +32,10 @@ import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrgan
 import initApp from "./initApp";
 import NotificationsScene from "@Screens/Notifications/Notifications";
 import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
-import { HomeFilters } from "@Components/Home/Filters";
+import { HomeFilters } from "@/components/Home/Filters";
+import EventHistory from "@Screens/Profile/EventHistory";
+import SelectedEvents from "@Screens/Profile/SelectedEvents";
+import AddBankAccount from "@Screens/BankAccounts/AddBankAccount";
 import { HomeSearch } from "@Components/Home/Search";
 import { CitySelect } from "@Components/Home/CitySelect";
 
@@ -138,6 +141,11 @@ const App = () => {
                 name="FollowingOrganizersList"
                 component={FollowingOrganizersList}
               />
+              <Stack.Screen name="EventHistory" component={EventHistory} />
+              <Stack.Screen name="SelectedEvents" component={SelectedEvents} />
+            </Stack.Group>
+            <Stack.Group>
+              <Stack.Screen name="AddBankAccount" component={AddBankAccount} />
             </Stack.Group>
 
             <Stack.Screen
