@@ -1,4 +1,5 @@
 import React from "react";
+import { useNavigation } from "@react-navigation/native";
 import like from "@Assets/like.png";
 import { Image, StyleSheet, View } from "react-native";
 import AppText from "@Components/AppText";
@@ -15,14 +16,10 @@ export const HomeCard = (props) => {
     tickets = "",
     price = "",
     textInfo = "",
-    img = null,
-    onByTicket,
+    img = crash,
   } = props;
 
-  const byTicket = () => {
-    alert("ByTicket");
-    if (onByTicket) onByTicket();
-  };
+  const navigation = useNavigation();
 
   return (
     <View style={styles.container}>
@@ -65,7 +62,7 @@ export const HomeCard = (props) => {
         >
           {textInfo}
         </AppText>
-        <NextButton style={{ marginTop: 16 }} onPress={byTicket}>
+        <NextButton style={{ marginTop: 16 }} onPress={() => navigation.navigate("BuyTickets")}>
           Buy ticket
         </NextButton>
       </View>

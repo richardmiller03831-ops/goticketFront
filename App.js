@@ -32,9 +32,12 @@ import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrgan
 import initApp from "./initApp";
 import NotificationsScene from "@Screens/Notifications/Notifications";
 import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
-import { HomeFilters } from "@Components/Home/Filters";
 import { HomeSearch } from "@Components/Home/Search";
 import { CitySelect } from "@Components/Home/CitySelect";
+import { HomeFilters } from "@Components/Home/Filters";
+import { BuyTickets } from "@Components/Home/BuyTickets";
+import { BuyTickets2 } from "./components/Home/BuyTickets2";
+import { BuyTickets3 } from "./components/Home/BuyTickets3";
 
 const Stack = createNativeStackNavigator();
 
@@ -123,6 +126,9 @@ const App = () => {
             <Stack.Screen name="HomeFilters" component={HomeFilters} />
             <Stack.Screen name="HomeSearch" component={HomeSearch} />
             <Stack.Screen name="CitySelect" component={CitySelect} />
+            <Stack.Screen name="BuyTickets" component={BuyTickets} />
+            <Stack.Screen name="BuyTickets2" component={BuyTickets2} />
+            <Stack.Screen name="BuyTickets3" component={BuyTickets3} />
 
             <Stack.Group>
               <Stack.Screen name="ProfileEdit" component={ProfileEdit} />
