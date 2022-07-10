@@ -23,6 +23,8 @@ const SignInConfirmContainer = ({ route }) => {
       auth.signIn(phoneNumber, Number(code))
     );
 
+    console.log("DATA", data);
+
     if (!ok) {
       Toast.show({ type: "error", text1: message });
       return;
@@ -44,6 +46,8 @@ const SignInConfirmContainer = ({ route }) => {
 
   const handleResendCode = async () => {
     const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
+
+    console.log("DATA", data);
 
     if (!ok) {
       Toast.show({ type: "error", text1: message });
