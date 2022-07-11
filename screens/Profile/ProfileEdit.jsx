@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Pressable,
   SafeAreaView,
@@ -12,9 +12,13 @@ import userIMG from "@Assets/User.png";
 import AppInput from "@Components/AppInput";
 import { NextButton } from "@Components/NextButton";
 import useQuery from "@Hooks/useQuery";
-import { profile } from "@Server";
+import { user, profile } from "@Server";
+import Toast from "react-native-toast-message";
+import { useNavigation } from "@react-navigation/native";
 
-const ProfileEdit = () => {
+const ProfileEdit = (props) => {
+  const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
     name: "",
     surname: "",
@@ -30,13 +34,34 @@ const ProfileEdit = () => {
   };
 
   const onSave = async () => {
-    const { idCode: IDcode, ...params } = values;
+    const { idCode: IDcode, birthday: birthdate, ...params } = values;
 
     const { data, ok, message } = await useQuery(
-      profile.updateProfile({ IDcode, ...params })
+      profile.updateProfile({ IDcode, birthdate, ...params })
     );
-    console.log("data", data);
+
+    if (ok) {
+      if (data) {
+        Toast.show({
+          type: "success",
+          text1: "Success!",
+          position: "bottom",
+        });
+      }
+
+      setLoading(false);
+    } else {
+      Toast.show({
+        type: "error",
+        text1: message,
+      });
+      setLoading(false);
+    }
   };
+
+  useEffect(() => {
+    if (props.values) setValues(props.values);
+  }, []);
 
   return (
     <SafeAreaView>
