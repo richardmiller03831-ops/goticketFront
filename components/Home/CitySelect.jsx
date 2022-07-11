@@ -8,8 +8,13 @@ import arrowBackIcon from "@Assets/arrowBackIcon.svg";
 import { useNavigation } from "@react-navigation/native";
 import { AppIconInput } from "../AppIconInput";
 import gpsIcon from "@Assets/gpsIcon.svg";
+import { store, useSnapshot } from "@/globalState";
+import * as Location from "expo-location";
 
 import { Wrapper } from "@Components/Wrapper";
+
+import searchIcon from "@Assets/searchIcon.svg";
+import { Divider } from "@react-native-material/core";
 
 const renderItem = ({ item }) => {
   return (
@@ -27,10 +32,8 @@ const renderItem = ({ item }) => {
     </View>
   );
 };
-
-import searchIcon from "@Assets/searchIcon.svg";
-import { Divider } from "@react-native-material/core";
 export const CitySelect = () => {
+  const snapshot = useSnapshot(store);
   const [searchText, setSearchText] = useState("");
   const navigation = useNavigation();
   const [popularLocations, setPopularLocations] = useState([
@@ -76,6 +79,30 @@ export const CitySelect = () => {
     },
   ]);
 
+  const getLocation = async () => {
+    console.log("LOCATION 123");
+    try {
+      let { status } = await Location.requestForegroundPermissionsAsync();
+      console.log("STATUS", status);
+      if (status !== "granted") {
+        Toast.show({
+          type: "error",
+          text1: "Permission to access location was denied",
+        });
+        return;
+      }
+
+      console.log("FLEX");
+
+      let location = await Location.getCurrentPositionAsync({});
+      console.log("TEST");
+      console.log(location);
+      // snapshot.userCurrentLocation =
+    } catch (error) {
+      console.log("ERROR", error);
+    }
+  };
+
   return (
     <>
       <HeaderNavigate style={styles.headerNavigate}>
@@ -104,15 +131,18 @@ export const CitySelect = () => {
           placeholder="Find events in..."
           style={{ marginBottom: 22 }}
         />
-        <View
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            flexDirection: "row",
-          }}
-        >
-          <AppText style={{ fontSize: 14 }}>Use current location</AppText>
-          <SvgXml xml={gpsIcon} />
+        <View>
+          <Pressable
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              flexDirection: "row",
+            }}
+            onPress={getLocation}
+          >
+            <AppText style={{ fontSize: 14 }}>Use current location</AppText>
+            <SvgXml xml={gpsIcon} />
+          </Pressable>
         </View>
 
         <Divider style={{ marginTop: 24, marginBottom: 28 }} />

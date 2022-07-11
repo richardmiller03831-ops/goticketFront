@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import {
@@ -19,9 +19,14 @@ import { SearchBackdrop } from "./SearchBackdrop";
 import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
 import { useNavigation } from "@react-navigation/native";
 import { AppIconInput } from "../AppIconInput";
+import Toast from "react-native-toast-message";
+import dayjs from "dayjs";
+import { store, useSnapshot } from "@/globalState";
 
 import searchIcon from "@Assets/searchIcon.svg";
 import searchCrash from "@Assets/searchCrash.svg";
+import useQuery from "@/hooks/useQuery";
+import { event } from "@/server";
 
 const SearchCard = (props) => {
   const { name = "", date = "", location = "", img = null } = props;
@@ -89,7 +94,9 @@ const SearchCard = (props) => {
                   Go to tickets
                 </AppText>
               </Pressable>
-              <Like />
+              {/* <View style={{ marginLeft: 10 }}> */}
+              <Like style={{ right: -25 }} />
+              {/* </View> */}
             </View>
           </View>
         </View>
@@ -98,59 +105,59 @@ const SearchCard = (props) => {
   );
 };
 
-const renderItem = ({ item }) => (
-  <View style={{ marginBottom: 10 }}>
-    <SearchCard name={item.name} date={item.date} location={item.location} />
-  </View>
-);
+const renderItem = ({ item }) => {
+  const formattedDate = dayjs(item.date).format("MMM DD, YYYY at HH:mm");
+
+  return (
+    <View style={{ marginBottom: 10 }}>
+      <SearchCard
+        name={item.name}
+        date={formattedDate}
+        location={item.location}
+      />
+    </View>
+  );
+};
 
 export const HomeSearch = () => {
+  const snapshot = useSnapshot(store);
   const [selectedSort, setSelectedSort] = useState({
-    label: "Relevance",
-    value: "relevance",
+    label: "relevance",
+    value: "date",
   });
 
   const [showBackdrop, setShowBackdrop] = useState(false);
   const [searchText, setSearchText] = useState("");
 
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-    {
-      id: 2,
-      name: "Rhythm Büro: Natura 2022",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-    {
-      id: 3,
-      name: "Rhythm Büro: Natura 2023",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-    {
-      id: 4,
-      name: "Rhythm Büro: Natura 2024",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-    {
-      id: 5,
-      name: "Rhythm Büro: Natura 2024",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-    {
-      id: 6,
-      name: "Rhythm Büro: Natura 2024",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-    },
-  ]);
+  const [cards, setCards] = useState([]);
+
+  useEffect(() => {
+    const locationQuery = snapshot?.userCurrentLocation
+      ? `&userLocation=${snapshot.userCurrentLocation}`
+      : "";
+
+    (async () => {
+      const { message, ok, data } = await useQuery(
+        event.getList(`?sortBy=${selectedSort.value}${locationQuery}`)
+      );
+
+      if (!ok) {
+        Toast.show({
+          type: "error",
+          text1: message,
+        });
+        return;
+      }
+      const mappedData = data.map((event) => ({
+        id: event.id,
+        name: event?.name,
+        date: event?.endDate,
+        location: event?.address,
+      }));
+
+      setCards(mappedData);
+    })();
+  }, [selectedSort, snapshot?.userCurrentLocation]);
 
   const navigation = useNavigation();
 
@@ -192,7 +199,9 @@ export const HomeSearch = () => {
               marginBottom: 20,
             }}
           >
-            <AppText weight={500}>10 000 events</AppText>
+            <AppText weight={500}>
+              {cards.length} event{cards.length > 1 ? "s" : ""}
+            </AppText>
             <Pressable
               style={styles.centeredItem}
               onPress={() => setShowBackdrop(true)}

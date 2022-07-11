@@ -12,8 +12,8 @@ export const SearchBackdrop = ({
   const [radioButtons] = useState([
     {
       id: "1",
-      label: "Relevance",
-      value: "relevance",
+      label: "relevance",
+      value: "date",
       containerStyle: {
         display: "flex",
         flexDirection: "row-reverse",
@@ -25,8 +25,8 @@ export const SearchBackdrop = ({
     },
     {
       id: "2",
-      label: "Date",
-      value: "date",
+      label: "date",
+      value: "createDate",
       containerStyle: {
         display: "flex",
         flexDirection: "row-reverse",

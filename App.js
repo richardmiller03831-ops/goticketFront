@@ -58,7 +58,10 @@ const App = () => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
-        setErrorMsg("Permission to access location was denied");
+        Toast.show({
+          type: "error",
+          text1: "Permission to access location was denied",
+        });
         return;
       }
 
@@ -88,7 +91,7 @@ const App = () => {
     return () => {
       unsubscribe();
     };
-  });
+  }, []);
 
   const theme = DefaultTheme;
   theme.colors.background = "#ffffff";
