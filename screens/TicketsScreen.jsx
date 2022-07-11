@@ -6,6 +6,7 @@ import { Wrapper } from "@/components/Wrapper";
 import useQuery from "@/hooks/useQuery";
 import { ticket as ticketQuery } from "@/server";
 import Toast from "react-native-toast-message";
+import dayjs from "dayjs";
 
 const NoTickets = () => (
   <View style={{ display: "flex", alignContent: "center", marginTop: 40 }}>
@@ -26,15 +27,6 @@ const NoTickets = () => (
 );
 
 const TicketCard = ({ item }) => {
-  const {
-    date = "",
-    status = "",
-    location = "",
-    type = "",
-    count = "",
-    servicePrice = "",
-    ticketPrice = "",
-  } = item;
   return (
     <View>
       <View
@@ -46,21 +38,21 @@ const TicketCard = ({ item }) => {
         }}
       >
         <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
-          <AppText size={12}>{date}</AppText>
+          <AppText size={12}>{dayjs(item.event.startDate).format('MMM Do YYYY, HH:mm')}</AppText>
           <AppText
             size={12}
             weight={500}
             style={{ textTransform: "uppercase" }}
           >
-            {status}
+            {item.status}
           </AppText>
         </View>
         <View style={[styles.spaceBetween, { marginBottom: 38 }]}>
-          <AppText size={12}>{location}</AppText>
-          <AppText size={12}>{type}</AppText>
+          <AppText size={12}>{item.event.address}</AppText>
+          <AppText size={12}>{item.type}</AppText>
         </View>
         <View style={[styles.flexEnd, styles.ticketTextBottom]}>
-          <AppText size={12}>{count}</AppText>
+          <AppText size={12}>{item.currentCount}</AppText>
         </View>
         <View style={styles.flexEnd}>
           <View
@@ -69,13 +61,13 @@ const TicketCard = ({ item }) => {
             <AppText size={12} style={styles.ticketTextRight}>
               Service
             </AppText>
-            <AppText weight={700}>$ {servicePrice}</AppText>
+            <AppText weight={700}>$ {item.servicePrice || 0}</AppText>
           </View>
           <View style={[styles.flexCenter, styles.alignCenter]}>
             <AppText size={12} style={styles.ticketTextRight}>
               Tickets
             </AppText>
-            <AppText weight={700}>$ ${ticketPrice}</AppText>
+            <AppText weight={700}> ${item.price}</AppText>
           </View>
         </View>
       </View>
@@ -84,48 +76,7 @@ const TicketCard = ({ item }) => {
 };
 
 const TicketsScreen = () => {
-  const [tickets, setTickets] = useState([
-    {
-      id: 1,
-      date: "Jul 3th 2022, 19:00 2 hours",
-      status: "Pending",
-      location: "Kyiv, Soborna, 6",
-      type: "VIP",
-      count: "1/1",
-      servicePrice: "12",
-      ticketPrice: "56",
-    },
-    {
-      id: 2,
-      date: "Jul 3th 2022, 19:00 2 hours",
-      status: "Booked",
-      location: "Kyiv, Soborna, 6",
-      type: "VIP",
-      count: "1/1",
-      servicePrice: "12",
-      ticketPrice: "56",
-    },
-    {
-      id: 3,
-      date: "Jul 3th 2022, 19:00 2 hours",
-      status: "Purchased",
-      location: "Kyiv, Soborna, 6",
-      type: "VIP",
-      count: "1/1",
-      servicePrice: "12",
-      ticketPrice: "56",
-    },
-    {
-      id: 4,
-      date: "Jul 3th 2022, 19:00 2 hours",
-      status: "Canceled",
-      location: "Kyiv, Soborna, 6",
-      type: "VIP",
-      count: "1/1",
-      servicePrice: "12",
-      ticketPrice: "56",
-    },
-  ]);
+  const [tickets, setTickets] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -138,9 +89,15 @@ const TicketsScreen = () => {
         });
       }
 
+      console.log('data', data)
+
       setTickets(data);
     })();
   }, []);
+
+  console.log('tickets', tickets)
+
+  if (!tickets.length) return <NoTickets />
 
   return (
     <SafeAreaView>

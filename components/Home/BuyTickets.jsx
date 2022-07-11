@@ -20,6 +20,7 @@ import { SvgXml } from "react-native-svg";
 import { event } from "@/server";
 import GlobalLoader from "../GlobalLoader";
 import Toast from "react-native-toast-message";
+import dayjs from "dayjs";
 
 export const BuyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -72,10 +73,10 @@ export const BuyTickets = () => {
           <View style={styles.textContainer}>
             <View style={styles.inlineText}>
               <AppText style={{ ...styles.textInfo, ...styles.right20 }}>
-                {"Jul 3th 2022, 19:99" || event.createDate}
+                {dayjs(event.startDate).format('MMM Do YYYY, HH:mm')}
               </AppText>
               <AppText style={styles.textInfo}>
-                {" Kyiv, Soborna, 6" || event.location}
+                {event.address}
               </AppText>
             </View>
             <AppText style={styles.textInfo}>
@@ -83,10 +84,10 @@ export const BuyTickets = () => {
               {`${tickets.reduce(
                 (calc, { totalCount }) => calc + totalCount,
                 0
-              )}/${tickets.reduce((calc, { count }) => calc + count, 0)}`}
+              )}/${tickets.reduce((calc, { currentCount }) => calc + currentCount, 0)}`}
             </AppText>
             <AppText style={styles.textInfo}>
-              {"Sales end on Jul 1st, 2022 at 18:00"}
+            Sales end on {dayjs(event.endDate).format('MMM Do, YYYY at HH:mm')}
             </AppText>
           </View>
           <View>

@@ -11,12 +11,21 @@ import AppInput from "../AppInput";
 import optional from "@Assets/optional.svg";
 import { SvgXml } from "react-native-svg";
 import { event as eventServer } from "@/server";
+import dayjs from "dayjs";
 
 export const BuyTickets3 = () => {
   const navigation = useNavigation();
   const { params: { event, tickets } } = useRoute()
 
-  console.log('{ event, tickets }', { event, tickets })
+  const buyTictets = async () => {
+    await eventServer.buyTickets({id: event.id, tickets: tickets.map(({id, count = 1}) => ({id, count}))});
+    navigation.navigate("SuccessBuy");
+  }
+  
+  const bookTictets = async () => {
+    await eventServer.buyTickets({id: event.id, tickets: tickets.map(({id, count = 1}) => ({id, count}))});
+    navigation.navigate("SuccessBook");
+  }
 
   return (
     <SafeAreaView>
@@ -44,24 +53,29 @@ export const BuyTickets3 = () => {
           <View style={styles.ticket}>
             <View>
               <View style={styles.inlineText}>
-                <AppText style={styles.default}>{'Jul 3th 2022, 19:00 2 hours'}</AppText>
-                <AppText style={styles.bold}>{'BOOKED'}</AppText>
+                <AppText style={styles.default}>{dayjs(event.startDate).format('MMM Do YYYY, HH:mm')}</AppText>
+                <AppText style={styles.bold}>{tickets[0].status}</AppText>
               </View>
               <View style={styles.inlineText}>
-                <AppText style={styles.default}>{'Kyiv, Soborna, 6'}</AppText>
-                <AppText style={styles.default}>{'VIP'}</AppText>
+                <AppText style={styles.default}>{event.address}</AppText>
+                <AppText style={styles.default}>{tickets[0].type}</AppText>
               </View>
             </View>
             <View style={styles.flexEnd}>
-              <AppText>{'1/2'}</AppText>
+              <AppText>
+              {`${tickets.reduce(
+                (calc, { totalCount }) => calc + totalCount,
+                0
+              )}/${tickets.reduce((calc, { currentCount }) => calc + currentCount, 0)}`}  
+              </AppText>
               <View style={styles.inlineText}>
                 <View style={{...styles.inlineText, ...styles.right20}}>
                   <AppText style={styles.default}>Service </AppText>
-                  <AppText style={styles.bold}>$ {12} </AppText>
+                  <AppText style={styles.bold}>$ {tickets[0].servicePrice || 0} </AppText>
                 </View>
                 <View style={styles.inlineText}>
                   <AppText style={styles.default}>Tickets </AppText>
-                  <AppText style={styles.bold}>$ {56} </AppText>
+                  <AppText style={styles.bold}>$ {tickets[0].price} </AppText>
                 </View>
               </View>
             </View>
@@ -72,11 +86,11 @@ export const BuyTickets3 = () => {
             <View style={styles.inlineText}>
               <AppText style={styles.priceText}>Price</AppText>
               <View style={styles.inlineText}>
-                <AppText style={styles.priceText}>$ {567}</AppText>
-                <AppText style={styles.default}>+ $ {45} Fee</AppText>
+                <AppText style={styles.priceText}>$ {tickets[0].price}</AppText>
+                <AppText style={styles.default}>+ $ {tickets[0].servicePrice || 0} Fee</AppText>
               </View>
             </View>
-            <NextButton onPress={() => eventServer.buyTickets({id: event.id, tickets: tickets.map(({id, count = 1}) => ({id, count}))})}>Buy tickets</NextButton>
+            <NextButton onPress={buyTictets}>Buy tickets</NextButton>
           </View>
           <View style={styles.payBlock}>
             <AppText style={styles.bold}>Pay cash</AppText>
@@ -84,11 +98,11 @@ export const BuyTickets3 = () => {
             <View style={styles.inlineText}>
               <AppText style={styles.priceText}>Price</AppText>
               <View style={styles.inlineText}>
-                <AppText style={styles.priceText}>$ {45} Fee</AppText>
-                <AppText style={styles.default}>+ $ {567} Cash</AppText>
+                <AppText style={styles.priceText}>$ {tickets[0].servicePrice || 0} Fee</AppText>
+                <AppText style={styles.default}>+ $ {tickets[0].price} Cash</AppText>
               </View>
             </View>
-            <NextButton style={styles.boockButton} textStyle={styles.boockButtonText}>Book tickets</NextButton>
+            <NextButton style={styles.boockButton} textStyle={styles.boockButtonText} onPress={bookTictets}>Book tickets</NextButton>
           </View>
         </Wrapper>
       </View>

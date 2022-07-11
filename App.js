@@ -42,6 +42,8 @@ import { BuyTickets } from "@Components/Home/BuyTickets";
 import { BuyTickets2 } from "./components/Home/BuyTickets2";
 import { BuyTickets3 } from "./components/Home/BuyTickets3";
 import ProfileEditContainer from "@Containers/Profile/ProfileEditContainer";
+import { SuccessBuy } from "./components/Home/SuccessBuy";
+import { SuccessBook } from "./components/Home/SuccessBook";
 
 const Stack = createNativeStackNavigator();
 
@@ -136,6 +138,8 @@ const App = () => {
             <Stack.Screen name="BuyTickets" component={BuyTickets} />
             <Stack.Screen name="BuyTickets2" component={BuyTickets2} />
             <Stack.Screen name="BuyTickets3" component={BuyTickets3} />
+            <Stack.Screen name="SuccessBuy" component={SuccessBuy} />
+            <Stack.Screen name="SuccessBook" component={SuccessBook} />
 
             <Stack.Group>
               <Stack.Screen
