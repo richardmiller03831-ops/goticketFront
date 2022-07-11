@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   },
   wrapper: {
     marginTop: 200,
-    marginBottom: 200,
+    marginBottom: 190,
     margin: 10,
   },
   button: {
