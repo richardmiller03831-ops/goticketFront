@@ -49,5 +49,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     backgroundColor: "rgba(49, 52, 63, 0.05)",
     height: 150,
+    marginTop: 10,
   },
 });

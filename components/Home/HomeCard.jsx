@@ -31,12 +31,7 @@ export const HomeCard = (props) => {
           {img ? (
             <Image source={img} style={{ height: "100%" }} />
           ) : (
-            <SvgXml
-              xml={crash}
-              height="100%"
-              width="100%"
-              viewBox={`0 0 335 221`}
-            />
+            <SvgXml xml={crash} height="100%" width="100%" viewBox="" />
           )}
         </View>
       </View>
