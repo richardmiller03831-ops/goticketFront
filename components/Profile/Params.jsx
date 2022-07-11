@@ -2,7 +2,7 @@ import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import rightArrow from "@Assets/rightArrow.png";
 
-const Params = ({
+export const Params = ({
   text,
   contentWithRights = null,
   isArrow = false,
@@ -22,6 +22,24 @@ const Params = ({
             contentWithRights
           )
         ) : null}
+      </Pressable>
+    </View>
+  );
+};
+
+export const ParamsSkeleton = ({ contentWithRights, isArrow }) => {
+  return (
+    <View style={styles.container}>
+      <Pressable style={styles.paramsButton}>
+        <Text
+          style={{ backgroundColor: "#BDBDBD", width: "20%", height: "100%" }}
+        />
+        {isArrow && (
+          <View style={{ width: 24, height: 12, backgroundColor: "#BDBDBD" }} />
+        )}
+        {contentWithRights && (
+          <View style={{ width: 40, height: 12, backgroundColor: "#5B5B5B" }} />
+        )}
       </Pressable>
     </View>
   );
@@ -56,5 +74,3 @@ const styles = StyleSheet.create({
     color: "#5B5B5B",
   },
 });
-
-export default Params;

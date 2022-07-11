@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { FlatList, View } from "react-native";
-import { HomeCard } from "@Components/Home/HomeCard";
+import { HomeCard, HomeCardSkeleton } from "@Components/Home/HomeCard";
 import { Wrapper } from "@Components/Wrapper";
 import useQuery from "@/hooks/useQuery";
 import { event } from "@/server";
@@ -21,88 +21,14 @@ const renderItem = ({ item }) => (
   </Wrapper>
 );
 
+const renderSkeletonItem = ({ item }) => (
+  <Wrapper key={item.id} style={{ marginTop: 0 }}>
+    <HomeCardSkeleton />
+  </Wrapper>
+);
+
 export const HomeContainer = () => {
   const [data, setData] = useState([]);
-  //   [
-  //   {
-  //     id: 1,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 2,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 3,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 4,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 5,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 6,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-  //   {
-  //     id: 7,
-  //     name: "Rhythm Büro: Natura 2021",
-  //     date: "Jul 3th 2022, 19:99",
-  //     location: "Kyiv, Soborna, 6",
-  //     tickets: "1200/945",
-  //     textInfo:
-  //       "Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum lacinia\n" +
-  //       "quis vel eros donec tortor condimentum.",
-  //     price: "$ 56",
-  //   },
-
-  // ]
 
   useEffect(() => {
     (async () => {
@@ -126,7 +52,7 @@ export const HomeContainer = () => {
           tickets: item?.bank || "tickets",
           textInfo: item?.fullDescription || "textInfo",
           price: "12 $",
-          event: item
+          event: item,
         };
       });
       setData(mappedData);
@@ -145,22 +71,21 @@ export const HomeContainer = () => {
     },
   ]);
 
-  if (!data.length) {
-    return <GlobalLoader />;
-  }
-
   return (
     <View style={{ marginTop: 60 }}>
-      {/* <FlatList
-        data={skeletonData}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-      /> */}
-      <FlatList
-        data={data}
-        renderItem={renderItem}
-        keyExtractor={(item) => item?.id}
-      />
+      {data.length ? (
+        <FlatList
+          data={data}
+          renderItem={renderItem}
+          keyExtractor={(item) => item?.id}
+        />
+      ) : (
+        <FlatList
+          data={[{ id: 1 }, { id: 2 }]}
+          renderItem={renderSkeletonItem}
+          keyExtractor={(item) => item.id}
+        />
+      )}
     </View>
   );
 };

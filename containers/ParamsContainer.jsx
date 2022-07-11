@@ -2,10 +2,10 @@ import { useNavigation } from "@react-navigation/native";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import AppText from "@Components/AppText";
-import Params from "@Components/Profile/Params";
+import { Params, ParamsSkeleton } from "@Components/Profile/Params";
 import { SwitchButton } from "@Components/SwitchButton";
 
-const ParamsContainer = () => {
+export const ParamsContainer = () => {
   const navigation = useNavigation();
 
   const onBankAccounts = () => {
@@ -96,6 +96,26 @@ const ParamsContainer = () => {
   );
 };
 
+export const ParamsContainerSkeleton = () => {
+  return (
+    <View>
+      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <ParamsSkeleton isArrow />
+      <ParamsSkeleton contentWithRights />
+      <ParamsSkeleton isArrow />
+      <ParamsSkeleton contentWithRights />
+      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <ParamsSkeleton contentWithRights />
+      <ParamsSkeleton isArrow />
+      <ParamsSkeleton contentWithRights />
+      <ParamsSkeleton contentWithRights />
+      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <ParamsSkeleton isArrow />
+      <ParamsSkeleton isArrow />
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
   paramsTitle: {
     marginTop: 35,
@@ -103,6 +123,5 @@ const styles = StyleSheet.create({
     lineHeight: 19,
     color: "#5B5B5B",
   },
+  paramsTitleSkeleton: { backgroundColor: "#5B5B5B", width: "30%" },
 });
-
-export default ParamsContainer;

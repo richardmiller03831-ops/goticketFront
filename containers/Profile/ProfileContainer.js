@@ -1,7 +1,9 @@
 import GlobalLoader from "@Components/GlobalLoader";
 import useQuery from "@Hooks/useQuery";
 import { useNavigation } from "@react-navigation/native";
-import ProfileScreen from "@Screens/Profile/ProfileScreen";
+import ProfileScreen, {
+  ProfileScreenSkeleton,
+} from "@Screens/Profile/ProfileScreen";
 import { user as userRequest } from "@Server";
 import React, { useEffect, useState } from "react";
 import Toast from "react-native-toast-message";
@@ -34,7 +36,7 @@ const ProfileContainer = () => {
     })();
   }, []);
 
-  if (loading) return <GlobalLoader />;
+  if (loading) return <ProfileScreenSkeleton />;
 
   if (!user) {
     return null;

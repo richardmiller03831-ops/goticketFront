@@ -1,14 +1,30 @@
 import React from "react";
-import { Text, StyleSheet, Pressable } from "react-native";
+import { Text, StyleSheet, Pressable, View } from "react-native";
 
-export default function LogOut(props) {
+export const LogOut = (props) => {
   const { onPress, title = "LOG OUT" } = props;
   return (
     <Pressable style={styles.button} onPress={onPress}>
       <Text style={styles.text}>{title}</Text>
     </Pressable>
   );
-}
+};
+
+export const LogOutSkeleton = () => {
+  return (
+    <View
+      style={[
+        styles.button,
+        {
+          backgroundColor: "#5B5B5B",
+          width: "70%",
+          marginTop: 10,
+          alignSelf: "center",
+        },
+      ]}
+    />
+  );
+};
 
 const styles = StyleSheet.create({
   button: {

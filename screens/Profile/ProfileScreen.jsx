@@ -1,9 +1,12 @@
 import React from "react";
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from "react-native";
 
-import LogOut from "@Components/Profile/LogOut";
-import ParamsContainer from "@Containers/ParamsContainer";
-import { Avatar } from "@Components/Profile/Avatar";
+import { LogOut, LogOutSkeleton } from "@Components/Profile/LogOut";
+import {
+  ParamsContainer,
+  ParamsContainerSkeleton,
+} from "@Containers/ParamsContainer";
+import { Avatar, AvatarSkeleton } from "@Components/Profile/Avatar";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import userIMG from "@Assets/User.png";
 
@@ -54,6 +57,50 @@ const ProfileScreen = ({ user }) => {
   );
 };
 
+export const ProfileScreenSkeleton = () => {
+  return (
+    <SafeAreaView>
+      <ScrollView decelerationRate={3}>
+        <HeaderNavigate
+          style={{ paddingHorizontal: 25 }}
+          notifications
+          onNotifications={() => navigation.navigate("NotificationsScene")}
+        />
+        <View style={styles.container}>
+          <View style={styles.containerHeading}>
+            <AvatarSkeleton />
+            <View style={styles.infoWrap}>
+              <View style={styles.infoContent}>
+                <Text style={styles.infoCountSkeleton} />
+                <Text style={styles.infoNameSkeleton} />
+              </View>
+              <View
+                style={[
+                  styles.infoContent,
+                  {
+                    borderLeftWidth: 1,
+                    borderRightWidth: 1,
+                    borderColor: "#C4C4C4",
+                  },
+                ]}
+              >
+                <Text style={styles.infoCountSkeleton} />
+                <Text style={styles.infoNameSkeleton} />
+              </View>
+              <View style={styles.infoContent}>
+                <Text style={styles.infoCountSkeleton} />
+                <Text style={styles.infoNameSkeleton} />
+              </View>
+            </View>
+          </View>
+          <ParamsContainerSkeleton />
+          <LogOutSkeleton />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
+};
+
 const styles = StyleSheet.create({
   container: {
     paddingLeft: 25,
@@ -86,6 +133,17 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 19,
     color: "#5B5B5B",
+  },
+  infoCountSkeleton: {
+    backgroundColor: "#BDBDBD",
+    width: "50%",
+    alignSelf: "center",
+    marginBottom: 2,
+  },
+  infoNameSkeleton: {
+    backgroundColor: "#BDBDBD",
+    width: "60%",
+    alignSelf: "center",
   },
 });
 

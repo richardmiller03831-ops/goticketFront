@@ -13,6 +13,34 @@ export const Avatar = ({ name, img, styleName, styleWrap }) => {
   );
 };
 
+export const AvatarSkeleton = () => {
+  return (
+    <View style={[styles.container]}>
+      <View style={styles.imageWrap}>
+        <View
+          style={{
+            borderRadius: 50,
+            width: "100%",
+            height: "100%",
+            backgroundColor: "#BDBDBD",
+          }}
+        />
+      </View>
+      <View style={{ display: "flex", flexDirection: "row" }}>
+        <Text
+          style={{
+            backgroundColor: "#BDBDBD",
+            width: 100,
+            height: 20,
+            marginRight: 8,
+          }}
+        />
+        <Text style={{ backgroundColor: "#BDBDBD", width: 80, height: 20 }} />
+      </View>
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
   container: {
     alignItems: "center",
