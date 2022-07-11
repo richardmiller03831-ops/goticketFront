@@ -41,7 +41,7 @@ const ProfileScreen = ({ user }) => {
                 <Text style={styles.infoName}>Tickets</Text>
               </View>
               <View style={styles.infoContent}>
-                <Text style={styles.infoCount}>85</Text>
+                <Text style={styles.infoCount}>0</Text>
                 <Text style={styles.infoName}>Following</Text>
               </View>
             </View>

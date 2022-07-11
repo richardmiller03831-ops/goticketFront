@@ -1,12 +1,5 @@
 import React, { useState } from "react";
-import {
-  Dimensions,
-  Image,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, StyleSheet, View } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 
 import userIMG from "@Assets/User.png";
@@ -31,6 +24,7 @@ const Card = (props) => {
 
 export const FollowingOrganizersEvents = () => {
   const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
   const [cardOrganizers, setCardOrganizers] = useState([
     {
       id: 1,

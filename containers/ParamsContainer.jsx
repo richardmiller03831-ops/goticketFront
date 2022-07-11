@@ -10,6 +10,7 @@ const ParamsContainer = () => {
 
   const onBankAccounts = () => {
     alert("Bank accounts");
+    // navigation.navigate("AddBankAccount");
     navigation.navigate("OrganizerProfile");
   };
 
@@ -18,7 +19,7 @@ const ParamsContainer = () => {
   };
 
   const onEventHistory = () => {
-    alert("Event history");
+    navigation.navigate("EventHistory");
   };
 
   const onSelectedEvents = () => {
@@ -46,7 +47,7 @@ const ParamsContainer = () => {
   };
 
   const onAboutApp = () => {
-    alert("onAboutApp");
+    navigation.navigate("OrganizerProfile", { defaultIndex: 1 });
   };
 
   return (

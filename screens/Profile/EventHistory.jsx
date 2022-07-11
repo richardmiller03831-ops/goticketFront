@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   FlatList,
   Pressable,
@@ -14,9 +14,12 @@ import CardItem from "@Components/Profile/CardItem";
 import AppText from "@Components/AppText";
 import { Wrapper } from "@Components/Wrapper";
 import { Like } from "@Components/Like";
+import useQuery from "@Hooks/useQuery";
+import Toast from "react-native-toast-message";
 
 const AllEventsTab = () => {
   const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([
     {
       id: 1,
@@ -68,6 +71,27 @@ const AllEventsTab = () => {
       reviews: "100",
     },
   ]);
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const { data, ok, message } = await useQuery(
+        userRequest.getUserProfile()
+      );
+
+      if (ok) {
+        setUser(data);
+        setLoading(false);
+      } else {
+        Toast.show({
+          type: "error",
+          text1: message,
+        });
+        setLoading(false);
+        navigation.navigate("TabNavigation");
+      }
+    })();
+  }, []);
 
   return (
     <View style={{ paddingBottom: 210 }}>
