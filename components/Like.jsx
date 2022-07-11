@@ -1,7 +1,8 @@
 import React, { useState } from "react";
-import { Image, Pressable, View } from "react-native";
-import like from "@Assets/like.png";
-import likeActive from "@Assets/likeActive.png";
+import { Pressable } from "react-native";
+import likeFilledIcon from "@Assets/likeFilledIcon.svg";
+import likeOutlinedIcon from "@Assets/likeOutlinedIcon.svg";
+import { SvgXml } from "react-native-svg";
 
 export const Like = ({ onPress, style }) => {
   const [active, setActive] = useState(false);
@@ -10,6 +11,7 @@ export const Like = ({ onPress, style }) => {
     setActive((prev) => !prev);
     if (onPress) onPress();
   };
+
   return (
     <Pressable
       onPress={onClick}
@@ -23,7 +25,7 @@ export const Like = ({ onPress, style }) => {
         style,
       ]}
     >
-      <Image source={active ? likeActive : like} />
+      <SvgXml xml={active ? likeFilledIcon : likeOutlinedIcon} />
     </Pressable>
   );
 };

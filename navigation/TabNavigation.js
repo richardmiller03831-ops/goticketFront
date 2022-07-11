@@ -8,6 +8,7 @@ import ProfileContainer from "@Containers/Profile/ProfileContainer";
 import { SvgXml } from "react-native-svg";
 import tabNavigationStar from "@Assets/tabNavigationStar.svg";
 import tabNavigationStarOn from "@Assets/tabNavigationStarOn.svg";
+import { Text } from "react-native";
 const Tab = createBottomTabNavigator();
 
 const TabBarIcon = ({ focused }) =>
@@ -29,13 +30,15 @@ const TabNavigation = () => {
         name="Home"
         component={HomeScreen}
         options={() => ({
-          tabBarLabel: ({ focused }) => (
-            <AppText
-              style={{ fontSize: 10, color: focused ? "#4F4F4F" : "#BDBDBD" }}
-            >
-              Home
-            </AppText>
-          ),
+          tabBarLabel: ({ focused }) => {
+            return (
+              <AppText
+                style={{ fontSize: 10, color: focused ? "#4F4F4F" : "#BDBDBD" }}
+              >
+                Home
+              </AppText>
+            );
+          },
           tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
         })}
       />

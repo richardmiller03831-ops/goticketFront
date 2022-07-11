@@ -10,11 +10,10 @@ import { AppIconInput } from "../AppIconInput";
 import gpsIcon from "@Assets/gpsIcon.svg";
 
 import { Wrapper } from "@Components/Wrapper";
-import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
 
 const renderItem = ({ item }) => {
   return (
-    <View style={{ marginBottom: 20 }}>
+    <View style={{ marginBottom: 20, paddingHorizontal: 26 }}>
       <View>
         <AppText weight={500} style={{ fontSize: 24 }}>
           {item.city}
@@ -60,60 +59,73 @@ export const CitySelect = () => {
       city: "New York",
       country: "United States",
     },
+    {
+      id: 6,
+      city: "New York",
+      country: "United States",
+    },
+    {
+      id: 7,
+      city: "New York",
+      country: "United States",
+    },
+    {
+      id: 8,
+      city: "New York",
+      country: "United States",
+    },
   ]);
 
   return (
     <>
-      <SafeAreaView>
-        <HeaderNavigate style={styles.headerNavigate}>
-          <Pressable onPress={() => navigation.navigate("TabNavigation")}>
-            <SvgXml xml={arrowBackIcon} />
-          </Pressable>
+      <HeaderNavigate style={styles.headerNavigate}>
+        <Pressable onPress={() => navigation.navigate("TabNavigation")}>
+          <SvgXml xml={arrowBackIcon} />
+        </Pressable>
 
-          <Pressable
-            onPress={() => navigation.navigate("CitySelect")}
-            style={[
-              styles.centeredItem,
-              {
-                marginLeft: "auto",
-                marginRight: "auto",
-              },
-            ]}
-          >
-            <AppText style={{ marginRight: 6 }}>City</AppText>
-          </Pressable>
-        </HeaderNavigate>
-        <Wrapper style={{ marginTop: 100 }}>
-          <AppIconInput
-            icon={searchIcon}
-            onChangeText={setSearchText}
-            value={searchText}
-            placeholder="Find events in..."
-            style={{ marginBottom: 36 }}
-          />
-          <View
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexDirection: "row",
-            }}
-          >
-            <AppText style={{ fontSize: 14 }}>Use current location</AppText>
-            <SvgXml xml={gpsIcon} />
-          </View>
+        <Pressable
+          onPress={() => navigation.navigate("CitySelect")}
+          style={[
+            styles.centeredItem,
+            {
+              marginLeft: "auto",
+              marginRight: "auto",
+            },
+          ]}
+        >
+          <AppText>City</AppText>
+        </Pressable>
+      </HeaderNavigate>
+      <Wrapper style={{ marginTop: 90 }}>
+        <AppIconInput
+          icon={searchIcon}
+          onChangeText={setSearchText}
+          value={searchText}
+          placeholder="Find events in..."
+          style={{ marginBottom: 22 }}
+        />
+        <View
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            flexDirection: "row",
+          }}
+        >
+          <AppText style={{ fontSize: 14 }}>Use current location</AppText>
+          <SvgXml xml={gpsIcon} />
+        </View>
 
-          <Divider style={{ marginTop: 28, marginBottom: 28 }} />
+        <Divider style={{ marginTop: 24, marginBottom: 28 }} />
 
-          <AppText weight={500} style={{ marginBottom: 20 }}>
-            Popular locations
-          </AppText>
-          <FlatList
-            data={popularLocations}
-            renderItem={renderItem}
-            keyExtractor={(item) => item?.id}
-          />
-        </Wrapper>
-      </SafeAreaView>
+        <AppText weight={500} style={{ marginBottom: 20 }}>
+          Popular locations
+        </AppText>
+      </Wrapper>
+      <FlatList
+        data={popularLocations}
+        renderItem={renderItem}
+        keyExtractor={(item) => item?.id}
+      />
     </>
   );
 };
@@ -126,13 +138,13 @@ const styles = StyleSheet.create({
   },
   headerNavigate: {
     width: "100%",
-    height: 100,
+    height: 70,
     alignItems: "flex-end",
     paddingHorizontal: 25,
-    paddingBottom: 25,
     position: "absolute",
     zIndex: 2,
     backgroundColor: "white",
+    marginBottom: 22,
   },
 
   checkBoxWrapper: {

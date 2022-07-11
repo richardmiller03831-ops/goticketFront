@@ -37,6 +37,7 @@ const profile = {
 const ticket = {
   getList: async () => await axios.get("/ticket"),
   getTicket: async (id) => await axios.get(`/ticket?id=${id}`),
+  getMyTickets: async () => await axiosJwt.get("/ticket/my"),
   buy: async (id, tickets) =>
     await axios.post("/event/buy-tickets", {
       id,

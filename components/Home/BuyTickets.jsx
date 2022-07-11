@@ -1,5 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { Image, Pressable, SafeAreaView, StyleSheet, TextInput, View } from "react-native";
+import {
+  Image,
+  Pressable,
+  SafeAreaView,
+  StyleSheet,
+  TextInput,
+  View,
+} from "react-native";
 import { NextButton } from "@Components/NextButton";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import closeICO from "@Assets/close.png";
@@ -12,15 +19,16 @@ import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
 import { SvgXml } from "react-native-svg";
 import { event } from "@/server";
 import GlobalLoader from "../GlobalLoader";
+import Toast from "react-native-toast-message";
 
 export const BuyTickets = () => {
-  const [tickets, setTickets] = useState([])
+  const [tickets, setTickets] = useState([]);
   const navigation = useNavigation();
-  const { params } = useRoute()
+  const { params } = useRoute();
 
   useEffect(() => {
     (async () => {
-    const { data, message } = await event.getTickets(params.event.id)
+      const { data, message } = await event.getTickets(params.event.id);
 
       if (!data) {
         Toast.show({
@@ -30,10 +38,9 @@ export const BuyTickets = () => {
         return;
       }
 
-  setTickets(data);
+      setTickets(data);
     })();
-  }, [params.event])
-
+  }, [params.event]);
 
   if (!tickets.length) {
     return <GlobalLoader />;
@@ -64,36 +71,55 @@ export const BuyTickets = () => {
         <Wrapper style={styles.wrapper}>
           <View style={styles.textContainer}>
             <View style={styles.inlineText}>
-              <AppText style={{...styles.textInfo, ...styles.right20}}>
-                {'Jul 3th 2022, 19:99' || event.createDate}
+              <AppText style={{ ...styles.textInfo, ...styles.right20 }}>
+                {"Jul 3th 2022, 19:99" || event.createDate}
               </AppText>
-              <AppText style={styles.textInfo}>{" Kyiv, Soborna, 6" || event.location}</AppText>
+              <AppText style={styles.textInfo}>
+                {" Kyiv, Soborna, 6" || event.location}
+              </AppText>
             </View>
-            <AppText style={styles.textInfo}>Tickets: {`${tickets.reduce((calc, {totalCount}) => calc + totalCount, 0)}/${tickets.reduce((calc, {count}) => calc + count, 0)}`}</AppText>
+            <AppText style={styles.textInfo}>
+              Tickets:{" "}
+              {`${tickets.reduce(
+                (calc, { totalCount }) => calc + totalCount,
+                0
+              )}/${tickets.reduce((calc, { count }) => calc + count, 0)}`}
+            </AppText>
             <AppText style={styles.textInfo}>
               {"Sales end on Jul 1st, 2022 at 18:00"}
             </AppText>
           </View>
           <View>
-
-            {tickets.map(ticket => (
+            {tickets.map((ticket) => (
               <View style={styles.ticket}>
-              <View>
-                <AppText style={styles.bold}>{ticket.name}</AppText>
-                <View style={styles.inlineText}>
-                <AppText style={styles.bold}>$ {ticket.price}</AppText>
-                <AppText style={styles.default}> + ${ticket.serviceCharge} Fee</AppText>
+                <View>
+                  <AppText style={styles.bold}>{ticket.name}</AppText>
+                  <View style={styles.inlineText}>
+                    <AppText style={styles.bold}>$ {ticket.price}</AppText>
+                    <AppText style={styles.default}>
+                      {" "}
+                      + ${ticket.serviceCharge} Fee
+                    </AppText>
+                  </View>
+                </View>
+                <View style={styles.input}>
+                  <TextInput
+                    keyboardType="numeric"
+                    defaultValue="1"
+                    onChangeText={(text) => (ticket.count = Number(text))}
+                  />
+                  <SvgXml xml={bottomArrowIcon} />
                 </View>
               </View>
-              <View style={styles.input}>
-                <TextInput keyboardType="numeric" defaultValue="1" onChangeText={text => ticket.count = Number(text)} />
-                <SvgXml xml={bottomArrowIcon} />
-              </View>
-            </View>
             ))}
           </View>
         </Wrapper>
-        <NextButton style={styles.button} onPress={() => navigation.navigate("BuyTickets3", {event: params.event, tickets})}>
+        <NextButton
+          style={styles.button}
+          onPress={() =>
+            navigation.navigate("BuyTickets3", { event: params.event, tickets })
+          }
+        >
           Next
         </NextButton>
       </View>
@@ -129,7 +155,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
   },
   right20: {
-    marginRight: 20
+    marginRight: 20,
   },
   textInfo: {
     fontWeight: "400",
@@ -146,22 +172,22 @@ const styles = StyleSheet.create({
   },
   bold: {
     lineHeight: 22,
-    fontWeight: 'bold',
-    color: '#5B5B5B'
+    fontWeight: "bold",
+    color: "#5B5B5B",
   },
   default: {
     lineHeight: 22,
-    color: '#5B5B5B'
+    color: "#5B5B5B",
   },
-  input:{
+  input: {
     flexDirection: "row",
     alignItems: "center",
     padding: 5,
     borderColor: "#E0E0E0",
     borderRadius: 8,
-    borderWidth: 1
+    borderWidth: 1,
   },
   button: {
     margin: 25,
-  }
+  },
 });

@@ -21,33 +21,76 @@ import { useNavigation } from "@react-navigation/native";
 import { AppIconInput } from "../AppIconInput";
 
 import searchIcon from "@Assets/searchIcon.svg";
+import searchCrash from "@Assets/searchCrash.svg";
 
 const SearchCard = (props) => {
   const { name = "", date = "", location = "", img = null } = props;
 
   return (
-    <View style={{ display: "flex", flexDirection: "column" }}>
-      <View>{img ? <Image source={img} /> : <SvgXml xml={crash} />}</View>
-      <View>
-        <View style={styles.info}>
-          <AppText weight={500} style={{ fontSize: 17 }}>
-            {name}
-          </AppText>
+    <View
+      style={{
+        paddingLeft: 10,
+        paddingRight: 10,
+        maxWidth: 200,
+      }}
+    >
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
+        <View>
+          <View style={{ width: 126, height: 102, marginRight: 12 }}>
+            {img ? (
+              <Image source={img} />
+            ) : (
+              <SvgXml xml={searchCrash} height="100%" width="100%" />
+            )}
+          </View>
+        </View>
+        <View>
+          <View style={styles.info}>
+            <AppText
+              weight={500}
+              style={{
+                fontSize: 16,
+                color: "#4F4F4F",
+                lineHeight: 19,
+                flexWrap: "wrap",
+                marginBottom: 6,
+              }}
+            >
+              {name}
+            </AppText>
 
-          <AppText style={styles.textInfo}>{date}</AppText>
-          <AppText style={styles.textInfo}>{location}</AppText>
-          <View
-            style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
-            }}
-          >
-            <Pressable onPress={() => alert("GO TO TICKETS")}>
-              <AppText weight={500}>Go to tickets</AppText>
-            </Pressable>
-            <Like />
+            <AppText style={[styles.textInfo, { marginBottom: 2 }]}>
+              {date}
+            </AppText>
+            <AppText style={[styles.textInfo, { marginBottom: 6 }]}>
+              {location}
+            </AppText>
+            <View
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "flex-end",
+              }}
+            >
+              <Pressable onPress={() => alert("GO TO TICKETS")}>
+                <AppText
+                  weight={500}
+                  size={12}
+                  style={{ textTransform: "uppercase" }}
+                >
+                  Go to tickets
+                </AppText>
+              </Pressable>
+              <Like />
+            </View>
           </View>
         </View>
       </View>
@@ -56,9 +99,9 @@ const SearchCard = (props) => {
 };
 
 const renderItem = ({ item }) => (
-  <Wrapper>
+  <View style={{ marginBottom: 10 }}>
     <SearchCard name={item.name} date={item.date} location={item.location} />
-  </Wrapper>
+  </View>
 );
 
 export const HomeSearch = () => {
@@ -133,19 +176,20 @@ export const HomeSearch = () => {
             <SvgXml xml={bottomArrowIcon} />
           </Pressable>
         </HeaderNavigate>
-        <Wrapper style={{ marginTop: 100 }}>
+        <Wrapper style={{ marginTop: 70 }}>
           <AppIconInput
             icon={searchIcon}
             onChangeText={setSearchText}
             value={searchText}
             placeholder="Search"
-            style={{ marginBottom: 36 }}
+            style={{ marginBottom: 20 }}
           />
           <View
             style={{
               display: "flex",
               flexDirection: "row",
               justifyContent: "space-between",
+              marginBottom: 20,
             }}
           >
             <AppText weight={500}>10 000 events</AppText>
@@ -157,14 +201,17 @@ export const HomeSearch = () => {
               <SvgXml xml={bottomArrowIcon} />
             </Pressable>
           </View>
+        </Wrapper>
+        <View style={{ paddingBottom: 330 }}>
           <FlatList
             data={cards}
             renderItem={renderItem}
             keyExtractor={(item) => item.id}
           />
-        </Wrapper>
+        </View>
       </SafeAreaView>
       <SearchBackdrop
+        setShowBackdrop={setShowBackdrop}
         showBackdrop={showBackdrop}
         setSelectedSort={setSelectedSort}
       />
@@ -180,10 +227,9 @@ const styles = StyleSheet.create({
   },
   headerNavigate: {
     width: "100%",
-    height: 100,
+    height: 70,
     alignItems: "flex-end",
     paddingHorizontal: 25,
-    paddingBottom: 25,
     position: "absolute",
     zIndex: 2,
     backgroundColor: "white",
@@ -212,40 +258,7 @@ const styles = StyleSheet.create({
     marginTop: 3,
     fontWeight: "400",
     fontSize: 12,
-    lineHeight: 17,
     color: "#5B5B5B",
+    lineHeight: 17,
   },
 });
-
-// const [locations, setLocations] = useState([
-//   { label: "Kharkiv", value: "kharkiv" },
-//   { label: "Kiev", value: "kiev" },
-//   { label: "Ukraine", value: "ukraine" },
-// ]);
-// const [selectedLocation, setSelectedLocation] = useState("kiev");
-
-// const [sortMethods, setSortMethods] = useState([
-//   { label: "Relevance", value: "relevance" },
-//   { label: "New", value: "new" },
-// ]);
-/* <AppPicker
-            items={locations}
-            selectedValue={selectedLocation}
-            onValueChange={setSelectedLocation}
-            style={{
-              color: "#000000",
-              marginLeft: "auto",
-              marginRight: "auto",
-              borderWidth: 0,
-            }}
-          /> */
-/* <AppPicker
-              items={sortMethods}
-              selectedValue={selectedSort}
-              onValueChange={setSelectedSort}
-              style={{
-                color: "#000000",
-                borderWidth: 0,
-                height: 20,
-              }}
-            /> */

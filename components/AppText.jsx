@@ -9,16 +9,19 @@ const AppText = ({ weight, children, style, size }) => {
     700: "Roboto_700Bold",
   };
 
-  const componentStyle = useMemo(() => ({
-    fontFamily: fontFamily[weight || 400],
-  }));
+  const componentStyle = useMemo(
+    () => ({
+      fontFamily: fontFamily[weight || 400],
+    }),
+    [weight]
+  );
 
   const styleArr = useMemo(
     () =>
       size
         ? [componentStyle, style, { fontSize: size }]
         : [componentStyle, style],
-    [size]
+    [size, style, weight]
   );
 
   return <Text style={styleArr}>{children}</Text>;
