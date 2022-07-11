@@ -42,9 +42,10 @@ export const TabsCustom = ({
   routes = [{ key: "first", title: "First" }],
   renderScene = renderSceneC,
   renderTabBar = renderTabBarC,
+  defaultIndex = 0,
   style,
 }) => {
-  const [index, setIndex] = React.useState(0);
+  const [index, setIndex] = React.useState(defaultIndex);
   return (
     <View style={[{ width: "100%", height: "100%" }, style]}>
       <TabView

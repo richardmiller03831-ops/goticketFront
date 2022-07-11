@@ -31,7 +31,7 @@ const guest = {
 };
 
 const profile = {
-  updateProfile: async (data) => await axios.put("/user/profile", data),
+  updateProfile: async (data) => await axiosJwt.put("/user/profile", data),
 };
 
 const ticket = {
