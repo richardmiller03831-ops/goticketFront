@@ -36,19 +36,17 @@ const SearchCard = (props) => {
       style={{
         paddingLeft: 10,
         paddingRight: 10,
-        maxWidth: 200,
       }}
     >
       <View
         style={{
           display: "flex",
           flexDirection: "row",
-          justifyContent: "space-between",
           alignItems: "center",
         }}
       >
         <View>
-          <View style={{ width: 126, height: 102, marginRight: 12 }}>
+          <View style={{ width: 126, height: 102, marginRight: 14 }}>
             {img ? (
               <Image source={img} />
             ) : (
@@ -95,7 +93,7 @@ const SearchCard = (props) => {
                 </AppText>
               </Pressable>
               {/* <View style={{ marginLeft: 10 }}> */}
-              <Like style={{ right: -25 }} />
+              <Like style={{ right: 0 }} />
               {/* </View> */}
             </View>
           </View>
