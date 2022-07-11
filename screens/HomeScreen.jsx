@@ -3,15 +3,15 @@ import { useNavigation } from "@react-navigation/native";
 import { Dimensions } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Image, Pressable, StyleSheet } from "react-native";
+import { SvgXml } from "react-native-svg";
 
-import locationIMG from "@Assets/location.png";
-import searchIMG from "@Assets/search.png";
+import searchIcon from "@Assets/searchIcon.svg";
+import locationIcon from "@Assets/locationIcon.svg";
 import filtersSVG from "@Assets/filters.svg";
 
 import AppText from "@Components/AppText";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { HomeContainer } from "@/containers/HomeContainer";
-import { SvgXml } from "react-native-svg";
 
 const screenWidth = Dimensions.get("window").width;
 
@@ -22,7 +22,7 @@ const HomeScreen = () => {
     <SafeAreaView>
       <HeaderNavigate style={styles.headerNavigate}>
         <Pressable style={{ height: 19 }} onPress={() => alert("location")}>
-          <Image style={{ height: "100%" }} source={locationIMG} />
+          <SvgXml xml={locationIcon} />
         </Pressable>
         <AppText style={{ color: "#000000", fontWeight: "800", fontSize: 14 }}>
           Events
@@ -31,7 +31,7 @@ const HomeScreen = () => {
           style={{ height: 18 }}
           onPress={() => navigation.navigate("HomeSearch")}
         >
-          <Image style={{ height: "100%" }} source={searchIMG} />
+          <SvgXml xml={searchIcon} />
         </Pressable>
       </HeaderNavigate>
       <HomeContainer />

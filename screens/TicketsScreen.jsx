@@ -1,161 +1,191 @@
-import React, { useState } from "react";
-import { useNavigation } from "@react-navigation/native";
-
-import locationIMG from "@Assets/location.png";
-import searchIMG from "@Assets/search.png";
-import filtersSVG from "@Assets/filters.svg";
-
-import { HomeContainer } from "@/containers/HomeContainer";
-import { FlatList } from "react-native-gesture-handler";
-import { Image, Pressable, SafeAreaView, StyleSheet, TextInput, View } from "react-native";
-import { NextButton } from "@Components/NextButton";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import closeICO from "@Assets/close.png";
-import AppText from "@Components/AppText";
+import React, { useEffect, useState } from "react";
+import AppText from "@/components/AppText";
+import { FlatList, StyleSheet, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { Wrapper } from "@/components/Wrapper";
-import CheckBox from "react-native-check-box";
-import optional from "@Assets/optional.svg";
-import { SvgXml } from "react-native-svg";
+import useQuery from "@/hooks/useQuery";
+import { ticket as ticketQuery } from "@/server";
+import Toast from "react-native-toast-message";
 
-function renderItem({ item }) {
-  return (
-  <Wrapper key={item.id} style={{ marginTop: 0 }}>
-  <View style={styles.ticket}>
-    <View>
-      <View style={styles.inlineText}>
-        <AppText style={styles.default}>{item.date}</AppText>
-        <AppText style={styles.bold}>{item.status}</AppText>
-      </View>
-      <View style={styles.inlineText}>
-        <AppText style={styles.default}>{item.address}</AppText>
-        <AppText style={styles.default}>{item.type}</AppText>
-      </View>
-    </View>
-    <View style={styles.flexEnd}>
-      <AppText>{`${item.count}/${item.totalCount}`}</AppText>
-      <View style={styles.inlineText}>
-        <View style={{...styles.inlineText, ...styles.right20}}>
-          <AppText style={styles.default}>Service </AppText>
-          <AppText style={styles.bold}>$ {item.servicePrice} </AppText>
-        </View>
-        <View style={styles.inlineText}>
-          <AppText style={styles.default}>Tickets </AppText>
-          <AppText style={styles.bold}>$ {item.price} </AppText>
-        </View>
-      </View>
-    </View>
+const NoTickets = () => (
+  <View style={{ display: "flex", alignContent: "center", marginTop: 40 }}>
+    <View
+      style={{
+        height: 160,
+        width: 160,
+        marginLeft: "auto",
+        marginRight: "auto",
+        backgroundColor: "#C4C4C4",
+        marginBottom: 32,
+      }}
+    />
+    <AppText style={{ textAlign: "center", color: "#4F4F4F" }}>
+      Here will be your tickets. Go to the events and find something
+    </AppText>
   </View>
-  </Wrapper>
-  )
-}
+);
+
+const TicketCard = ({ item }) => {
+  const {
+    date = "",
+    status = "",
+    location = "",
+    type = "",
+    count = "",
+    servicePrice = "",
+    ticketPrice = "",
+  } = item;
+  return (
+    <View>
+      <View
+        style={{
+          backgroundColor: "#F0F0F0",
+          paddingHorizontal: 22,
+          paddingVertical: 20,
+          marginBottom: 10,
+        }}
+      >
+        <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
+          <AppText size={12}>{date}</AppText>
+          <AppText
+            size={12}
+            weight={500}
+            style={{ textTransform: "uppercase" }}
+          >
+            {status}
+          </AppText>
+        </View>
+        <View style={[styles.spaceBetween, { marginBottom: 38 }]}>
+          <AppText size={12}>{location}</AppText>
+          <AppText size={12}>{type}</AppText>
+        </View>
+        <View style={[styles.flexEnd, styles.ticketTextBottom]}>
+          <AppText size={12}>{count}</AppText>
+        </View>
+        <View style={styles.flexEnd}>
+          <View
+            style={[styles.flexCenter, styles.alignCenter, { marginRight: 14 }]}
+          >
+            <AppText size={12} style={styles.ticketTextRight}>
+              Service
+            </AppText>
+            <AppText weight={700}>$ {servicePrice}</AppText>
+          </View>
+          <View style={[styles.flexCenter, styles.alignCenter]}>
+            <AppText size={12} style={styles.ticketTextRight}>
+              Tickets
+            </AppText>
+            <AppText weight={700}>$ ${ticketPrice}</AppText>
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+};
 
 const TicketsScreen = () => {
-  const [data, setData] = useState([
+  const [tickets, setTickets] = useState([
     {
-      date: 'Jul 3th 2022, 19:00 2 hours',
-      status: 'BOOKED',
-      address: 'Kyiv, Soborna, 6',
-      type: 'VIP',
-      count: 1,
-      totalCount: 2,
-      servicePrice: 12,
-      price: 56
+      id: 1,
+      date: "Jul 3th 2022, 19:00 2 hours",
+      status: "Pending",
+      location: "Kyiv, Soborna, 6",
+      type: "VIP",
+      count: "1/1",
+      servicePrice: "12",
+      ticketPrice: "56",
     },
     {
-      date: 'Jul 3th 2022, 19:00 2 hours',
-      status: 'BOOKED',
-      address: 'Kyiv, Soborna, 6',
-      type: 'VIP',
-      count: 1,
-      totalCount: 2,
-      servicePrice: 12,
-      price: 56
+      id: 2,
+      date: "Jul 3th 2022, 19:00 2 hours",
+      status: "Booked",
+      location: "Kyiv, Soborna, 6",
+      type: "VIP",
+      count: "1/1",
+      servicePrice: "12",
+      ticketPrice: "56",
     },
     {
-      date: 'Jul 3th 2022, 19:00 2 hours',
-      status: 'BOOKED',
-      address: 'Kyiv, Soborna, 6',
-      type: 'VIP',
-      count: 1,
-      totalCount: 2,
-      servicePrice: 12,
-      price: 56
+      id: 3,
+      date: "Jul 3th 2022, 19:00 2 hours",
+      status: "Purchased",
+      location: "Kyiv, Soborna, 6",
+      type: "VIP",
+      count: "1/1",
+      servicePrice: "12",
+      ticketPrice: "56",
     },
     {
-      date: 'Jul 3th 2022, 19:00 2 hours',
-      status: 'BOOKED',
-      address: 'Kyiv, Soborna, 6',
-      type: 'VIP',
-      count: 1,
-      totalCount: 2,
-      servicePrice: 12,
-      price: 56
+      id: 4,
+      date: "Jul 3th 2022, 19:00 2 hours",
+      status: "Canceled",
+      location: "Kyiv, Soborna, 6",
+      type: "VIP",
+      count: "1/1",
+      servicePrice: "12",
+      ticketPrice: "56",
     },
-    {
-      date: 'Jul 3th 2022, 19:00 2 hours',
-      status: 'BOOKED',
-      address: 'Kyiv, Soborna, 6',
-      type: 'VIP',
-      count: 1,
-      totalCount: 2,
-      servicePrice: 12,
-      price: 56
-    },
-  ])
+  ]);
+
+  useEffect(() => {
+    (async () => {
+      const { data, message, ok } = await useQuery(ticketQuery.getMyTickets());
+
+      if (!ok) {
+        Toast.show({
+          type: "error",
+          text1: message,
+        });
+      }
+
+      setTickets(data);
+    })();
+  }, []);
 
   return (
     <SafeAreaView>
-      <HeaderNavigate style={styles.headerNavigate}>
-        <AppText style={{ color: "#000000", fontWeight: "800", fontSize: 14 }}>
-          Tickets
-        </AppText>
-      </HeaderNavigate>
-      <FlatList
-        data={data}
-        renderItem={renderItem}
-        keyExtractor={(item) => item.id}
-      />
+      <Wrapper
+        style={{ marginTop: 0, paddingVertical: 28, paddingBottom: 120 }}
+      >
+        <View style={{ marginTop: 12, marginBottom: 15 }}>
+          <AppText weight={700} size={24}>
+            Tickets
+          </AppText>
+        </View>
+        <FlatList
+          renderItem={({ item }) => <TicketCard item={item} />}
+          keyExtractor={(item) => item.id}
+          data={tickets}
+        />
+      </Wrapper>
     </SafeAreaView>
   );
 };
 
 const styles = StyleSheet.create({
-  headerNavigate: {
-    width: "100%",
-    height: 100,
-    alignItems: "flex-end",
-    paddingHorizontal: 25,
-    paddingBottom: 25,
-    zIndex: 2,
-    backgroundColor: "white",
-  },
-  ticket: {
-    backgroundColor: '#F0F0F0',
-    minHeight: 125,
-    padding: 10,
-    justifyContent: "space-between",
-    marginBottom: 15,
-  },
-  right20: {
-    marginRight: 20
-  },
-  inlineText: {
+  spaceBetween: {
+    display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
   },
   flexEnd: {
-    alignItems: "flex-end",
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "flex-end",
   },
-  bold: {
-    lineHeight: 22,
-    fontWeight: 'bold',
-    color: '#5B5B5B'
+  flexCenter: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "center",
   },
-  default: {
-    fontWeight: "400",
-    fontSize: 12,
-    color: "#5B5B5B",
+  alignCenter: {
+    alignItems: "center",
+  },
+  ticketTextBottom: {
+    marginBottom: 4,
+  },
+  ticketTextRight: {
+    marginRight: 4,
   },
 });
-
 export default TicketsScreen;

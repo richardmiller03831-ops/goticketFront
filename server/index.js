@@ -27,12 +27,17 @@ const user = {
 
 const guest = {
   getList: async () => await axios.get("/guest"),
-  getList: async (id) => await axios.get(`/guest?id=${id}`),
+  // getList: async (id) => await axios.get(`/guest?id=${id}`),
+};
+
+const profile = {
+  updateProfile: async (data) => await axiosJwt.put("/user/profile", data),
 };
 
 const ticket = {
   getList: async () => await axios.get("/ticket"),
   getTicket: async (id) => await axios.get(`/ticket?id=${id}`),
+  getMyTickets: async () => await axiosJwt.get("/ticket/my"),
   buy: async (id, tickets) =>
     await axios.post("/event/buy-tickets", {
       id,
@@ -73,4 +78,4 @@ const event = {
     }),
 };
 
-export { auth, user, guest, ticket, event };
+export { auth, user, guest, ticket, event, profile };

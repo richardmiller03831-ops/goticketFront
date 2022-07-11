@@ -124,7 +124,7 @@ const AboutRoute = () => (
   </AppText>
 );
 
-const OrganizerProfile = () => {
+const OrganizerProfile = (props) => {
   const navigation = useNavigation();
   const [routes] = React.useState([
     { key: "events", title: "Events" },
@@ -153,7 +153,11 @@ const OrganizerProfile = () => {
       </View>
       <SafeAreaView>
         <View style={{ marginTop: 20, paddingHorizontal: "5%" }}>
-          <TabsCustom renderScene={renderScene} routes={routes} />
+          <TabsCustom
+            renderScene={renderScene}
+            routes={routes}
+            defaultIndex={props.route.params.defaultIndex || 0}
+          />
         </View>
       </SafeAreaView>
     </View>

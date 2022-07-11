@@ -4,7 +4,11 @@ import AppText from "@Components/AppText";
 import { Backdrop } from "react-native-backdrop";
 import RadioGroup from "react-native-radio-buttons-group";
 
-export const SearchBackdrop = ({ showBackdrop, setSelectedSort }) => {
+export const SearchBackdrop = ({
+  showBackdrop,
+  setShowBackdrop,
+  setSelectedSort,
+}) => {
   const [radioButtons] = useState([
     {
       id: "1",
@@ -43,7 +47,9 @@ export const SearchBackdrop = ({ showBackdrop, setSelectedSort }) => {
     <Backdrop
       visible={showBackdrop}
       //   handleOpen={handleOpen}
-      //   handleClose={handleClose}
+      handleClose={() => {
+        setShowBackdrop(false);
+      }}
       onClose={() => {}}
       swipeConfig={{
         velocityThreshold: 0.3,

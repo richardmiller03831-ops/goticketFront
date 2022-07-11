@@ -20,6 +20,7 @@ const ProfileContainer = () => {
       );
 
       if (ok) {
+        console.log("data", data);
         setUser(data);
         setLoading(false);
       } else {

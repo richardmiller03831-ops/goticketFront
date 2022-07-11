@@ -16,8 +16,8 @@ export const HomeCard = (props) => {
     tickets = "",
     price = "",
     textInfo = "",
-    img = crash,
-    event
+    img = null,
+    event,
   } = props;
 
   const navigation = useNavigation();
@@ -25,13 +25,20 @@ export const HomeCard = (props) => {
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
-        <Like />
+        <View>
+          <Like />
 
-        {img ? (
-          <Image source={img} style={{ height: "100%" }} />
-        ) : (
-          <SvgXml xml={crash} height="100%" />
-        )}
+          {img ? (
+            <Image source={img} style={{ height: "100%" }} />
+          ) : (
+            <SvgXml
+              xml={crash}
+              height="100%"
+              width="100%"
+              viewBox={`0 0 335 221`}
+            />
+          )}
+        </View>
       </View>
       <View style={styles.info}>
         <AppText style={styles.boldText}>{name}</AppText>
@@ -63,7 +70,10 @@ export const HomeCard = (props) => {
         >
           {textInfo}
         </AppText>
-        <NextButton style={{ marginTop: 16 }} onPress={() => navigation.navigate("BuyTickets", {event})}>
+        <NextButton
+          style={{ marginTop: 16 }}
+          onPress={() => navigation.navigate("BuyTickets", { event })}
+        >
           Buy ticket
         </NextButton>
       </View>
@@ -79,7 +89,7 @@ const styles = StyleSheet.create({
 
   containerImg: {
     width: "100%",
-    maxHeight: 220,
+    maxHeight: 190,
   },
 
   info: {
