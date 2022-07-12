@@ -52,6 +52,7 @@ export const HeaderNavigateSkeleton = ({
         <View
           style={{
             marginLeft: "auto",
+            marginRight: 10,
             height: 19,
             width: 14,
             backgroundColor: "#BDBDBD",
@@ -63,6 +64,7 @@ export const HeaderNavigateSkeleton = ({
         <View
           style={{
             marginLeft: "auto",
+            marginRight: 10,
             height: 21.23,
             width: "40%",
             backgroundColor: "#BDBDBD",

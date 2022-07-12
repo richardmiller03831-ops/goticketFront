@@ -6,6 +6,7 @@ import AppText from "@Components/AppText";
 import { NextButton } from "@Components/NextButton";
 import { Like } from "@Components/Like";
 import crash from "@Assets/crashIMG.png";
+import { ContentSlider } from "./ContentSlider";
 
 export const HomeCard = (props) => {
   const {
@@ -26,8 +27,7 @@ export const HomeCard = (props) => {
       <View style={styles.containerImg}>
         <View>
           <Like />
-
-          <Image source={img} style={{ height: "100%", width: "100%" }} />
+          <ContentSlider images={[crash, crash, crash]} />
         </View>
       </View>
       <View style={styles.info}>
