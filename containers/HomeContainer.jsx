@@ -72,7 +72,7 @@ export const HomeContainer = () => {
   ]);
 
   return (
-    <View style={{ marginTop: 60 }}>
+    <View style={{ marginTop: 78 }}>
       {data.length ? (
         <FlatList
           data={data}

@@ -75,7 +75,6 @@ const App = () => {
   useEffect(() => {
     (async () => {
       const { token } = await initApp();
-
       if (token) {
         setToken(token);
         setHasToken(true);

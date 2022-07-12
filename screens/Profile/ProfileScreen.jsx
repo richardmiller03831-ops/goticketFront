@@ -7,7 +7,10 @@ import {
   ParamsContainerSkeleton,
 } from "@Containers/ParamsContainer";
 import { Avatar, AvatarSkeleton } from "@Components/Profile/Avatar";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import {
+  HeaderNavigate,
+  HeaderNavigateSkeleton,
+} from "@Components/Profile/HeaderNavigate";
 import userIMG from "@Assets/User.png";
 
 const ProfileScreen = ({ user }) => {
@@ -61,10 +64,9 @@ export const ProfileScreenSkeleton = () => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
-        <HeaderNavigate
+        <HeaderNavigateSkeleton
           style={{ paddingHorizontal: 25 }}
           notifications
-          onNotifications={() => navigation.navigate("NotificationsScene")}
         />
         <View style={styles.container}>
           <View style={styles.containerHeading}>

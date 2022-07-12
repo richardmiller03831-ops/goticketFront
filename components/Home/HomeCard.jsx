@@ -5,8 +5,7 @@ import { Image, StyleSheet, Text, View } from "react-native";
 import AppText from "@Components/AppText";
 import { NextButton } from "@Components/NextButton";
 import { Like } from "@Components/Like";
-import { SvgXml } from "react-native-svg";
-import crash from "@Assets/crash.svg";
+import crash from "@Assets/crashIMG.png";
 
 export const HomeCard = (props) => {
   const {
@@ -16,7 +15,7 @@ export const HomeCard = (props) => {
     tickets = "",
     price = "",
     textInfo = "",
-    img = null,
+    img = crash,
     event,
   } = props;
 
@@ -28,11 +27,7 @@ export const HomeCard = (props) => {
         <View>
           <Like />
 
-          {img ? (
-            <Image source={img} style={{ height: "100%" }} />
-          ) : (
-            <SvgXml xml={crash} height="100%" width="100%" viewBox="" />
-          )}
+          <Image source={img} style={{ height: "100%", width: "100%" }} />
         </View>
       </View>
       <View style={styles.info}>

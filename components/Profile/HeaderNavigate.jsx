@@ -42,6 +42,37 @@ export const HeaderNavigate = ({
   );
 };
 
+export const HeaderNavigateSkeleton = ({
+  notifications = false,
+  share = false,
+}) => {
+  return (
+    <View style={[styles.topNavigate]}>
+      {notifications && (
+        <View
+          style={{
+            marginLeft: "auto",
+            height: 19,
+            width: 14,
+            backgroundColor: "#BDBDBD",
+          }}
+        />
+      )}
+
+      {share && (
+        <View
+          style={{
+            marginLeft: "auto",
+            height: 21.23,
+            width: "40%",
+            backgroundColor: "#BDBDBD",
+          }}
+        />
+      )}
+    </View>
+  );
+};
+
 const styles = StyleSheet.create({
   topNavigate: {
     flexDirection: "row",

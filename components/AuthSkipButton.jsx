@@ -8,7 +8,7 @@ const AuthSkipButton = () => {
   return (
     <TouchableOpacity
       style={styles.skipButton}
-      onPress={() => navigation.navigate("Home")}
+      onPress={() => navigation.navigate("TabNavigation")}
     >
       <Text style={[styles.buttonText, styles.skipText]}>Skip</Text>
     </TouchableOpacity>
