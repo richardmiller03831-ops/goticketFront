@@ -26,7 +26,9 @@ const user = {
 };
 
 const guest = {
-  getList: async () => await axios.get("/guest"),
+  getList: async (eventId) => await axios.get(`/guest?eventId=${eventId}`),
+  setStatus: async ({id, status}) => await axiosJwt.put("/guest/status", {id, status}),
+  getById: async (id) => await axios.get(`/guest?id=${id}`)
   // getList: async (id) => await axios.get(`/guest?id=${id}`),
 };
 
@@ -46,7 +48,7 @@ const ticket = {
 };
 
 const event = {
-  getMe: async () => await axios.get("/event/me"),
+  getMe: async () => await axiosJwt.get("/event/me"),
   getList: async (query = "") => await axios.get(`/event${query}`),
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post("/event/buy-tickets", data),

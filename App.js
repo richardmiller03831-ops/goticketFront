@@ -37,15 +37,16 @@ import AddBankAccount from "@Screens/BankAccounts/AddBankAccount";
 import { HomeSearch } from "@Components/Home/Search";
 import { CitySelect } from "@Components/Home/CitySelect";
 import { BuyTickets } from "@Components/Home/BuyTickets";
-import { BuyTickets2 } from "./components/Home/BuyTickets2";
-import { BuyTickets3 } from "./components/Home/BuyTickets3";
+import { BuyTickets2 } from "@Components/Home/BuyTickets2";
+import { BuyTickets3 } from "@Components/Home/BuyTickets3";
 import ProfileEditContainer from "@Containers/Profile/ProfileEditContainer";
-import { SuccessBuy } from "./components/Home/SuccessBuy";
-import { SuccessBook } from "./components/Home/SuccessBook";
+import { SuccessBuy } from "@Components/Home/SuccessBuy";
+import { SuccessBook } from "@Components/Home/SuccessBook";
 import { useSnapshot } from "valtio";
 import { store } from "./globalState";
 import { setToken } from "@/token";
 import { actions } from "./actions";
+import GuestList from "@Screens/Event/GuestList";
 
 const Stack = createNativeStackNavigator();
 
@@ -148,6 +149,7 @@ const App = () => {
               />
               <Stack.Screen name="EventHistory" component={EventHistory} />
               <Stack.Screen name="SelectedEvents" component={SelectedEvents} />
+              <Stack.Screen name="GuestList" component={GuestList} />
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name="AddBankAccount" component={AddBankAccount} />

@@ -2,10 +2,10 @@ import React from "react";
 import { Image, StyleSheet, Text, View } from "react-native";
 import AppText from "../AppText";
 
-export const Avatar = ({ name, img, styleName, styleWrap }) => {
+export const Avatar = ({ name, img, styleName, styleWrap, styleImageWrap }) => {
   return (
     <View style={[styles.container, styleWrap]}>
-      <View style={styles.imageWrap}>
+      <View style={[styles.imageWrap, styleImageWrap]}>
         <Image style={styles.image} source={img} />
       </View>
       <AppText style={[styles.name, { ...styleName }]}>{name}</AppText>
