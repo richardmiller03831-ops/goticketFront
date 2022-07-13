@@ -4,7 +4,10 @@ import { Text, StyleSheet, Pressable, View } from "react-native";
 export const LogOut = (props) => {
   const { onPress, title = "LOG OUT" } = props;
   return (
-    <Pressable style={styles.button} onPress={onPress}>
+    <Pressable
+      style={styles.button}
+      onPress={() => (onPress ? onPress() : null)}
+    >
       <Text style={styles.text}>{title}</Text>
     </Pressable>
   );

@@ -1,12 +1,16 @@
+import { store } from "@/globalState";
 import axios from "axios";
-import { getToken } from "../../token";
 
 const setTokenOnSubmit = (req) => {
-  const token = getToken();
+  try {
+    const token = store.accessToken;
 
-  console.log("setTokenOnSubmit", token);
-  req.headers["Authorization"] = `Bearer ${token}`;
-  return req;
+    console.log("setTokenOnSubmit", token);
+    req.headers["Authorization"] = `Bearer ${token}`;
+    return req;
+  } catch (error) {
+    console.log("ERROR setTokenOnSubmit", error);
+  }
 };
 
 const axiosInstance = axios.create({

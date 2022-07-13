@@ -6,6 +6,7 @@ import Toast from "react-native-toast-message";
 import useQuery from "@Hooks/useQuery";
 import SignInConfirmScreen from "@Screens/SignInConfirmScreen";
 import { auth } from "../server";
+import { actions } from "@/actions";
 
 const SignInConfirmContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
@@ -23,8 +24,6 @@ const SignInConfirmContainer = ({ route }) => {
       auth.signIn(phoneNumber, Number(code))
     );
 
-    console.log("DATA", data);
-
     if (!ok) {
       Toast.show({ type: "error", text1: message });
       return;
@@ -34,6 +33,7 @@ const SignInConfirmContainer = ({ route }) => {
       await AsyncStorage.setItem("accessToken", data.token).catch((err) =>
         console.log("Sign in confirm AsyncStorage error", err)
       );
+      actions.setAccessToken(data.token);
       navigation.navigate("TabNavigation");
       return;
     }

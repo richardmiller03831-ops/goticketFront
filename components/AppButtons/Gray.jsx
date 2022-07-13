@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-const Gray = ({ onClick, children }) => {
+export const GrayButton = ({ onClick, children }) => {
   return (
     <TouchableOpacity style={styles.skipButton} onPress={onClick}>
       <Text style={[styles.buttonText, styles.skipText]}>{children}</Text>
@@ -18,5 +18,3 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 });
-
-export default Gray;

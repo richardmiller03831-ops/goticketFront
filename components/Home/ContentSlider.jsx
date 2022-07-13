@@ -77,8 +77,8 @@ export const ContentSlider = ({ images }) => {
           />
         }
       >
-        {images.map((img) => (
-          <View style={styles.slide1}>
+        {images.map((img, index) => (
+          <View key={index} style={styles.slide1}>
             <Image source={img} style={{ height: "100%", width: "100%" }} />
           </View>
         ))}

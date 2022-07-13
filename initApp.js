@@ -7,7 +7,7 @@ const initApp = async () => {
   let token;
   try {
     token = await AsyncStorage.getItem("accessToken").catch((err) => {
-      console.log("initApp AsyncStorage error:", err);
+      console.error("initApp AsyncStorage error:", err);
     });
   } catch (error) {
     return { token: null };

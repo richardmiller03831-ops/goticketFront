@@ -28,9 +28,7 @@ import searchCrash from "@Assets/searchCrash.svg";
 import useQuery from "@/hooks/useQuery";
 import { event } from "@/server";
 
-const SearchCard = (props) => {
-  const { name = "", date = "", location = "", img = null } = props;
-
+const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
   return (
     <View
       style={{
@@ -267,5 +265,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: "#5B5B5B",
     lineHeight: 17,
+    flexWrap: "wrap",
+    maxWidth: "80%",
   },
 });

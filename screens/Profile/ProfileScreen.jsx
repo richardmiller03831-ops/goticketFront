@@ -13,7 +13,7 @@ import {
 } from "@Components/Profile/HeaderNavigate";
 import userIMG from "@Assets/User.png";
 
-const ProfileScreen = ({ user }) => {
+const ProfileScreen = ({ user, logOut }) => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
@@ -53,7 +53,7 @@ const ProfileScreen = ({ user }) => {
             </View>
           </View>
           <ParamsContainer />
-          <LogOut />
+          <LogOut onPress={logOut} />
         </View>
       </ScrollView>
     </SafeAreaView>

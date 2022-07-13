@@ -1,48 +1,71 @@
+import { NotAuthorized } from "@/components/NotAuthorized";
 import GlobalLoader from "@Components/GlobalLoader";
 import useQuery from "@Hooks/useQuery";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import ProfileScreen, {
   ProfileScreenSkeleton,
 } from "@Screens/Profile/ProfileScreen";
 import { user as userRequest } from "@Server";
 import React, { useEffect, useState } from "react";
+import { View } from "react-native";
 import Toast from "react-native-toast-message";
 
 const ProfileContainer = () => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [unathorized, setUnathorized] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const navigation = useNavigation();
 
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message } = await useQuery(
+      const { data, ok, message, status } = await useQuery(
         userRequest.getUserProfile()
       );
 
       if (ok) {
-        console.log("data", data);
         setUser(data);
         setLoading(false);
-      } else {
-        Toast.show({
-          type: "error",
-          text1: message,
-        });
-        setLoading(false);
-        navigation.navigate("TabNavigation");
+        return;
       }
+      if (status === 401) {
+        setUnathorized(true);
+        setLoading(false);
+        return;
+      }
+      setLoading(false);
+      Toast.show({
+        type: "error",
+        text1: message,
+      });
+      navigation.navigate("TabNavigation");
     })();
   }, []);
 
+  const logOut = async () => {
+    await AsyncStorage.removeItem("accessToken");
+  };
+
   if (loading) return <ProfileScreenSkeleton />;
 
-  if (!user) {
-    return null;
+  if (unathorized) {
+    return (
+      <View
+        style={{
+          height: "100%",
+          alignItems: "center",
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
+        <NotAuthorized />
+      </View>
+    );
   }
 
-  return <ProfileScreen user={user} />;
+  return <ProfileScreen user={user} logOut={logOut} />;
 };
 
 export default ProfileContainer;

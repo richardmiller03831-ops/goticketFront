@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
-export const Black = ({ children, onPress, style }) => {
+export const BlackButton = ({ children, onPress, style }) => {
   return (
     <TouchableOpacity style={[styles.continueButton, style]} onPress={onPress}>
       <Text style={[styles.buttonText, styles.continueText]}> {children} </Text>
@@ -17,5 +17,6 @@ const styles = StyleSheet.create({
     marginBottom: 11,
     alignItems: "center",
     paddingVertical: 20,
+    paddingHorizontal: 24,
   },
 });

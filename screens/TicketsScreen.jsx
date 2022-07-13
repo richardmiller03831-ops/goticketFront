@@ -7,6 +7,8 @@ import useQuery from "@/hooks/useQuery";
 import { ticket as ticketQuery } from "@/server";
 import Toast from "react-native-toast-message";
 import dayjs from "dayjs";
+import GlobalLoader from "@/components/GlobalLoader";
+import { NotAuthorized } from "@/components/NotAuthorized";
 
 const NoTickets = () => (
   <View style={{ display: "flex", alignContent: "center", marginTop: 40 }}>
@@ -38,7 +40,9 @@ const TicketCard = ({ item }) => {
         }}
       >
         <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
-          <AppText size={12}>{dayjs(item.event.startDate).format('MMM Do YYYY, HH:mm')}</AppText>
+          <AppText size={12}>
+            {dayjs(item.event.startDate).format("MMM Do YYYY, HH:mm")}
+          </AppText>
           <AppText
             size={12}
             weight={500}
@@ -77,27 +81,48 @@ const TicketCard = ({ item }) => {
 
 const TicketsScreen = () => {
   const [tickets, setTickets] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [unathorized, setUnathorized] = useState(false);
 
   useEffect(() => {
     (async () => {
-      const { data, message, ok } = await useQuery(ticketQuery.getMyTickets());
+      setLoading(true);
+      const { data, message, ok, status } = await useQuery(
+        ticketQuery.getMyTickets()
+      );
 
       if (!ok) {
+        setLoading(false);
+        if (status === 401) {
+          setUnathorized(true);
+          return;
+        }
         Toast.show({
           type: "error",
           text1: message,
         });
       }
 
-      console.log('data', data)
-
       setTickets(data);
+      setLoading(false);
     })();
   }, []);
 
-  console.log('tickets', tickets)
+  if (loading) return <GlobalLoader />;
 
-  if (!tickets.length) return <NoTickets />
+  if (unathorized)
+    return (
+      <View
+        style={{
+          height: "100%",
+          alignItems: "center",
+          display: "flex",
+          justifyContent: "center",
+        }}
+      >
+        <NotAuthorized />
+      </View>
+    );
 
   return (
     <SafeAreaView>
@@ -109,11 +134,15 @@ const TicketsScreen = () => {
             Tickets
           </AppText>
         </View>
-        <FlatList
-          renderItem={({ item }) => <TicketCard item={item} />}
-          keyExtractor={(item) => item.id}
-          data={tickets}
-        />
+        {tickets.length ? (
+          <FlatList
+            renderItem={({ item }) => <TicketCard item={item} />}
+            keyExtractor={(item) => item.id}
+            data={tickets}
+          />
+        ) : (
+          <NoTickets />
+        )}
       </Wrapper>
     </SafeAreaView>
   );

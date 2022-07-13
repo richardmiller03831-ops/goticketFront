@@ -33,8 +33,6 @@ export const HomeContainer = () => {
   useEffect(() => {
     (async () => {
       const { data, message, ok } = await useQuery(event.getList());
-      console.log({ data, message, ok });
-
       if (!ok) {
         Toast.show({
           type: "error",

@@ -37,9 +37,7 @@ export const SearchBackdrop = ({
   ]);
 
   function onPressRadioButton(buttons) {
-    console.log("BUTTONS", buttons);
     const selectedValue = buttons.find((button) => button.selected);
-    console.log("SELECTED", selectedValue);
     setSelectedSort({ value: selectedValue.value, label: selectedValue.label });
   }
 

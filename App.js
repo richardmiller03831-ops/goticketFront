@@ -22,11 +22,9 @@ import SignInContainer from "@Containers/SignInContainer";
 import SignInConfirmContainer from "@Containers/SignInConfirmContainer";
 import SignUpProfileContainer from "@Containers/SignUpProfileContainer";
 import ErrorBoundaryContent from "@Components/ErrorBoundaryContent";
-import ProfileEdit from "@Screens/Profile/ProfileEdit";
 import { FollowingOrganizersList } from "@Screens/FavOrganizers/FollowingOrganizersList";
 // import { StateProvider } from "./globalState";
 
-import { setToken } from "./token";
 import TabNavigation from "@Navigation/TabNavigation";
 import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrganizersEvents";
 import initApp from "./initApp";
@@ -44,12 +42,16 @@ import { BuyTickets3 } from "./components/Home/BuyTickets3";
 import ProfileEditContainer from "@Containers/Profile/ProfileEditContainer";
 import { SuccessBuy } from "./components/Home/SuccessBuy";
 import { SuccessBook } from "./components/Home/SuccessBook";
+import { useSnapshot } from "valtio";
+import { store } from "./globalState";
+import { setToken } from "@/token";
+import { actions } from "./actions";
 
 const Stack = createNativeStackNavigator();
 
 const App = () => {
+  const { authorized } = useSnapshot(store);
   const [connected, setConnected] = useState(null);
-  const [hasToken, setHasToken] = useState(null);
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
@@ -76,11 +78,13 @@ const App = () => {
     (async () => {
       const { token } = await initApp();
       if (token) {
+        actions.setAuthorized(true);
+        actions.setAccessToken(token);
         setToken(token);
-        setHasToken(true);
         return;
       }
-      setHasToken(false);
+      actions.setAccessToken(null);
+      actions.setAuthorized(false);
     })();
   }, []);
 
@@ -97,7 +101,7 @@ const App = () => {
   const theme = DefaultTheme;
   theme.colors.background = "#ffffff";
 
-  if (connected === null || !fontsLoaded || hasToken === null) {
+  if (connected === null || !fontsLoaded || authorized === null) {
     return <GlobalLoader />;
   }
 
@@ -105,30 +109,15 @@ const App = () => {
     return <NoInternetConnection />;
   }
 
-  // const initialState = {
-  //   authUserPhone: null,
-  // };
-
-  // const reducer = (state, action) => {
-  //   switch (action.type) {
-  //     case "AUTH_USER_PHONE":
-  //       return { ...state, authUserPhone: action.payload };
-
-  //     default:
-  //       return state;
-  //   }
-  // };
-
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryContent}>
       <SafeAreaProvider>
-        {/* <StateProvider initialState={initialState} reducer={reducer}> */}
         <NavigationContainer theme={theme}>
           <Stack.Navigator
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName={hasToken ? "TabNavigation" : "SignIn"}
+            initialRouteName={authorized ? "TabNavigation" : "SignIn"}
           >
             <Stack.Screen name="TabNavigation" component={TabNavigation} />
             <Stack.Screen name="HomeFilters" component={HomeFilters} />
@@ -183,7 +172,6 @@ const App = () => {
           </Stack.Navigator>
           <StatusBar styles="auto" />
         </NavigationContainer>
-        {/* </StateProvider> */}
 
         <Toast />
       </SafeAreaProvider>

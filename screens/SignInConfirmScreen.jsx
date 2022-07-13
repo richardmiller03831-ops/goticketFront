@@ -62,10 +62,7 @@ const SignInConfirmScreen = ({
             {...codeFieldProps}
             ref={ref}
             value={code}
-            onChangeText={(text, value) => {
-              console.log("onChangeText codeField", text, value);
-              setCode(text);
-            }}
+            onChangeText={setCode}
             cellCount={CELL_COUNT}
             keyboardType="number-pad"
             textContentType="oneTimeCode"

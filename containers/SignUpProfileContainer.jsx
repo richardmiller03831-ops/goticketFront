@@ -8,6 +8,7 @@ import { auth } from "@Server";
 import isValid from "@Helpers/isValid";
 import SignUpProfileScreen from "@Screens/SignUpProfileScreen";
 import sleep from "@/helpers/sleep";
+import { actions } from "@/actions";
 
 const SignUpProfileContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
@@ -24,7 +25,7 @@ const SignUpProfileContainer = ({ route }) => {
     name,
     surname,
     email,
-    birthday,
+    birthdate,
     IDcode,
     instagram,
     sex
@@ -50,14 +51,12 @@ const SignUpProfileContainer = ({ route }) => {
         surname,
         phoneNumber,
         email,
-        birthday,
+        birthdate,
         IDcode,
         instagram,
         (sex = sex === "selectSex" ? undefined : sex)
       )
     );
-
-    console.log("message", message);
 
     if (!ok) {
       if (Array.isArray(message)) {
@@ -78,6 +77,7 @@ const SignUpProfileContainer = ({ route }) => {
     }
 
     await AsyncStorage.setItem("accessToken", data.token);
+    actions.setAccessToken(data.token);
 
     navigation.navigate("Home");
   };

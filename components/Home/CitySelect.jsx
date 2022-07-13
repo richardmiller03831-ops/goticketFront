@@ -80,10 +80,8 @@ export const CitySelect = () => {
   ]);
 
   const getLocation = async () => {
-    console.log("LOCATION 123");
     try {
       let { status } = await Location.requestForegroundPermissionsAsync();
-      console.log("STATUS", status);
       if (status !== "granted") {
         Toast.show({
           type: "error",
@@ -92,12 +90,9 @@ export const CitySelect = () => {
         return;
       }
 
-      console.log("FLEX");
-
       let location = await Location.getCurrentPositionAsync({});
-      console.log("TEST");
-      console.log(location);
-      // snapshot.userCurrentLocation =
+
+      console.log("getLocation", location);
     } catch (error) {
       console.log("ERROR", error);
     }
