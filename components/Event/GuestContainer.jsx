@@ -26,29 +26,35 @@ const GuestContainer = ({ onSelectGuest, eventId }) => {
         return guestList.filter(item => !selectedFilter?.name || selectedFilter?.name === 'all' ? true : item.status === selectedFilter.name )
     }, [guestList, selectedFilter]);
 
+    const fetchData = async () => {
+        const { data, message, ok } = await useQuery(guest.getList(eventId));
+
+        if (!ok) {
+            Toast.show({
+                type: "error",
+                text1: message,
+            });
+        }
+
+        const mapData = data.map(item =>({
+            id: item.id,
+            status: item.status,
+            name: `${item.user.name} ${item.user.surname}`,
+            ticketName: item.ticket.name,
+            ticketsNum: item.ticket.totalCount,
+            createDate: '05/07/2022'
+        }))
+
+        setGuestList(mapData);
+    }
+
     useEffect(() => {
-        (async () => {
-            const { data, message, ok } = await useQuery(guest.getList(eventId));
-
-            if (!ok) {
-                Toast.show({
-                    type: "error",
-                    text1: message,
-                });
-            }
-
-            const mapData = data.map(item =>({
-                id: item.id,
-                status: item.status,
-                name: `${item.user.name} ${item.user.surname}`,
-                ticketName: item.ticket.name,
-                ticketsNum: item.ticket.totalCount,
-                createDate: ''
-            }))
-
-            setGuestList(mapData);
-        })();
+        fetchData();
     }, []);
+
+    const onChangeGuest = async () => {
+        await fetchData();
+    }
 
 
     return (
@@ -71,6 +77,7 @@ const GuestContainer = ({ onSelectGuest, eventId }) => {
                         createDate={item.createDate}
                         status={item.status}
                         onSelectGuest={onSelectGuest}
+                        onChangeGuest={onChangeGuest}
                     />
                 )}
             />

@@ -7,6 +7,7 @@ import {Avatar} from "@Components/Profile/Avatar";
 import useQuery from "@Hooks/useQuery";
 import {guest} from "@/server";
 import Toast from "react-native-toast-message";
+import timeSince from "@Helpers/timeSince";
 
 const GuestItem = (props) => {
     const {
@@ -16,11 +17,14 @@ const GuestItem = (props) => {
         ticketName = "",
         createDate = "",
         status = null,
-        onSelectGuest
+        onSelectGuest,
+        onChangeGuest
     } = props;
 
     const isRequestStatus = status === 'request';
     const isDenied = status === 'denied';
+
+    const time = timeSince(new Date(Date.now() - new Date(createDate).getTime()));
 
     const handleOnAccept = async () => {
         const {data, message, ok} = await useQuery(guest.setStatus({id, status: 'accepted'}));
@@ -32,6 +36,8 @@ const GuestItem = (props) => {
             });
             return;
         }
+
+        onChangeGuest();
     }
 
     const handleOnDeny = async () => {
@@ -44,6 +50,8 @@ const GuestItem = (props) => {
             });
             return;
         }
+
+        onChangeGuest();
     }
 
     return (
@@ -66,7 +74,7 @@ const GuestItem = (props) => {
                         ) : (
                             <>
                                 <AppText style={style.textCommon}>{ticketName}</AppText>
-                                <AppText style={style.textCommon} size={12} weight={300}>{createDate} lol</AppText>
+                                <AppText style={style.textCommon} size={12} weight={300}>{time}</AppText>
                             </>
                         )}
                     </View>
