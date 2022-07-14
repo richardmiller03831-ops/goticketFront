@@ -7,7 +7,8 @@ import {Avatar} from "@Components/Profile/Avatar";
 import useQuery from "@Hooks/useQuery";
 import {guest} from "@/server";
 import Toast from "react-native-toast-message";
-import timeSince from "@Helpers/timeSince";
+import dayjs from "dayjs";
+import relativeTime from 'dayjs/plugin/relativeTime';
 
 const GuestItem = (props) => {
     const {
@@ -24,7 +25,8 @@ const GuestItem = (props) => {
     const isRequestStatus = status === 'request';
     const isDenied = status === 'denied';
 
-    const time = timeSince(new Date(Date.now() - new Date(createDate).getTime()));
+    dayjs.extend(relativeTime)
+    const time = createDate ? dayjs(createDate).fromNow(true) : "";
 
     const handleOnAccept = async () => {
         const {data, message, ok} = await useQuery(guest.setStatus({id, status: 'accepted'}));
