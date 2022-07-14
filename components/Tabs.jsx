@@ -1,14 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { SceneMap, TabBar, TabView } from "react-native-tab-view";
 
 const FirstRoute = () => (
   <View style={{ flex: 1, backgroundColor: "#636366" }} />
 );
-
-const renderSceneC = SceneMap({
-  first: FirstRoute,
-});
 
 const renderTabBarC = (props) => (
   <View>
@@ -40,14 +36,28 @@ const renderTabBarC = (props) => (
 
 export const TabsCustom = ({
   routes = [{ key: "first", title: "First" }],
-  renderScene = renderSceneC,
+  renderScene,
   renderTabBar = renderTabBarC,
   defaultIndex = 0,
+  onSelect,
   style,
 }) => {
   const [index, setIndex] = React.useState(defaultIndex);
+
+  useEffect(() => {
+    if (onSelect) onSelect(index);
+  }, [index]);
+
   return (
-    <View style={[{ width: "100%", height: "100%" }, style]}>
+    <View
+      style={[
+        {
+          width: "100%",
+          height: "100%",
+        },
+        style,
+      ]}
+    >
       <TabView
         navigationState={{ index, routes }}
         renderScene={(props) => renderScene(props)}

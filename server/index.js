@@ -47,6 +47,7 @@ const ticket = {
 
 const event = {
   getMe: async () => await axios.get("/event/me"),
+  geEvents: async () => await axios.get("/event"),
   getList: async (query = "") => await axios.get(`/event${query}`),
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post("/event/buy-tickets", data),

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import AppText from "@Components/AppText";
 import { Backdrop } from "react-native-backdrop";
@@ -8,8 +8,9 @@ export const SearchBackdrop = ({
   showBackdrop,
   setShowBackdrop,
   setSelectedSort,
+  values,
 }) => {
-  const [radioButtons] = useState([
+  const [radioButtons, setRadioButtons] = useState([
     {
       id: "1",
       label: "relevance",
@@ -40,6 +41,12 @@ export const SearchBackdrop = ({
     const selectedValue = buttons.find((button) => button.selected);
     setSelectedSort({ value: selectedValue.value, label: selectedValue.label });
   }
+
+  useEffect(() => {
+    if (values) {
+      setRadioButtons(values);
+    }
+  }, [values]);
 
   return (
     <Backdrop

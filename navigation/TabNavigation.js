@@ -9,6 +9,7 @@ import { SvgXml } from "react-native-svg";
 import tabNavigationStar from "@Assets/tabNavigationStar.svg";
 import tabNavigationStarOn from "@Assets/tabNavigationStarOn.svg";
 import { Text } from "react-native";
+import Events from "@Screens/Events/Events";
 const Tab = createBottomTabNavigator();
 
 const TabBarIcon = ({ focused }) =>
@@ -58,7 +59,7 @@ const TabNavigation = () => {
       />
       <Tab.Screen
         name="Events"
-        component={HomeScreen}
+        component={Events}
         options={() => ({
           tabBarLabel: ({ focused }) => (
             <AppText
