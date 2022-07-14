@@ -1,16 +1,20 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Pressable } from "react-native";
 import likeFilledIcon from "@Assets/likeFilledIcon.svg";
 import likeOutlinedIcon from "@Assets/likeOutlinedIcon.svg";
 import { SvgXml } from "react-native-svg";
 
-export const Like = ({ onPress, style }) => {
+export const Like = ({ isActive, onPress, style }) => {
   const [active, setActive] = useState(false);
 
   const onClick = () => {
     setActive((prev) => !prev);
     if (onPress) onPress();
   };
+
+  useEffect(() => {
+    setActive(isActive);
+  }, [isActive]);
 
   return (
     <Pressable

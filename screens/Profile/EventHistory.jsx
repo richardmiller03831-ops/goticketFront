@@ -1,12 +1,5 @@
 import React, { useEffect, useState } from "react";
-import {
-  FlatList,
-  Pressable,
-  SafeAreaView,
-  ScrollView,
-  StyleSheet,
-  View,
-} from "react-native";
+import { FlatList, Pressable, StyleSheet, View } from "react-native";
 import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { TabsCustom } from "@Components/Tabs";
 import { useNavigation } from "@react-navigation/native";
@@ -16,8 +9,11 @@ import { Wrapper } from "@Components/Wrapper";
 import { Like } from "@Components/Like";
 import useQuery from "@Hooks/useQuery";
 import Toast from "react-native-toast-message";
+import { event } from "@/server";
+import dayjs from "dayjs";
+import crash from "@Assets/crashIMG.png";
 
-const AllEventsTab = () => {
+const AllEventsTab = (props) => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([
@@ -75,12 +71,24 @@ const AllEventsTab = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message } = await useQuery(
-        userRequest.getUserProfile()
-      );
+      const { data, ok, message } = await useQuery(event.geEvents());
 
       if (ok) {
-        setUser(data);
+        const newData = data.map((item) => ({
+          id: item.id,
+          name: item.name,
+          date: dayjs(item.createDate).format("MMM Do YYYY HH:mm"),
+          location: item.address,
+          reviews: "0",
+          isActiveLike: false,
+          //доделать как будет готов бек
+          demoLinks: item.demoLinks.map((item) => ({
+            id: item,
+            img: crash,
+            link: item,
+          })),
+        }));
+        setCards(newData);
         setLoading(false);
       } else {
         Toast.show({
@@ -106,6 +114,7 @@ const AllEventsTab = () => {
               key={item.id}
               name={item.name}
               date={item.date}
+              demoLinks={item.demoLinks}
               location={item.location}
             >
               <View style={{ marginTop: 5 }}>
@@ -113,6 +122,7 @@ const AllEventsTab = () => {
                   <AppText style={styles.viewReviews}>view reviews</AppText>
                 </Pressable>
                 <Like
+                  isActive={item.isActiveLike}
                   style={{ paddingTop: 0, marginTop: -5, right: 0 }}
                   onPress={() => alert("like")}
                 />
@@ -126,71 +136,49 @@ const AllEventsTab = () => {
 };
 
 const MyEventsTab = () => {
+  const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([
     {
       id: 1,
-      name: "Rhythm Büro: Natura 2022",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 2,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 3,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 4,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 5,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 6,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 7,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 8,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
-    },
-    {
-      id: 9,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      reviews: "100",
+      name: "",
+      date: "",
+      location: "",
+      reviews: "",
     },
   ]);
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const { data, ok, message } = await useQuery(event.getMe());
+
+      if (ok) {
+        const newData = data.map((item) => ({
+          id: item.id,
+          name: item.name,
+          date: dayjs(item.createDate).format("MMM Do YYYY HH:mm"),
+          location: item.address,
+          reviews: "0",
+          //доделать как будет готов бек
+          demoLinks: item.demoLinks.map((item) => ({
+            id: item,
+            img: crash,
+            link: item,
+          })),
+        }));
+        setCards(newData);
+        setLoading(false);
+      } else {
+        Toast.show({
+          type: "error",
+          text1: message,
+        });
+        setLoading(false);
+        navigation.navigate("TabNavigation");
+      }
+    })();
+  }, []);
 
   return (
     <View style={{ paddingBottom: 210 }}>
@@ -203,6 +191,7 @@ const MyEventsTab = () => {
             date={item.date}
             location={item.location}
             values={{ name: "Reviews", value: item.reviews }}
+            demoLinks={item.demoLinks}
             deleteButton
             onDelete={() => alert("red")}
           />

@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Pressable, StyleSheet, View } from "react-native";
 import AppText from "../AppText";
-import crash from "@Assets/crash.svg";
+import crash from "@Assets/crashIMG.png";
 import close from "@Assets/close.svg";
 import { SvgXml } from "react-native-svg";
+import { ContentSlider } from "@Components/Home/ContentSlider";
 
 const CardItem = (props) => {
   const {
@@ -12,6 +13,7 @@ const CardItem = (props) => {
     location = "",
     price = "",
     img = crash,
+    demoLinks = [],
     values = {
       name: 0,
       value: "",
@@ -21,10 +23,11 @@ const CardItem = (props) => {
     children,
   } = props;
 
+  const slides = useMemo(() => demoLinks, [demoLinks]);
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
-        <SvgXml xml={img} width="100%" height="100%" />
+        <ContentSlider images={slides} />
       </View>
       <View style={styles.info}>
         <View style={{ width: deleteButton ? "85%" : "100%" }}>

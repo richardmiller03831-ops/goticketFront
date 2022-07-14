@@ -27,7 +27,25 @@ export const HomeCard = (props) => {
       <View style={styles.containerImg}>
         <View>
           <Like />
-          <ContentSlider images={[crash, crash, crash]} />
+          <ContentSlider
+            images={[
+              {
+                id: 1,
+                img: crash,
+                link: "",
+              },
+              {
+                id: 2,
+                img: crash,
+                link: "",
+              },
+              {
+                id: 3,
+                img: crash,
+                link: "",
+              },
+            ]}
+          />
         </View>
       </View>
       <View style={styles.info}>

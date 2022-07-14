@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { Text, View, Image, Dimensions } from "react-native";
+import { View, Image, Dimensions, Pressable, Linking } from "react-native";
 import Swiper from "react-native-swiper";
 const { width } = Dimensions.get("window");
 import crash from "@Assets/crashIMG.png";
@@ -77,10 +77,19 @@ export const ContentSlider = ({ images }) => {
           />
         }
       >
-        {images.map((img, index) => (
-          <View key={index} style={styles.slide1}>
-            <Image source={img} style={{ height: "100%", width: "100%" }} />
-          </View>
+        {images.map((image, index) => (
+          <Pressable
+            key={index}
+            style={styles.slide1}
+            onPress={() =>
+              Linking.openURL(image.link || "https://www.google.com/")
+            }
+          >
+            <Image
+              source={image.img || crash}
+              style={{ height: "100%", width: "100%" }}
+            />
+          </Pressable>
         ))}
       </Swiper>
     </View>
