@@ -26,7 +26,9 @@ const user = {
 };
 
 const guest = {
-  getList: async () => await axios.get("/guest"),
+  getList: async (eventId) => await axios.get(`/guest?eventId=${eventId}`),
+  setStatus: async ({id, status}) => await axiosJwt.put("/guest/status", {id, status}),
+  getById: async (id) => await axios.get(`/guest?id=${id}`)
   // getList: async (id) => await axios.get(`/guest?id=${id}`),
 };
 
