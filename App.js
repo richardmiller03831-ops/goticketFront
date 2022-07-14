@@ -47,6 +47,7 @@ import { store } from "./globalState";
 import { setToken } from "@/token";
 import { actions } from "./actions";
 import GuestList from "@Screens/Event/GuestList";
+import EventInfo from "@Screens/Events/EventInfo";
 
 const Stack = createNativeStackNavigator();
 
@@ -149,6 +150,7 @@ const App = () => {
               />
               <Stack.Screen name="EventHistory" component={EventHistory} />
               <Stack.Screen name="SelectedEvents" component={SelectedEvents} />
+              <Stack.Screen name="EventInfo" component={EventInfo} />
               <Stack.Screen name="GuestList" component={GuestList} />
             </Stack.Group>
             <Stack.Group>
