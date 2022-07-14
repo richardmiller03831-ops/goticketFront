@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { FlatList, Pressable, StyleSheet, View } from "react-native";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
 import { TabsCustom } from "@Components/Tabs";
 import { useNavigation } from "@react-navigation/native";
 import CardItem from "@Components/Profile/CardItem";
@@ -99,7 +98,7 @@ const AllEventsTab = () => {
       renderItem={({ item }) => (
         <Pressable
           key={item.id}
-          onPress={() => navigation.navigate("SelectedEvents")}
+          onPress={() => navigation.navigate("EventInfo", { eventId: 1 })}
         >
           <CardItem
             key={item.id}
