@@ -18,8 +18,9 @@ import { Calendar } from "react-native-calendars";
 
 import getTimeForCalendar from "@Helpers/getTimeForCalendar";
 import { Slider } from "@miblanchard/react-native-slider";
+import dayjs from "dayjs";
 
-const DEFAULT_VALUE = 0.2;
+const DEFAULT_VALUE = 100;
 const borderWidth = 2;
 const trackMarkStyles = StyleSheet.create({
   activeMark: {
@@ -115,8 +116,8 @@ const DateBlock = () => {
 
   return (
     <View>
-      <View style={{ flexDirection: "row" }}>
-        <View style={styles.checkBoxContainer}>
+      <View style={{ flexDirection: "row", marginBottom: 28 }}>
+        <View style={[styles.checkBoxContainer]}>
           <CheckBox
             checkedCheckBoxColor="#4F4F4F"
             onClick={ofTheEvent}
@@ -137,19 +138,37 @@ const DateBlock = () => {
           </AppText>
         </View>
       </View>
+      <View
+        style={{
+          display: "flex",
+          flexDirection: "row",
+          justifyContent: "space-between",
+        }}
+      >
+        <View style={styles.dateRange}>
+          <AppText>All</AppText>
+        </View>
+        <View style={styles.selectedDateRange}>
+          <AppText>Tomorrow</AppText>
+        </View>
+        <View style={styles.selectedDateRange}>
+          <AppText>Month</AppText>
+        </View>
+      </View>
       <Calendar
         // Minimum date that can be selected, dates before minDate will be grayed out. Default = undefined
         minDate={isOfTheEvent && !isOfAdding ? currentDate : undefined}
         monthFormat={"MMMM yyyy"}
         disableAllTouchEventsForDisabledDays={true}
-        // renderHeader={(date) => { // date = 2022-07-09T08:04:31.253Z
-        //   console.log("DATE", date);
-        //   return (
-        //     <View>
-        //       <AppText>tester</AppText>
-        //     </View>
-        //   );
-        // }}
+        renderHeader={(date) => {
+          // date = 2022-07-09T08:04:31.253Z
+          console.log("DATE", date);
+          return (
+            <View>
+              <AppText>{dayjs(date).format("MMMM YYYY")}</AppText>
+            </View>
+          );
+        }}
         enableSwipeMonths={true}
       />
     </View>
@@ -371,5 +390,21 @@ const styles = StyleSheet.create({
   placeText: {
     color: "#BDBDBD",
     fontSize: 14,
+  },
+  dateRange: {
+    paddingVertical: 12,
+    backgroundColor: "#C4C4C4",
+    marginRight: 8,
+    width: "31.5%",
+    alignItems: "center",
+    color: "#000000",
+  },
+  selectedDateRange: {
+    paddingVertical: 12,
+    backgroundColor: "#D8D8D8",
+    marginRight: 8,
+    width: "31.5%",
+    alignItems: "center",
+    color: "#828282",
   },
 });
