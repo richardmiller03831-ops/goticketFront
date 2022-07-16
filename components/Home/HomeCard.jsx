@@ -1,24 +1,25 @@
-import React from "react";
-import { useNavigation } from "@react-navigation/native";
-import like from "@Assets/like.png";
-import { Image, StyleSheet, Text, View } from "react-native";
-import AppText from "@Components/AppText";
-import { NextButton } from "@Components/NextButton";
-import { Like } from "@Components/Like";
-import crash from "@Assets/crashIMG.png";
-import { ContentSlider } from "./ContentSlider";
+import React from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import AppText from '@Components/AppText';
+import { NextButton } from '@Components/NextButton';
+import { Like } from '@Components/Like';
+import crash from '@Assets/crashIMG.png';
+import { ContentSlider } from './ContentSlider';
 
 export const HomeCard = (props) => {
   const {
-    name = "",
-    date = "",
-    location = "",
-    tickets = "",
-    price = "",
-    textInfo = "",
+    name = '',
+    date = '',
+    location = '',
+    tickets = '',
+    price = '',
+    textInfo = '',
     img = crash,
     event,
   } = props;
+
+  console.log('img', img);
 
   const navigation = useNavigation();
 
@@ -27,34 +28,16 @@ export const HomeCard = (props) => {
       <View style={styles.containerImg}>
         <View>
           <Like />
-          <ContentSlider
-            images={[
-              {
-                id: 1,
-                img: crash,
-                link: "",
-              },
-              {
-                id: 2,
-                img: crash,
-                link: "",
-              },
-              {
-                id: 3,
-                img: crash,
-                link: "",
-              },
-            ]}
-          />
+          <ContentSlider images={img} />
         </View>
       </View>
       <View style={styles.info}>
         <AppText style={styles.boldText}>{name}</AppText>
         <View
           style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
           }}
         >
           <View>
@@ -63,7 +46,7 @@ export const HomeCard = (props) => {
           </View>
           <View>
             <AppText
-              style={[styles.boldText, { fontSize: 16, marginLeft: "auto" }]}
+              style={[styles.boldText, { fontSize: 16, marginLeft: 'auto' }]}
             >
               {price}
             </AppText>
@@ -73,14 +56,14 @@ export const HomeCard = (props) => {
         <AppText
           style={[
             styles.textInfo,
-            { fontSize: 14, color: "#BDBDBD", marginTop: 9 },
+            { fontSize: 14, color: '#BDBDBD', marginTop: 9 },
           ]}
         >
           {textInfo}
         </AppText>
         <NextButton
           style={{ marginTop: 16 }}
-          onPress={() => navigation.navigate("BuyTickets", { event })}
+          onPress={() => navigation.navigate('BuyTickets', { event })}
         >
           Buy ticket
         </NextButton>
@@ -94,18 +77,18 @@ export const HomeCardSkeleton = () => {
     <View style={styles.container}>
       <View style={styles.containerImg}>
         <View
-          style={{ height: "100%", width: "100%", backgroundColor: "#BDBDBD" }}
+          style={{ height: '100%', width: '100%', backgroundColor: '#BDBDBD' }}
         />
       </View>
       <View style={[styles.info]}>
         <Text
-          style={{ backgroundColor: "#5B5B5B", marginBottom: 4, width: "60%" }}
+          style={{ backgroundColor: '#5B5B5B', marginBottom: 4, width: '60%' }}
         />
         <View
           style={{
-            flexDirection: "row",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
           }}
         >
           <View>
@@ -116,7 +99,7 @@ export const HomeCardSkeleton = () => {
             <Text
               style={[
                 {
-                  marginLeft: "auto",
+                  marginLeft: 'auto',
                 },
                 styles.textInfoSkeleton,
                 { width: 40 },
@@ -130,18 +113,18 @@ export const HomeCardSkeleton = () => {
             styles.textInfo,
             {
               fontSize: 14,
-              color: "#BDBDBD",
+              color: '#BDBDBD',
               marginTop: 9,
-              width: "90%",
-              backgroundColor: "#5B5B5B",
+              width: '90%',
+              backgroundColor: '#5B5B5B',
             },
           ]}
         />
         <View
           style={{
-            backgroundColor: "#BDBDBD",
+            backgroundColor: '#BDBDBD',
             height: 50,
-            width: "100%",
+            width: '100%',
             marginTop: 16,
           }}
         />
@@ -153,35 +136,35 @@ export const HomeCardSkeleton = () => {
 const styles = StyleSheet.create({
   container: {
     marginVertical: 10,
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
   },
 
   containerImg: {
-    width: "100%",
+    width: '100%',
     maxHeight: 190,
   },
 
   info: {
-    width: "auto",
-    padding: "5%",
-    justifyContent: "space-between",
+    width: 'auto',
+    padding: '5%',
+    justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: "#D8D8D8",
+    borderColor: '#D8D8D8',
   },
 
   boldText: {
-    color: "#4F4F4F",
-    fontWeight: "500",
+    color: '#4F4F4F',
+    fontWeight: '500',
     fontSize: 20,
     lineHeight: 19,
   },
 
   textInfo: {
     marginTop: 3,
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
-  textInfoSkeleton: { backgroundColor: "#BDBDBD", width: 70, marginBottom: 4 },
+  textInfoSkeleton: { backgroundColor: '#BDBDBD', width: 70, marginBottom: 4 },
 });

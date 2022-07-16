@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { StyleSheet, View } from "react-native";
-import AppText from "@Components/AppText";
-import { Backdrop } from "react-native-backdrop";
-import RadioGroup from "react-native-radio-buttons-group";
+import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
+import AppText from '@Components/AppText';
+import { Backdrop } from 'react-native-backdrop';
+import RadioGroup from 'react-native-radio-buttons-group';
 
 export const SearchBackdrop = ({
   showBackdrop,
@@ -12,27 +12,27 @@ export const SearchBackdrop = ({
 }) => {
   const [radioButtons, setRadioButtons] = useState([
     {
-      id: "1",
-      label: "relevance",
-      value: "date",
+      id: '1',
+      label: 'relevance',
+      value: 'date',
       containerStyle: {
-        display: "flex",
-        flexDirection: "row-reverse",
-        justifyContent: "space-between",
-        width: "100%",
-        marginBottom: "7%",
+        display: 'flex',
+        flexDirection: 'row-reverse',
+        justifyContent: 'space-between',
+        width: '100%',
+        marginBottom: '7%',
       },
       selected: true,
     },
     {
-      id: "2",
-      label: "date",
-      value: "createDate",
+      id: '2',
+      label: 'date',
+      value: 'createDate',
       containerStyle: {
-        display: "flex",
-        flexDirection: "row-reverse",
-        justifyContent: "space-between",
-        width: "100%",
+        display: 'flex',
+        flexDirection: 'row-reverse',
+        justifyContent: 'space-between',
+        width: '100%',
       },
     },
   ]);
@@ -51,11 +51,9 @@ export const SearchBackdrop = ({
   return (
     <Backdrop
       visible={showBackdrop}
-      //   handleOpen={handleOpen}
       handleClose={() => {
         setShowBackdrop(false);
       }}
-      onClose={() => {}}
       swipeConfig={{
         velocityThreshold: 0.3,
         directionalOffsetThreshold: 80,
@@ -64,21 +62,21 @@ export const SearchBackdrop = ({
         speed: 14,
         bounciness: 4,
       }}
-      overlayColor="rgba(0,0,0,0.32)"
+      overlayColor='rgba(0,0,0,0.32)'
       containerStyle={{
-        borderColor: "#fff",
-        backgroundColor: "#fff",
+        borderColor: '#fff',
+        backgroundColor: '#fff',
         borderTopStartRadius: 10,
         borderTopEndRadius: 10,
       }}
     >
       <View
         style={{
-          minHeight: "30%",
+          minHeight: '30%',
           padding: 16,
-          display: "flex",
-          justifyContent: "space-around",
-          flexDirection: "column",
+          display: 'flex',
+          justifyContent: 'space-around',
+          flexDirection: 'column',
         }}
       >
         <AppText
@@ -89,7 +87,7 @@ export const SearchBackdrop = ({
         </AppText>
         <RadioGroup
           containerStyle={{
-            width: "100%",
+            width: '100%',
           }}
           radioButtons={radioButtons}
           onPress={onPressRadioButton}
@@ -98,7 +96,3 @@ export const SearchBackdrop = ({
     </Backdrop>
   );
 };
-
-const styles = StyleSheet.create({
-  test: {},
-});

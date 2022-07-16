@@ -1,6 +1,6 @@
-import React from "react";
-import { Image, StyleSheet, Text, View } from "react-native";
-import AppText from "../AppText";
+import React from 'react';
+import { Image, StyleSheet, Text, View } from 'react-native';
+import AppText from '../AppText';
 
 export const Avatar = ({ name, img, styleName, styleWrap, styleImageWrap }) => {
   return (
@@ -20,22 +20,22 @@ export const AvatarSkeleton = () => {
         <View
           style={{
             borderRadius: 50,
-            width: "100%",
-            height: "100%",
-            backgroundColor: "#BDBDBD",
+            width: '100%',
+            height: '100%',
+            backgroundColor: '#BDBDBD',
           }}
         />
       </View>
-      <View style={{ display: "flex", flexDirection: "row" }}>
+      <View style={{ display: 'flex', flexDirection: 'row' }}>
         <Text
           style={{
-            backgroundColor: "#BDBDBD",
+            backgroundColor: '#BDBDBD',
             width: 100,
             height: 20,
             marginRight: 8,
           }}
         />
-        <Text style={{ backgroundColor: "#BDBDBD", width: 80, height: 20 }} />
+        <Text style={{ backgroundColor: '#BDBDBD', width: 80, height: 20 }} />
       </View>
     </View>
   );
@@ -43,7 +43,7 @@ export const AvatarSkeleton = () => {
 
 const styles = StyleSheet.create({
   container: {
-    alignItems: "center",
+    alignItems: 'center',
   },
   imageWrap: {
     width: 84.55,
@@ -51,15 +51,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   image: {
-    width: "auto",
-    height: "100%",
+    width: 'auto',
+    height: '100%',
   },
   name: {
-    fontFamily: "Roboto",
-    fontStyle: "normal",
-    fontWeight: "700",
+    fontFamily: 'Roboto',
+    fontStyle: 'normal',
+    fontWeight: '700',
     fontSize: 28,
     lineHeight: 33,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 });

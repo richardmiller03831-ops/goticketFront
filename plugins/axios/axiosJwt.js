@@ -1,20 +1,20 @@
-import { store } from "@/globalState";
-import axios from "axios";
+import { store } from '@/globalState';
+import axios from 'axios';
 
 const setTokenOnSubmit = (req) => {
   try {
     const token = store.accessToken;
 
-    console.log("setTokenOnSubmit", token);
-    req.headers["Authorization"] = `Bearer ${token}`;
+    console.log('setTokenOnSubmit', token);
+    req.headers['Authorization'] = `Bearer ${token}`;
     return req;
   } catch (error) {
-    console.log("ERROR setTokenOnSubmit", error);
+    console.log('ERROR setTokenOnSubmit', error);
   }
 };
 
 const axiosInstance = axios.create({
-  baseURL: "https://go-ticket-back.herokuapp.com",
+  baseURL: 'https://go-ticket-back.herokuapp.com',
 });
 
 axiosInstance.interceptors.request.use(setTokenOnSubmit);

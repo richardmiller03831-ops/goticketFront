@@ -1,22 +1,22 @@
-import React, { useState } from "react";
-import AuthWrapper from "@Components/AuthWrapper";
-import { ScrollView, StyleSheet } from "react-native";
-import AppInput from "@Components/AppInput";
-import AppPicker from "@Components/AppPicker";
+import React, { useState } from 'react';
+import AuthWrapper from '@Components/AuthWrapper';
+import { ScrollView, StyleSheet } from 'react-native';
+import AppInput from '@Components/AppInput';
+import AppPicker from '@Components/AppPicker';
 
 const SignUpProfileScreen = ({ handleSignUp }) => {
-  const [name, setName] = useState("");
-  const [surname, setSurname] = useState("");
-  const [email, setEmail] = useState("");
-  const [birthday, setBirthday] = useState("");
-  const [idCode, setIdCode] = useState("");
-  const [instagram, setInstagram] = useState("");
-  const [selectedSex, setSelectedSex] = useState("selectSex");
+  const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
+  const [email, setEmail] = useState('');
+  const [birthday, setBirthday] = useState('');
+  const [idCode, setIdCode] = useState('');
+  const [instagram, setInstagram] = useState('');
+  const [selectedSex, setSelectedSex] = useState('selectSex');
 
   const sexItems = [
-    { label: "Select sex", value: "selectSex" },
-    { label: "Male", value: "male" },
-    { label: "Female", value: "female" },
+    { label: 'Select sex', value: 'selectSex' },
+    { label: 'Male', value: 'male' },
+    { label: 'Female', value: 'female' },
   ];
 
   const signUp = () => {
@@ -34,22 +34,22 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
   return (
     <ScrollView>
       <AuthWrapper
-        title="Personal Info"
-        text="Please provide the information to finish you profile creation"
+        title='Personal Info'
+        text='Please provide the information to finish you profile creation'
         onContinueClick={signUp}
-        buttonsAlign={"flex-start"}
+        buttonsAlign={'flex-start'}
       >
-        <AppInput label="Name*" onChangeText={setName} value={name} />
-        <AppInput label="Surname*" onChangeText={setSurname} value={surname} />
-        <AppInput label="Email" onChangeText={setEmail} value={email} />
+        <AppInput label='Name*' onChangeText={setName} value={name} />
+        <AppInput label='Surname*' onChangeText={setSurname} value={surname} />
+        <AppInput label='Email' onChangeText={setEmail} value={email} />
         <AppInput
-          label="Birthday"
+          label='Birthday'
           onChangeText={setBirthday}
           value={birthday}
         />
-        <AppInput label="ID code" onChangeText={setIdCode} value={idCode} />
+        <AppInput label='ID code' onChangeText={setIdCode} value={idCode} />
         <AppInput
-          label="Instagram"
+          label='Instagram'
           onChangeText={setInstagram}
           value={instagram}
         />

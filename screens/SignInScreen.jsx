@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import PhoneInput from "react-native-phone-input";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useState } from 'react';
+import PhoneInput from 'react-native-phone-input';
+import { StyleSheet, Text, View } from 'react-native';
 
-import AuthWrapper from "@Components/AuthWrapper";
+import AuthWrapper from '@Components/AuthWrapper';
 
 const SignIn = ({ handleGetCode }) => {
-  const [phoneNumber, setPhoneNumber] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState('');
 
   const getCode = () => {
     handleGetCode(phoneNumber);
@@ -13,8 +13,8 @@ const SignIn = ({ handleGetCode }) => {
 
   return (
     <AuthWrapper
-      title="Sign In"
-      text="Enter your phone number to verify your account"
+      title='Sign In'
+      text='Enter your phone number to verify your account'
       onContinueClick={getCode}
     >
       <View style={[styles.formControl, styles.inputColor]}>
@@ -37,11 +37,11 @@ const SignIn = ({ handleGetCode }) => {
 const styles = StyleSheet.create({
   phoneInput: {
     marginBottom: 27,
-    marginHorizontal: "auto",
+    marginHorizontal: 'auto',
   },
-  agreementText: { textAlign: "center" },
+  agreementText: { textAlign: 'center' },
   formControl: {
-    width: "100%",
+    width: '100%',
     marginVertical: 10,
   },
   basic: {
@@ -51,27 +51,27 @@ const styles = StyleSheet.create({
   },
   label: {
     marginVertical: 8,
-    color: "rgba(0, 0, 0, 0.3)",
-    position: "absolute",
+    color: 'rgba(0, 0, 0, 0.3)',
+    position: 'absolute',
     marginTop: 13,
     bottom: 20,
     left: 10,
-    backgroundColor: "white",
+    backgroundColor: 'white',
     paddingHorizontal: 5,
   },
   lineLabel: {
     marginVertical: 8,
     fontSize: 15,
-    color: "rgb(60,60,70)",
+    color: 'rgb(60,60,70)',
   },
   endLabel: {
     zIndex: 10,
   },
   inputColor: {
-    color: "rgba(0, 0, 0, 0.3)",
+    color: 'rgba(0, 0, 0, 0.3)',
   },
   focusedInputColor: {
-    color: "rgba(0, 0, 0, 0.5)",
+    color: 'rgba(0, 0, 0, 0.5)',
   },
   input: {
     paddingHorizontal: 10,

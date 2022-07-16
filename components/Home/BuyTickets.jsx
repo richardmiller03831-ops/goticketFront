@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Image,
   Pressable,
@@ -6,21 +6,21 @@ import {
   StyleSheet,
   TextInput,
   View,
-} from "react-native";
-import { NextButton } from "@Components/NextButton";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import closeICO from "@Assets/close.png";
-import AppText from "@Components/AppText";
-import { Wrapper } from "@/components/Wrapper";
-import CheckBox from "react-native-check-box";
-import { useNavigation, useRoute } from "@react-navigation/native";
-import AppInput from "../AppInput";
-import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
-import { SvgXml } from "react-native-svg";
-import { event } from "@/server";
-import GlobalLoader from "../GlobalLoader";
-import Toast from "react-native-toast-message";
-import dayjs from "dayjs";
+} from 'react-native';
+import { NextButton } from '@Components/NextButton';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import closeICO from '@Assets/close.png';
+import AppText from '@Components/AppText';
+import { Wrapper } from '@/components/Wrapper';
+import CheckBox from 'react-native-check-box';
+import { useNavigation, useRoute } from '@react-navigation/native';
+import AppInput from '../AppInput';
+import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
+import { SvgXml } from 'react-native-svg';
+import { event } from '@/server';
+import GlobalLoader from '../GlobalLoader';
+import Toast from 'react-native-toast-message';
+import dayjs from 'dayjs';
 
 export const BuyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -33,7 +33,7 @@ export const BuyTickets = () => {
 
       if (!data) {
         Toast.show({
-          type: "error",
+          type: 'error',
           text1: message,
         });
         return;
@@ -53,17 +53,17 @@ export const BuyTickets = () => {
         <HeaderNavigate style={styles.headerNavigate}>
           <Pressable
             style={{ height: 14 }}
-            onPress={() => navigation.navigate("Home")}
+            onPress={() => navigation.navigate('Home')}
           >
-            <Image style={{ height: "100%" }} source={closeICO} />
+            <Image style={{ height: '100%' }} source={closeICO} />
           </Pressable>
           <AppText
             style={{
-              color: "#000000",
-              fontWeight: "800",
+              color: '#000000',
+              fontWeight: '800',
               fontSize: 14,
-              marginLeft: "auto",
-              marginRight: "auto",
+              marginLeft: 'auto',
+              marginRight: 'auto',
             }}
           >
             Buy Tickets
@@ -75,19 +75,21 @@ export const BuyTickets = () => {
               <AppText style={{ ...styles.textInfo, ...styles.right20 }}>
                 {dayjs(event.startDate).format('MMM Do YYYY, HH:mm')}
               </AppText>
-              <AppText style={styles.textInfo}>
-                {event.address}
-              </AppText>
+              <AppText style={styles.textInfo}>{event.address}</AppText>
             </View>
             <AppText style={styles.textInfo}>
-              Tickets:{" "}
+              Tickets:{' '}
               {`${tickets.reduce(
                 (calc, { totalCount }) => calc + totalCount,
                 0
-              )}/${tickets.reduce((calc, { currentCount }) => calc + currentCount, 0)}`}
+              )}/${tickets.reduce(
+                (calc, { currentCount }) => calc + currentCount,
+                0
+              )}`}
             </AppText>
             <AppText style={styles.textInfo}>
-            Sales end on {dayjs(event.endDate).format('MMM Do, YYYY at HH:mm')}
+              Sales end on{' '}
+              {dayjs(event.endDate).format('MMM Do, YYYY at HH:mm')}
             </AppText>
           </View>
           <View>
@@ -98,15 +100,15 @@ export const BuyTickets = () => {
                   <View style={styles.inlineText}>
                     <AppText style={styles.bold}>$ {ticket.price}</AppText>
                     <AppText style={styles.default}>
-                      {" "}
+                      {' '}
                       + ${ticket.serviceCharge} Fee
                     </AppText>
                   </View>
                 </View>
                 <View style={styles.input}>
                   <TextInput
-                    keyboardType="numeric"
-                    defaultValue="1"
+                    keyboardType='numeric'
+                    defaultValue='1'
                     onChangeText={(text) => (ticket.count = Number(text))}
                   />
                   <SvgXml xml={bottomArrowIcon} />
@@ -118,7 +120,7 @@ export const BuyTickets = () => {
         <NextButton
           style={styles.button}
           onPress={() =>
-            navigation.navigate("BuyTickets3", { event: params.event, tickets })
+            navigation.navigate('BuyTickets3', { event: params.event, tickets })
           }
         >
           Next
@@ -130,18 +132,18 @@ export const BuyTickets = () => {
 
 const styles = StyleSheet.create({
   container: {
-    height: "100%",
-    justifyContent: "space-between",
+    height: '100%',
+    justifyContent: 'space-between',
   },
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 100,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
     paddingBottom: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
   wrapper: {
     marginTop: 100,
@@ -149,42 +151,42 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     paddingBottom: 15,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
     borderBottomWidth: 1,
   },
   inlineText: {
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   right20: {
     marginRight: 20,
   },
   textInfo: {
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 25,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
   ticket: {
     paddingVertical: 15,
-    borderBottomColor: "#E0E0E0",
+    borderBottomColor: '#E0E0E0',
     borderBottomWidth: 1,
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   bold: {
     lineHeight: 22,
-    fontWeight: "bold",
-    color: "#5B5B5B",
+    fontWeight: 'bold',
+    color: '#5B5B5B',
   },
   default: {
     lineHeight: 22,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
   input: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: 5,
-    borderColor: "#E0E0E0",
+    borderColor: '#E0E0E0',
     borderRadius: 8,
     borderWidth: 1,
   },

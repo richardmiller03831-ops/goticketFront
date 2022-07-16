@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Image,
   Pressable,
@@ -6,30 +6,30 @@ import {
   ScrollView,
   StyleSheet,
   View,
-} from "react-native";
-import { NextButton } from "@Components/NextButton";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import closeICO from "@Assets/close.png";
-import AppText from "@Components/AppText";
-import { Wrapper } from "@/components/Wrapper";
-import CheckBox from "react-native-check-box";
-import { useNavigation } from "@react-navigation/native";
-import { Calendar } from "react-native-calendars";
+} from 'react-native';
+import { NextButton } from '@Components/NextButton';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import closeICO from '@Assets/close.png';
+import AppText from '@Components/AppText';
+import { Wrapper } from '@/components/Wrapper';
+import CheckBox from 'react-native-check-box';
+import { useNavigation } from '@react-navigation/native';
+import { Calendar } from 'react-native-calendars';
 
-import getTimeForCalendar from "@Helpers/getTimeForCalendar";
-import { Slider } from "@miblanchard/react-native-slider";
-import dayjs from "dayjs";
+import getTimeForCalendar from '@Helpers/getTimeForCalendar';
+import { Slider } from '@miblanchard/react-native-slider';
+import dayjs from 'dayjs';
 
 const DEFAULT_VALUE = 100;
 const borderWidth = 2;
 const trackMarkStyles = StyleSheet.create({
   activeMark: {
-    borderColor: "red",
+    borderColor: 'red',
     borderWidth,
     left: -borderWidth / 2,
   },
   inactiveMark: {
-    borderColor: "grey",
+    borderColor: 'grey',
     borderWidth,
     left: -borderWidth / 2,
   },
@@ -74,7 +74,7 @@ const SliderContainer = (props) => {
     <View style={styles.sliderContainer}>
       <View style={styles.titleContainer}>
         <AppText>{caption}</AppText>
-        <AppText>{Array.isArray(value) ? value.join(" - ") : value}</AppText>
+        <AppText>{Array.isArray(value) ? value.join(' - ') : value}</AppText>
       </View>
       {renderChildren()}
     </View>
@@ -87,9 +87,9 @@ const Block = ({ title, children, style }) => {
       <AppText
         style={{
           fontSize: 24,
-          fontWeight: "500",
+          fontWeight: '500',
           lineHeight: 28,
-          color: "#4F4F4F",
+          color: '#4F4F4F',
         }}
       >
         {title}
@@ -116,33 +116,33 @@ const DateBlock = () => {
 
   return (
     <View>
-      <View style={{ flexDirection: "row", marginBottom: 28 }}>
+      <View style={{ flexDirection: 'row', marginBottom: 28 }}>
         <View style={[styles.checkBoxContainer]}>
           <CheckBox
-            checkedCheckBoxColor="#4F4F4F"
+            checkedCheckBoxColor='#4F4F4F'
             onClick={ofTheEvent}
             isChecked={isOfTheEvent}
           />
-          <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
             of the event
           </AppText>
         </View>
         <View style={styles.checkBoxContainer}>
           <CheckBox
-            checkedCheckBoxColor="#4F4F4F"
+            checkedCheckBoxColor='#4F4F4F'
             onClick={ofAdding}
             isChecked={isOfAdding}
           />
-          <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
             of adding
           </AppText>
         </View>
       </View>
       <View
         style={{
-          display: "flex",
-          flexDirection: "row",
-          justifyContent: "space-between",
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
         }}
       >
         <View style={styles.dateRange}>
@@ -158,14 +158,14 @@ const DateBlock = () => {
       <Calendar
         // Minimum date that can be selected, dates before minDate will be grayed out. Default = undefined
         minDate={isOfTheEvent && !isOfAdding ? currentDate : undefined}
-        monthFormat={"MMMM yyyy"}
+        monthFormat={'MMMM yyyy'}
         disableAllTouchEventsForDisabledDays={true}
         renderHeader={(date) => {
           // date = 2022-07-09T08:04:31.253Z
-          console.log("DATE", date);
+          console.log('DATE', date);
           return (
             <View>
-              <AppText>{dayjs(date).format("MMMM YYYY")}</AppText>
+              <AppText>{dayjs(date).format('MMMM YYYY')}</AppText>
             </View>
           );
         }}
@@ -180,62 +180,62 @@ const TicketsOfEvent = () => {
   const [checkBoxes, setCheckBoxes] = useState([
     {
       id: 1,
-      value: "Music",
+      value: 'Music',
       active: false,
     },
     {
       id: 2,
-      value: "Concert",
+      value: 'Concert',
       active: false,
     },
     {
       id: 3,
-      value: "Dance",
+      value: 'Dance',
       active: false,
     },
     {
       id: 4,
-      value: "Education",
+      value: 'Education',
       active: false,
     },
     {
       id: 5,
-      value: "Conference",
+      value: 'Conference',
       active: false,
     },
     {
       id: 6,
-      value: "Workshop",
+      value: 'Workshop',
       active: false,
     },
     {
       id: 7,
-      value: "Festival",
+      value: 'Festival',
       active: false,
     },
     {
       id: 8,
-      value: "DJ-set",
+      value: 'DJ-set',
       active: false,
     },
     {
       id: 9,
-      value: "Аrt",
+      value: 'Аrt',
       active: false,
     },
     {
       id: 10,
-      value: "Theater",
+      value: 'Theater',
       active: false,
     },
     {
       id: 11,
-      value: "Cinema",
+      value: 'Cinema',
       active: false,
     },
     {
       id: 12,
-      value: "Exhibition",
+      value: 'Exhibition',
       active: false,
     },
   ]);
@@ -249,15 +249,15 @@ const TicketsOfEvent = () => {
   };
 
   return (
-    <View style={{ flexDirection: "row", paddingTop: 18, flexWrap: "wrap" }}>
+    <View style={{ flexDirection: 'row', paddingTop: 18, flexWrap: 'wrap' }}>
       {checkBoxes.map((item) => (
         <View key={item.id} style={styles.checkBoxContainer}>
           <CheckBox
-            checkedCheckBoxColor="#4F4F4F"
+            checkedCheckBoxColor='#4F4F4F'
             onClick={() => onlyInStock(item.id)}
             isChecked={item.active}
           />
-          <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
             {item.value}
           </AppText>
         </View>
@@ -277,12 +277,12 @@ const PlaceSlider = () => {
       <SliderContainer trackMarks={[100, 200, 300, 400]}>
         <Slider
           animateTransitions
-          maximumTrackTintColor="#d3d3d3"
+          maximumTrackTintColor='#d3d3d3'
           maximumValue={400}
-          minimumTrackTintColor="#1fb28a"
+          minimumTrackTintColor='#1fb28a'
           minimumValue={100}
           step={2}
-          thumbTintColor="#1a9274"
+          thumbTintColor='#1a9274'
         />
       </SliderContainer>
     </View>
@@ -298,14 +298,14 @@ const TicketsBlock = () => {
   };
 
   return (
-    <View style={{ flexDirection: "row" }}>
+    <View style={{ flexDirection: 'row' }}>
       <View style={styles.checkBoxContainer}>
         <CheckBox
-          checkedCheckBoxColor="#4F4F4F"
+          checkedCheckBoxColor='#4F4F4F'
           onClick={onlyInStock}
           isChecked={isOnlyInStock}
         />
-        <AppText style={{ fontSize: 12, color: "#828282", marginLeft: 14 }}>
+        <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
           only in stock
         </AppText>
       </View>
@@ -317,24 +317,24 @@ export const HomeFilters = () => {
   const navigation = useNavigation();
 
   const addFilters = () => {
-    alert("addFilters");
+    alert('addFilters');
   };
   return (
     <SafeAreaView>
       <HeaderNavigate style={styles.headerNavigate}>
         <Pressable
           style={{ height: 14 }}
-          onPress={() => navigation.navigate("Home")}
+          onPress={() => navigation.navigate('Home')}
         >
-          <Image style={{ height: "100%" }} source={closeICO} />
+          <Image style={{ height: '100%' }} source={closeICO} />
         </Pressable>
         <AppText
           style={{
-            color: "#000000",
-            fontWeight: "800",
+            color: '#000000',
+            fontWeight: '800',
             fontSize: 14,
-            marginLeft: "auto",
-            marginRight: "auto",
+            marginLeft: 'auto',
+            marginRight: 'auto',
           }}
         >
           Filter
@@ -342,16 +342,16 @@ export const HomeFilters = () => {
       </HeaderNavigate>
       <ScrollView>
         <Wrapper style={{ marginTop: 100 }}>
-          <Block title="Date">
+          <Block title='Date'>
             <DateBlock />
           </Block>
-          <Block title="Place">
+          <Block title='Place'>
             <PlaceSlider />
           </Block>
-          <Block title="Type of event">
+          <Block title='Type of event'>
             <TicketsOfEvent />
           </Block>
-          <Block title="Tickets">
+          <Block title='Tickets'>
             <TicketsBlock />
           </Block>
           <NextButton onPress={addFilters}>Add filter</NextButton>
@@ -363,48 +363,48 @@ export const HomeFilters = () => {
 
 const styles = StyleSheet.create({
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 100,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
     paddingBottom: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
 
   checkBoxWrapper: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   checkBoxContainer: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   placeText: {
-    color: "#BDBDBD",
+    color: '#BDBDBD',
     fontSize: 14,
   },
   dateRange: {
     paddingVertical: 12,
-    backgroundColor: "#C4C4C4",
+    backgroundColor: '#C4C4C4',
     marginRight: 8,
-    width: "31.5%",
-    alignItems: "center",
-    color: "#000000",
+    width: '31.5%',
+    alignItems: 'center',
+    color: '#000000',
   },
   selectedDateRange: {
     paddingVertical: 12,
-    backgroundColor: "#D8D8D8",
+    backgroundColor: '#D8D8D8',
     marginRight: 8,
-    width: "31.5%",
-    alignItems: "center",
-    color: "#828282",
+    width: '31.5%',
+    alignItems: 'center',
+    color: '#828282',
   },
 });

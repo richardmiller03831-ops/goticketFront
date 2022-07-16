@@ -1,13 +1,13 @@
-import jwtDecode from "jwt-decode";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import jwtDecode from 'jwt-decode';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
-import { setToken } from "./token";
+import { setToken } from './token';
 
 const initApp = async () => {
   let token;
   try {
-    token = await AsyncStorage.getItem("accessToken").catch((err) => {
-      console.error("initApp AsyncStorage error:", err);
+    token = await AsyncStorage.getItem('accessToken').catch((err) => {
+      console.error('initApp AsyncStorage error:', err);
     });
   } catch (error) {
     return { token: null };

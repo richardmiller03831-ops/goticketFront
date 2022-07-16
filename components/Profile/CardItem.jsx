@@ -1,22 +1,22 @@
-import React, { useMemo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
-import AppText from "../AppText";
-import crash from "@Assets/crashIMG.png";
-import close from "@Assets/close.svg";
-import { SvgXml } from "react-native-svg";
-import { ContentSlider } from "@Components/Home/ContentSlider";
+import React, { useMemo } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
+import AppText from '../AppText';
+import crash from '@Assets/crashIMG.png';
+import close from '@Assets/close.svg';
+import { SvgXml } from 'react-native-svg';
+import { ContentSlider } from '@Components/Home/ContentSlider';
 
 const CardItem = (props) => {
   const {
-    name = "",
-    date = "",
-    location = "",
-    price = "",
+    name = '',
+    date = '',
+    location = '',
+    price = '',
     img = crash,
     demoLinks = [],
     values = {
       name: 0,
-      value: "",
+      value: '',
     },
     deleteButton = false,
     onDelete,
@@ -30,13 +30,13 @@ const CardItem = (props) => {
         <ContentSlider images={slides} />
       </View>
       <View style={styles.info}>
-        <View style={{ width: deleteButton ? "85%" : "100%" }}>
+        <View style={{ width: deleteButton ? '85%' : '100%' }}>
           <AppText style={styles.boldText}>{name}</AppText>
           <View
             style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "flex-end",
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'flex-end',
             }}
           >
             <View>
@@ -55,7 +55,7 @@ const CardItem = (props) => {
         </View>
         {deleteButton && (
           <Pressable
-            style={{ height: 20, marginLeft: "auto" }}
+            style={{ height: 20, marginLeft: 'auto' }}
             onPress={onDelete}
           >
             <SvgXml xml={close} />
@@ -68,35 +68,35 @@ const CardItem = (props) => {
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
+    flexDirection: 'row',
     marginVertical: 10,
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
   },
   containerImg: {
-    width: "45%",
+    width: '45%',
     height: 102,
     marginRight: 13,
   },
 
   info: {
-    width: "55%",
-    paddingRight: "5%",
-    flexDirection: "row",
+    width: '55%',
+    paddingRight: '5%',
+    flexDirection: 'row',
   },
 
   boldText: {
-    color: "#4F4F4F",
-    fontWeight: "500",
+    color: '#4F4F4F',
+    fontWeight: '500',
     fontSize: 16.5,
     lineHeight: 19,
   },
 
   textInfo: {
     marginTop: 3,
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 });
 

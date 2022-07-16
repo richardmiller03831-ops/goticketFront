@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Switch } from "react-native";
+import React, { useState } from 'react';
+import { Switch } from 'react-native';
 
 export const SwitchButton = () => {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -9,8 +9,8 @@ export const SwitchButton = () => {
       style={{ transform: [{ scaleX: 1.3 }, { scaleY: 1.3 }] }}
       value={isEnabled}
       onValueChange={toggleSwitch}
-      trackColor={{ false: "#f4f3f4", true: "#BDBDBD" }}
-      thumbColor={isEnabled ? "#FFFFFF" : "#f4f3f4"}
+      trackColor={{ false: '#f4f3f4', true: '#BDBDBD' }}
+      thumbColor={isEnabled ? '#FFFFFF' : '#f4f3f4'}
     />
   );
 };

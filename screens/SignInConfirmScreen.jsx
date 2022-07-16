@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import React, { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import {
   CodeField,
   Cursor,
   useBlurOnFulfill,
   useClearByFocusCell,
-} from "react-native-confirmation-code-field";
+} from 'react-native-confirmation-code-field';
 
-import AuthWrapper from "@Components/AuthWrapper";
-import getMinutesAndSeconds from "@Helpers/getMinutesAndSeconds";
+import AuthWrapper from '@Components/AuthWrapper';
+import getMinutesAndSeconds from '@Helpers/getMinutesAndSeconds';
 
 const CELL_COUNT = 4;
 const SECONDS_TO_RESEND_CODE = 60;
@@ -19,7 +19,7 @@ const SignInConfirmScreen = ({
   phoneNumber,
   handleResendCode,
 }) => {
-  const [code, setCode] = useState("");
+  const [code, setCode] = useState('');
   const ref = useBlurOnFulfill({ value: code, cellCount: CELL_COUNT });
   const [codeFieldProps, getCellOnLayoutHandler] = useClearByFocusCell({
     value: code,
@@ -52,11 +52,11 @@ const SignInConfirmScreen = ({
 
   return (
     <AuthWrapper
-      title="Enter Code"
+      title='Enter Code'
       text={`Check your SMS messages. We’ve sent you code at ${phoneNumber}`}
       onContinueClick={confirm}
     >
-      <View style={{ alignItems: "center", marginBottom: 32 }}>
+      <View style={{ alignItems: 'center', marginBottom: 32 }}>
         <View style={{ width: 220 }}>
           <CodeField
             {...codeFieldProps}
@@ -64,8 +64,8 @@ const SignInConfirmScreen = ({
             value={code}
             onChangeText={setCode}
             cellCount={CELL_COUNT}
-            keyboardType="number-pad"
-            textContentType="oneTimeCode"
+            keyboardType='number-pad'
+            textContentType='oneTimeCode'
             renderCell={({ index, symbol, isFocused }) => (
               <Text
                 key={index}
@@ -85,21 +85,21 @@ const SignInConfirmScreen = ({
       >
         {reversedTimeout
           ? `Send again in ${getMinutesAndSeconds(reversedTimeout)}`
-          : "Send again"}
+          : 'Send again'}
       </Text>
     </AuthWrapper>
   );
 };
 
 const styles = StyleSheet.create({
-  centeredText: { textAlign: "center" },
-  buttonsContainer: { flex: 1, marginTop: "auto" },
-  continueText: { color: "#FFFFFF" },
-  buttonText: { textTransform: "uppercase" },
+  centeredText: { textAlign: 'center' },
+  buttonsContainer: { flex: 1, marginTop: 'auto' },
+  continueText: { color: '#FFFFFF' },
+  buttonText: { textTransform: 'uppercase' },
   continueButton: {
-    backgroundColor: "#000000",
+    backgroundColor: '#000000',
     marginBottom: 11,
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 20,
   },
   cell: {
@@ -108,11 +108,11 @@ const styles = StyleSheet.create({
     lineHeight: 38,
     fontSize: 24,
     borderWidth: 2,
-    borderColor: "#00000030",
-    textAlign: "center",
+    borderColor: '#00000030',
+    textAlign: 'center',
   },
   focusCell: {
-    borderColor: "#000",
+    borderColor: '#000',
   },
 });
 

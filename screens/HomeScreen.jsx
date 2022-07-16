@@ -1,19 +1,19 @@
-import React from "react";
-import { useNavigation } from "@react-navigation/native";
-import { Dimensions } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Image, Pressable, StyleSheet } from "react-native";
-import { SvgXml } from "react-native-svg";
+import React from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { Dimensions } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image, Pressable, StyleSheet } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 
-import searchIcon from "@Assets/searchIcon.svg";
-import locationIcon from "@Assets/locationIcon.svg";
-import filtersSVG from "@Assets/filters.svg";
+import searchIcon from '@Assets/searchIcon.svg';
+import locationIcon from '@Assets/locationIcon.svg';
+import filtersSVG from '@Assets/filters.svg';
 
-import AppText from "@Components/AppText";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import { HomeContainer } from "@/containers/HomeContainer";
+import AppText from '@Components/AppText';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import { HomeContainer } from '@/containers/HomeContainer';
 
-const screenWidth = Dimensions.get("window").width;
+const screenWidth = Dimensions.get('window').width;
 
 const HomeScreen = () => {
   const navigation = useNavigation();
@@ -21,15 +21,15 @@ const HomeScreen = () => {
   return (
     <SafeAreaView>
       <HeaderNavigate style={styles.headerNavigate}>
-        <Pressable style={{ height: 19 }} onPress={() => alert("location")}>
+        <Pressable style={{ height: 19 }} onPress={() => alert('location')}>
           <SvgXml xml={locationIcon} />
         </Pressable>
-        <AppText style={{ color: "#000000", fontWeight: "800", fontSize: 14 }}>
+        <AppText style={{ color: '#000000', fontWeight: '800', fontSize: 14 }}>
           Events
         </AppText>
         <Pressable
           style={{ height: 18 }}
-          onPress={() => navigation.navigate("HomeSearch")}
+          onPress={() => navigation.navigate('HomeSearch')}
         >
           <SvgXml xml={searchIcon} />
         </Pressable>
@@ -37,7 +37,7 @@ const HomeScreen = () => {
       <HomeContainer />
       <Pressable
         style={styles.buttonFilter}
-        onPress={() => navigation.navigate("HomeFilters")}
+        onPress={() => navigation.navigate('HomeFilters')}
       >
         <SvgXml xml={filtersSVG} />
       </Pressable>
@@ -47,25 +47,25 @@ const HomeScreen = () => {
 
 const styles = StyleSheet.create({
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 100,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
     paddingBottom: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
 
   buttonFilter: {
-    position: "absolute",
+    position: 'absolute',
     bottom: 0,
     left: screenWidth / 2 - 90 / 2,
     width: 90,
     height: 45,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#636366",
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#636366',
   },
 });
 

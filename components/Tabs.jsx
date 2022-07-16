@@ -1,9 +1,9 @@
-import React, { useEffect } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { SceneMap, TabBar, TabView } from "react-native-tab-view";
+import React, { useEffect } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { SceneMap, TabBar, TabView } from 'react-native-tab-view';
 
 const FirstRoute = () => (
-  <View style={{ flex: 1, backgroundColor: "#636366" }} />
+  <View style={{ flex: 1, backgroundColor: '#636366' }} />
 );
 
 const renderTabBarC = (props) => (
@@ -11,20 +11,20 @@ const renderTabBarC = (props) => (
     <TabBar
       {...props}
       indicatorStyle={{
-        backgroundColor: "#636366",
-        height: "100%",
+        backgroundColor: '#636366',
+        height: '100%',
         borderRadius: 7,
         borderWidth: 1,
-        borderColor: "rgba(0, 0, 0, 0.04)",
+        borderColor: 'rgba(0, 0, 0, 0.04)',
       }}
-      initialLayout={{ backgroundColor: "white" }}
+      initialLayout={{ backgroundColor: 'white' }}
       tabStyle={{
         minHeight: 32,
         padding: 0,
         borderRadius: 7,
       }}
       renderLabel={({ route, focused, color }) => (
-        <Text style={{ color: focused ? color : "#A9A9A9" }}>
+        <Text style={{ color: focused ? color : '#A9A9A9' }}>
           {route.title}
         </Text>
       )}
@@ -35,7 +35,7 @@ const renderTabBarC = (props) => (
 );
 
 export const TabsCustom = ({
-  routes = [{ key: "first", title: "First" }],
+  routes = [{ key: 'first', title: 'First' }],
   renderScene,
   renderTabBar = renderTabBarC,
   defaultIndex = 0,
@@ -52,8 +52,8 @@ export const TabsCustom = ({
     <View
       style={[
         {
-          width: "100%",
-          height: "100%",
+          width: '100%',
+          height: '100%',
         },
         style,
       ]}
@@ -70,18 +70,18 @@ export const TabsCustom = ({
 
 const styles = StyleSheet.create({
   tab: {
-    backgroundColor: "#dedee0",
+    backgroundColor: '#dedee0',
     borderWidth: 0.5,
-    borderColor: "rgba(0, 0, 0, 0.04)",
+    borderColor: 'rgba(0, 0, 0, 0.04)',
     borderRadius: 9,
     margin: 0,
     padding: 0,
   },
 
   tabLabel: {
-    fontWeight: "600",
+    fontWeight: '600',
     fontSize: 15,
     lineHeight: 20,
-    textTransform: "capitalize",
+    textTransform: 'capitalize',
   },
 });

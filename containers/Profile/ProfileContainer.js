@@ -1,15 +1,14 @@
-import { NotAuthorized } from "@/components/NotAuthorized";
-import GlobalLoader from "@Components/GlobalLoader";
-import useQuery from "@Hooks/useQuery";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useNavigation } from "@react-navigation/native";
+import { NotAuthorized } from '@/components/NotAuthorized';
+import useQuery from '@Hooks/useQuery';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
 import ProfileScreen, {
   ProfileScreenSkeleton,
-} from "@Screens/Profile/ProfileScreen";
-import { user as userRequest } from "@Server";
-import React, { useEffect, useState } from "react";
-import { View } from "react-native";
-import Toast from "react-native-toast-message";
+} from '@Screens/Profile/ProfileScreen';
+import { user as userRequest } from '@/server';
+import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 const ProfileContainer = () => {
   const [user, setUser] = useState(null);
@@ -37,15 +36,15 @@ const ProfileContainer = () => {
       }
       setLoading(false);
       Toast.show({
-        type: "error",
+        type: 'error',
         text1: message,
       });
-      navigation.navigate("TabNavigation");
+      navigation.navigate('TabNavigation');
     })();
   }, []);
 
   const logOut = async () => {
-    await AsyncStorage.removeItem("accessToken");
+    await AsyncStorage.removeItem('accessToken');
   };
 
   if (loading) return <ProfileScreenSkeleton />;
@@ -54,10 +53,10 @@ const ProfileContainer = () => {
     return (
       <View
         style={{
-          height: "100%",
-          alignItems: "center",
-          display: "flex",
-          justifyContent: "center",
+          height: '100%',
+          alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'center',
         }}
       >
         <NotAuthorized />

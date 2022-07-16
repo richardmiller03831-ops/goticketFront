@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { Pressable } from "react-native";
-import likeFilledIcon from "@Assets/likeFilledIcon.svg";
-import likeOutlinedIcon from "@Assets/likeOutlinedIcon.svg";
-import { SvgXml } from "react-native-svg";
+import React, { useEffect, useState } from 'react';
+import { Pressable } from 'react-native';
+import likeFilledIcon from '@Assets/likeFilledIcon.svg';
+import likeOutlinedIcon from '@Assets/likeOutlinedIcon.svg';
+import { SvgXml } from 'react-native-svg';
 
 export const Like = ({ isActive, onPress, style }) => {
   const [active, setActive] = useState(false);
@@ -21,7 +21,7 @@ export const Like = ({ isActive, onPress, style }) => {
       onPress={onClick}
       style={[
         {
-          position: "absolute",
+          position: 'absolute',
           zIndex: 3,
           paddingTop: 22,
           right: 16,

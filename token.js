@@ -1,4 +1,4 @@
-let token = "";
+let token = '';
 
 const setToken = (newToken) => (token = newToken);
 

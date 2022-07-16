@@ -1,6 +1,6 @@
-import React from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import rightArrow from "@Assets/rightArrow.png";
+import React from 'react';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import rightArrow from '@Assets/rightArrow.png';
 
 export const Params = ({
   text,
@@ -16,7 +16,7 @@ export const Params = ({
           <Image style={{ width: 8, height: 10 }} source={rightArrow} />
         ) : null}
         {contentWithRights ? (
-          typeof contentWithRights === "string" ? (
+          typeof contentWithRights === 'string' ? (
             <Text style={styles.contentWithRights}>{contentWithRights}</Text>
           ) : (
             contentWithRights
@@ -32,13 +32,13 @@ export const ParamsSkeleton = ({ contentWithRights, isArrow }) => {
     <View style={styles.container}>
       <Pressable style={styles.paramsButton}>
         <Text
-          style={{ backgroundColor: "#BDBDBD", width: "20%", height: "100%" }}
+          style={{ backgroundColor: '#BDBDBD', width: '20%', height: '100%' }}
         />
         {isArrow && (
-          <View style={{ width: 24, height: 12, backgroundColor: "#BDBDBD" }} />
+          <View style={{ width: 24, height: 12, backgroundColor: '#BDBDBD' }} />
         )}
         {contentWithRights && (
-          <View style={{ width: 40, height: 12, backgroundColor: "#5B5B5B" }} />
+          <View style={{ width: 40, height: 12, backgroundColor: '#5B5B5B' }} />
         )}
       </Pressable>
     </View>
@@ -47,30 +47,30 @@ export const ParamsSkeleton = ({ contentWithRights, isArrow }) => {
 
 const styles = StyleSheet.create({
   container: {
-    fontFamily: "Roboto",
-    fontStyle: "normal",
+    fontFamily: 'Roboto',
+    fontStyle: 'normal',
   },
   paramsButton: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderColor: "#E4E4E4",
-    alignItems: "center",
+    borderColor: '#E4E4E4',
+    alignItems: 'center',
   },
   paramsText: {
-    fontFamily: "Roboto",
-    fontWeight: "400",
+    fontFamily: 'Roboto',
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 24,
     letterSpacing: 0.2,
-    color: "#828282",
+    color: '#828282',
   },
   contentWithRights: {
-    fontWeight: "500",
+    fontWeight: '500',
     fontSize: 14,
     lineHeight: 16,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 });

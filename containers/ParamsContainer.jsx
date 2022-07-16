@@ -1,53 +1,53 @@
-import { useNavigation } from "@react-navigation/native";
-import React from "react";
-import { StyleSheet, Text, View } from "react-native";
-import AppText from "@Components/AppText";
-import { Params, ParamsSkeleton } from "@Components/Profile/Params";
-import { SwitchButton } from "@Components/SwitchButton";
+import { useNavigation } from '@react-navigation/native';
+import React from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import AppText from '@Components/AppText';
+import { Params, ParamsSkeleton } from '@Components/Profile/Params';
+import { SwitchButton } from '@Components/SwitchButton';
 
 export const ParamsContainer = () => {
   const navigation = useNavigation();
 
   const onBankAccounts = () => {
-    alert("Bank accounts");
+    alert('Bank accounts');
     // navigation.navigate("AddBankAccount");
-    navigation.navigate("OrganizerProfile");
+    navigation.navigate('OrganizerProfile');
   };
 
   const onFollowingOrganizers = () => {
-    navigation.navigate("FollowingOrganizersList");
+    navigation.navigate('FollowingOrganizersList');
   };
 
   const onEventHistory = () => {
-    navigation.navigate("EventHistory");
+    navigation.navigate('EventHistory');
   };
 
   const onSelectedEvents = () => {
-    alert("Selected Events");
+    alert('Selected Events');
   };
 
   const onPrimaryCity = () => {
-    alert("Primary city");
+    alert('Primary city');
   };
 
   const onEditPersonalInfo = () => {
-    navigation.navigate("ProfileEdit");
+    navigation.navigate('ProfileEdit');
   };
 
   const onLanguage = () => {
-    alert("Language");
+    alert('Language');
   };
 
   const onManageNotifications = () => {
-    alert("Manage notifications");
+    alert('Manage notifications');
   };
 
   const onSupport = () => {
-    alert("onSupport");
+    alert('onSupport');
   };
 
   const onAboutApp = () => {
-    navigation.navigate("OrganizerProfile", { defaultIndex: 1 });
+    navigation.navigate('OrganizerProfile', { defaultIndex: 1 });
   };
 
   return (
@@ -55,43 +55,43 @@ export const ParamsContainer = () => {
       <AppText weight={700} style={styles.paramsTitle}>
         Profile
       </AppText>
-      <Params text={"Bank accounts"} isArrow onPress={onBankAccounts} />
+      <Params text={'Bank accounts'} isArrow onPress={onBankAccounts} />
       <Params
-        text={"Following organizers"}
+        text={'Following organizers'}
         onPress={onFollowingOrganizers}
-        contentWithRights={"45"}
+        contentWithRights={'45'}
       />
-      <Params text={"Event history"} onPress={onEventHistory} isArrow />
+      <Params text={'Event history'} onPress={onEventHistory} isArrow />
       <Params
-        text={"Selected Events"}
+        text={'Selected Events'}
         onPress={onSelectedEvents}
-        contentWithRights={"16"}
+        contentWithRights={'16'}
       />
 
       <Text style={[styles.paramsTitle, { marginTop: 19 }]}>Settings</Text>
       <Params
-        text={"Primary city"}
+        text={'Primary city'}
         onPress={onPrimaryCity}
-        contentWithRights={"Kharkiv"}
+        contentWithRights={'Kharkiv'}
       />
       <Params
-        text={"Edit personal info"}
+        text={'Edit personal info'}
         onPress={onEditPersonalInfo}
         isArrow
       />
       <Params
-        text={"Language"}
+        text={'Language'}
         onPress={onLanguage}
-        contentWithRights={"English"}
+        contentWithRights={'English'}
       />
       <Params
-        text={"Manage notifications"}
+        text={'Manage notifications'}
         onPress={() => false}
         contentWithRights={<SwitchButton />}
       />
       <Text style={styles.paramsTitle}>Support</Text>
-      <Params text={"Support"} onPress={onSupport} isArrow />
-      <Params text={"About app"} onPress={onAboutApp} isArrow />
+      <Params text={'Support'} onPress={onSupport} isArrow />
+      <Params text={'About app'} onPress={onAboutApp} isArrow />
     </View>
   );
 };
@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     marginTop: 35,
     fontSize: 16,
     lineHeight: 19,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
-  paramsTitleSkeleton: { backgroundColor: "#5B5B5B", width: "30%" },
+  paramsTitleSkeleton: { backgroundColor: '#5B5B5B', width: '30%' },
 });

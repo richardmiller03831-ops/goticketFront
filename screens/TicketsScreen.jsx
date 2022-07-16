@@ -1,28 +1,28 @@
-import React, { useEffect, useState } from "react";
-import AppText from "@/components/AppText";
-import { FlatList, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { Wrapper } from "@/components/Wrapper";
-import useQuery from "@/hooks/useQuery";
-import { ticket as ticketQuery } from "@/server";
-import Toast from "react-native-toast-message";
-import dayjs from "dayjs";
-import GlobalLoader from "@/components/GlobalLoader";
-import { NotAuthorized } from "@/components/NotAuthorized";
+import React, { useEffect, useState } from 'react';
+import AppText from '@/components/AppText';
+import { FlatList, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Wrapper } from '@/components/Wrapper';
+import useQuery from '@/hooks/useQuery';
+import { ticket as ticketQuery } from '@/server';
+import Toast from 'react-native-toast-message';
+import dayjs from 'dayjs';
+import GlobalLoader from '@/components/GlobalLoader';
+import { NotAuthorized } from '@/components/NotAuthorized';
 
 const NoTickets = () => (
-  <View style={{ display: "flex", alignContent: "center", marginTop: 40 }}>
+  <View style={{ display: 'flex', alignContent: 'center', marginTop: 40 }}>
     <View
       style={{
         height: 160,
         width: 160,
-        marginLeft: "auto",
-        marginRight: "auto",
-        backgroundColor: "#C4C4C4",
+        marginLeft: 'auto',
+        marginRight: 'auto',
+        backgroundColor: '#C4C4C4',
         marginBottom: 32,
       }}
     />
-    <AppText style={{ textAlign: "center", color: "#4F4F4F" }}>
+    <AppText style={{ textAlign: 'center', color: '#4F4F4F' }}>
       Here will be your tickets. Go to the events and find something
     </AppText>
   </View>
@@ -33,7 +33,7 @@ const TicketCard = ({ item }) => {
     <View>
       <View
         style={{
-          backgroundColor: "#F0F0F0",
+          backgroundColor: '#F0F0F0',
           paddingHorizontal: 22,
           paddingVertical: 20,
           marginBottom: 10,
@@ -41,12 +41,12 @@ const TicketCard = ({ item }) => {
       >
         <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
           <AppText size={12}>
-            {dayjs(item.event.startDate).format("MMM Do YYYY, HH:mm")}
+            {dayjs(item.event.startDate).format('MMM Do YYYY, HH:mm')}
           </AppText>
           <AppText
             size={12}
             weight={500}
-            style={{ textTransform: "uppercase" }}
+            style={{ textTransform: 'uppercase' }}
           >
             {item.status}
           </AppText>
@@ -98,7 +98,7 @@ const TicketsScreen = () => {
           return;
         }
         Toast.show({
-          type: "error",
+          type: 'error',
           text1: message,
         });
       }
@@ -114,10 +114,10 @@ const TicketsScreen = () => {
     return (
       <View
         style={{
-          height: "100%",
-          alignItems: "center",
-          display: "flex",
-          justifyContent: "center",
+          height: '100%',
+          alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'center',
         }}
       >
         <NotAuthorized />
@@ -150,22 +150,22 @@ const TicketsScreen = () => {
 
 const styles = StyleSheet.create({
   spaceBetween: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   flexEnd: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "flex-end",
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   },
   flexCenter: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "center",
+    display: 'flex',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   alignCenter: {
-    alignItems: "center",
+    alignItems: 'center',
   },
   ticketTextBottom: {
     marginBottom: 4,

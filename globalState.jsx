@@ -1,4 +1,4 @@
-import { proxy, useSnapshot as valtioUseSnapshot } from "valtio";
+import { proxy, useSnapshot as valtioUseSnapshot } from 'valtio';
 
 export const store = proxy({
   userCurrentLocation: null,

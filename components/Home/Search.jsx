@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import {
   Image,
   Pressable,
@@ -8,27 +8,27 @@ import {
   StyleSheet,
   View,
   FlatList,
-} from "react-native";
-import AppText from "@Components/AppText";
-import { Wrapper } from "@Components/Wrapper";
-import arrowBackIcon from "@Assets/arrowBackIcon.svg";
-import { SvgXml } from "react-native-svg";
-import crash from "@Assets/crash.svg";
-import { Like } from "@Components/Like";
-import { SearchBackdrop } from "./SearchBackdrop";
-import bottomArrowIcon from "@Assets/bottomArrowIcon.svg";
-import { useNavigation } from "@react-navigation/native";
-import { AppIconInput } from "../AppIconInput";
-import Toast from "react-native-toast-message";
-import dayjs from "dayjs";
-import { store, useSnapshot } from "@/globalState";
+} from 'react-native';
+import AppText from '@Components/AppText';
+import { Wrapper } from '@Components/Wrapper';
+import arrowBackIcon from '@Assets/arrowBackIcon.svg';
+import { SvgXml } from 'react-native-svg';
+import crash from '@Assets/crash.svg';
+import { Like } from '@Components/Like';
+import { SearchBackdrop } from './SearchBackdrop';
+import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
+import { useNavigation } from '@react-navigation/native';
+import { AppIconInput } from '../AppIconInput';
+import Toast from 'react-native-toast-message';
+import dayjs from 'dayjs';
+import { store, useSnapshot } from '@/globalState';
 
-import searchIcon from "@Assets/searchIcon.svg";
-import searchCrash from "@Assets/searchCrash.svg";
-import useQuery from "@/hooks/useQuery";
-import { event } from "@/server";
+import searchIcon from '@Assets/searchIcon.svg';
+import searchCrash from '@Assets/searchCrash.svg';
+import useQuery from '@/hooks/useQuery';
+import { event } from '@/server';
 
-const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
+const SearchCard = ({ name = '', date = '', location = '', img = null }) => {
   return (
     <View
       style={{
@@ -38,9 +38,9 @@ const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
     >
       <View
         style={{
-          display: "flex",
-          flexDirection: "row",
-          alignItems: "center",
+          display: 'flex',
+          flexDirection: 'row',
+          alignItems: 'center',
         }}
       >
         <View>
@@ -48,7 +48,7 @@ const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
             {img ? (
               <Image source={img} />
             ) : (
-              <SvgXml xml={searchCrash} height="100%" width="100%" />
+              <SvgXml xml={searchCrash} height='100%' width='100%' />
             )}
           </View>
         </View>
@@ -58,9 +58,9 @@ const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
               weight={500}
               style={{
                 fontSize: 16,
-                color: "#4F4F4F",
+                color: '#4F4F4F',
                 lineHeight: 19,
-                flexWrap: "wrap",
+                flexWrap: 'wrap',
                 marginBottom: 6,
               }}
             >
@@ -75,17 +75,17 @@ const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
             </AppText>
             <View
               style={{
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "flex-end",
+                display: 'flex',
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'flex-end',
               }}
             >
-              <Pressable onPress={() => alert("GO TO TICKETS")}>
+              <Pressable onPress={() => alert('GO TO TICKETS')}>
                 <AppText
                   weight={500}
                   size={12}
-                  style={{ textTransform: "uppercase" }}
+                  style={{ textTransform: 'uppercase' }}
                 >
                   Go to tickets
                 </AppText>
@@ -102,7 +102,7 @@ const SearchCard = ({ name = "", date = "", location = "", img = null }) => {
 };
 
 const renderItem = ({ item }) => {
-  const formattedDate = dayjs(item.date).format("MMM DD, YYYY at HH:mm");
+  const formattedDate = dayjs(item.date).format('MMM DD, YYYY at HH:mm');
 
   return (
     <View style={{ marginBottom: 10 }}>
@@ -118,19 +118,19 @@ const renderItem = ({ item }) => {
 export const HomeSearch = () => {
   const snapshot = useSnapshot(store);
   const [selectedSort, setSelectedSort] = useState({
-    label: "relevance",
-    value: "date",
+    label: 'relevance',
+    value: 'date',
   });
 
   const [showBackdrop, setShowBackdrop] = useState(false);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState('');
 
   const [cards, setCards] = useState([]);
 
   useEffect(() => {
     const locationQuery = snapshot?.userCurrentLocation
       ? `&userLocation=${snapshot.userCurrentLocation}`
-      : "";
+      : '';
 
     (async () => {
       const { message, ok, data } = await useQuery(
@@ -139,7 +139,7 @@ export const HomeSearch = () => {
 
       if (!ok) {
         Toast.show({
-          type: "error",
+          type: 'error',
           text1: message,
         });
         return;
@@ -161,17 +161,17 @@ export const HomeSearch = () => {
     <>
       <SafeAreaView>
         <HeaderNavigate style={styles.headerNavigate}>
-          <Pressable onPress={() => navigation.navigate("TabNavigation")}>
+          <Pressable onPress={() => navigation.navigate('TabNavigation')}>
             <SvgXml xml={arrowBackIcon} />
           </Pressable>
 
           <Pressable
-            onPress={() => navigation.navigate("CitySelect")}
+            onPress={() => navigation.navigate('CitySelect')}
             style={[
               styles.centeredItem,
               {
-                marginLeft: "auto",
-                marginRight: "auto",
+                marginLeft: 'auto',
+                marginRight: 'auto',
               },
             ]}
           >
@@ -184,19 +184,19 @@ export const HomeSearch = () => {
             icon={searchIcon}
             onChangeText={setSearchText}
             value={searchText}
-            placeholder="Search"
+            placeholder='Search'
             style={{ marginBottom: 20 }}
           />
           <View
             style={{
-              display: "flex",
-              flexDirection: "row",
-              justifyContent: "space-between",
+              display: 'flex',
+              flexDirection: 'row',
+              justifyContent: 'space-between',
               marginBottom: 20,
             }}
           >
             <AppText weight={500}>
-              {cards.length} event{cards.length > 1 ? "s" : ""}
+              {cards.length} event{cards.length > 1 ? 's' : ''}
             </AppText>
             <Pressable
               style={styles.centeredItem}
@@ -226,46 +226,46 @@ export const HomeSearch = () => {
 
 const styles = StyleSheet.create({
   centeredItem: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 70,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
 
   checkBoxWrapper: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   checkBoxContainer: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   placeText: {
-    color: "#BDBDBD",
+    color: '#BDBDBD',
     fontSize: 14,
   },
 
   textInfo: {
     marginTop: 3,
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
     lineHeight: 17,
-    flexWrap: "wrap",
-    maxWidth: "80%",
+    flexWrap: 'wrap',
+    maxWidth: '80%',
   },
 });

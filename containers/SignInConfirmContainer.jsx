@@ -1,21 +1,21 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import { useNavigation } from "@react-navigation/native";
-import React, { useEffect } from "react";
-import Toast from "react-native-toast-message";
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useNavigation } from '@react-navigation/native';
+import React, { useEffect } from 'react';
+import Toast from 'react-native-toast-message';
 
-import useQuery from "@Hooks/useQuery";
-import SignInConfirmScreen from "@Screens/SignInConfirmScreen";
-import { auth } from "../server";
-import { actions } from "@/actions";
+import useQuery from '@Hooks/useQuery';
+import SignInConfirmScreen from '@Screens/SignInConfirmScreen';
+import { auth } from '../server';
+import { actions } from '@/actions';
 
 const SignInConfirmContainer = ({ route }) => {
-  const phoneNumber = route.params?.phoneNumber;
+  const phoneNumber = route.params?.phoneNumber || '+380680243127';
 
   const navigation = useNavigation();
 
   useEffect(() => {
     if (!phoneNumber) {
-      navigation.navigate("SignIn");
+      navigation.navigate('SignIn');
     }
   }, [phoneNumber]);
 
@@ -25,21 +25,21 @@ const SignInConfirmContainer = ({ route }) => {
     );
 
     if (!ok) {
-      Toast.show({ type: "error", text1: message });
+      Toast.show({ type: 'error', text1: message });
       return;
     }
 
     if (data?.token) {
-      await AsyncStorage.setItem("accessToken", data.token).catch((err) =>
-        console.log("Sign in confirm AsyncStorage error", err)
+      await AsyncStorage.setItem('accessToken', data.token).catch((err) =>
+        console.log('Sign in confirm AsyncStorage error', err)
       );
       actions.setAccessToken(data.token);
-      navigation.navigate("TabNavigation");
+      navigation.navigate('TabNavigation');
       return;
     }
 
     if (!data?.authorized) {
-      navigation.navigate("SignUpProfile", { phoneNumber });
+      navigation.navigate('SignUpProfile', { phoneNumber });
       return;
     }
   };
@@ -47,10 +47,10 @@ const SignInConfirmContainer = ({ route }) => {
   const handleResendCode = async () => {
     const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
 
-    console.log("DATA", data);
+    console.log('DATA', data);
 
     if (!ok) {
-      Toast.show({ type: "error", text1: message });
+      Toast.show({ type: 'error', text1: message });
     }
   };
 

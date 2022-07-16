@@ -1,8 +1,8 @@
-import React from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
-import { HeaderBack } from "../HeaderBack";
-import notificationsIMG from "@Assets/notifications.png";
-import shareIMG from "@Assets/share.png";
+import React from 'react';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { HeaderBack } from '../HeaderBack';
+import notificationsIMG from '@Assets/notifications.png';
+import shareIMG from '@Assets/share.png';
 
 export const HeaderNavigate = ({
   children,
@@ -19,11 +19,11 @@ export const HeaderNavigate = ({
       {arrowBack && <HeaderBack onBack={onBack} />}
       {notifications && (
         <Pressable
-          style={{ marginLeft: "auto", height: 19 }}
+          style={{ marginLeft: 'auto', height: 19 }}
           onPress={onNotifications}
         >
           <Image
-            style={{ width: 14, height: "100%" }}
+            style={{ width: 14, height: '100%' }}
             source={notificationsIMG}
           />
         </Pressable>
@@ -31,10 +31,10 @@ export const HeaderNavigate = ({
 
       {share && (
         <Pressable
-          style={{ marginLeft: "auto", height: 21.23 }}
+          style={{ marginLeft: 'auto', height: 21.23 }}
           onPress={onShare}
         >
-          <Image style={{ height: "100%" }} source={shareIMG} />
+          <Image style={{ height: '100%' }} source={shareIMG} />
         </Pressable>
       )}
       {children}
@@ -51,11 +51,11 @@ export const HeaderNavigateSkeleton = ({
       {notifications && (
         <View
           style={{
-            marginLeft: "auto",
+            marginLeft: 'auto',
             marginRight: 10,
             height: 19,
             width: 14,
-            backgroundColor: "#BDBDBD",
+            backgroundColor: '#BDBDBD',
           }}
         />
       )}
@@ -63,11 +63,11 @@ export const HeaderNavigateSkeleton = ({
       {share && (
         <View
           style={{
-            marginLeft: "auto",
+            marginLeft: 'auto',
             marginRight: 10,
             height: 21.23,
-            width: "40%",
-            backgroundColor: "#BDBDBD",
+            width: '40%',
+            backgroundColor: '#BDBDBD',
           }}
         />
       )}
@@ -77,10 +77,10 @@ export const HeaderNavigateSkeleton = ({
 
 const styles = StyleSheet.create({
   topNavigate: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    backgroundColor: "rgba(49, 52, 63, 0.05)",
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: 'rgba(49, 52, 63, 0.05)',
     height: 150,
   },
 });

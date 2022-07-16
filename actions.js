@@ -1,4 +1,4 @@
-import { store } from "@/globalState";
+import { store } from '@/globalState';
 
 const setAccessToken = (token) => {
   store.accessToken = token;

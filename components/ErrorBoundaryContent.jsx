@@ -1,6 +1,6 @@
-import React from "react";
-import { Button, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import React from 'react';
+import { Button, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 const ErrorBoundaryContent = ({ error, resetError }) => {
   return (
@@ -8,7 +8,7 @@ const ErrorBoundaryContent = ({ error, resetError }) => {
       <View>
         <Text>Something happened!</Text>
         <Text>{error.toString()}</Text>
-        <Button onPress={resetError} title={"Try again"} />
+        <Button onPress={resetError} title={'Try again'} />
       </View>
     </SafeAreaView>
   );

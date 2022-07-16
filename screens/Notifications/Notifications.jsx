@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Image,
   Pressable,
@@ -6,19 +6,19 @@ import {
   ScrollView,
   StyleSheet,
   View,
-} from "react-native";
-import { useNavigation } from "@react-navigation/native";
+} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import AppText from "@Components/AppText";
-import { Wrapper } from "@Components/Wrapper";
-import userIMG from "@Assets/User.png";
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import AppText from '@Components/AppText';
+import { Wrapper } from '@Components/Wrapper';
+import userIMG from '@Assets/User.png';
 
 const Item = (props) => {
   const { name, img, message, time } = props;
 
   const onClick = () => {
-    alert("onPress");
+    alert('onPress');
   };
   return (
     <Pressable style={styles.cardOrganizers} onPress={onClick}>
@@ -43,28 +43,28 @@ const NotificationsScene = () => {
   const [items, setItems] = useState([
     {
       id: 1,
-      name: "Emilia Clarke",
+      name: 'Emilia Clarke',
       message:
-        "accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets",
-      time: "25 min",
+        'accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets',
+      time: '25 min',
       img: userIMG,
     },
     {
       id: 2,
-      name: "Emilia Clarke",
+      name: 'Emilia Clarke',
       message:
-        "accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets accepted your" +
-        " request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets accepted your request" +
-        " on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets",
-      time: "25 min",
+        'accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets accepted your' +
+        ' request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets accepted your request' +
+        ' on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets',
+      time: '25 min',
       img: userIMG,
     },
     {
       id: 3,
-      name: "Emilia Clarke",
+      name: 'Emilia Clarke',
       message:
-        "accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets",
-      time: "25 min",
+        'accepted your request on event “Rhythm Büro: Natura 2021”. Your tickets you can find in Tickets',
+      time: '25 min',
       img: userIMG,
     },
   ]);
@@ -75,19 +75,19 @@ const NotificationsScene = () => {
           <View>
             <HeaderNavigate
               style={{
-                backgroundColor: "inherit",
+                backgroundColor: 'inherit',
                 height: 20,
                 marginBottom: 21,
               }}
               arrowBack
-              onBack={() => navigation.navigate("Profile")}
+              onBack={() => navigation.navigate('Profile')}
             />
             <AppText
               style={{
-                color: "#000000",
+                color: '#000000',
                 fontSize: 24,
                 lineHeight: 28,
-                fontWeight: "700",
+                fontWeight: '700',
               }}
             >
               Notifications
@@ -116,7 +116,7 @@ const styles = StyleSheet.create({
   },
 
   wrapper: {
-    flexDirection: "row",
+    flexDirection: 'row',
   },
 
   imageWrap: {
@@ -126,28 +126,28 @@ const styles = StyleSheet.create({
   },
 
   image: {
-    width: "auto",
-    height: "100%",
+    width: 'auto',
+    height: '100%',
   },
 
   name: {
-    fontWeight: "800",
+    fontWeight: '800',
     fontSize: 14,
     lineHeight: 19,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 
   messageContainer: {
-    width: "90%",
+    width: '90%',
   },
 
   message: {
-    fontWeight: "300",
+    fontWeight: '300',
   },
 
   time: {
-    color: "#5B5B5B",
-    fontWeight: "300",
+    color: '#5B5B5B',
+    fontWeight: '300',
     fontSize: 10,
     lineHeight: 19,
   },

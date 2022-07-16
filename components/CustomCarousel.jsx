@@ -1,8 +1,8 @@
-import React from "react";
-import { View, Dimensions, Pressable } from "react-native";
-import Carousel from "react-native-snap-carousel";
+import React from 'react';
+import { View, Dimensions, Pressable } from 'react-native';
+import Carousel from 'react-native-snap-carousel';
 
-const { width } = Dimensions.get("window");
+const { width } = Dimensions.get('window');
 export const CustomCarousel = ({
   data = [],
   card,
@@ -14,7 +14,7 @@ export const CustomCarousel = ({
     sliderHeight: 100,
     itemWidth: width - 240,
     hasParallaxImages: true,
-    layout: "default",
+    layout: 'default',
   },
   style,
 }) => {
@@ -22,10 +22,10 @@ export const CustomCarousel = ({
     <Pressable
       style={[
         {
-          height: "auto",
-          width: "100%",
-          flexDirection: "row",
-          justifyContent: "center",
+          height: 'auto',
+          width: '100%',
+          flexDirection: 'row',
+          justifyContent: 'center',
           padding: 10,
         },
         style,

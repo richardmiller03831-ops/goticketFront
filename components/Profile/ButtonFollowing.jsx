@@ -1,6 +1,6 @@
-import React from "react";
-import AppText from "../AppText";
-import { Pressable, StyleSheet } from "react-native";
+import React from 'react';
+import AppText from '../AppText';
+import { Pressable, StyleSheet } from 'react-native';
 
 export const ButtonFollowing = ({ onPress }) => {
   return (
@@ -16,10 +16,10 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    textTransform: "uppercase",
+    textTransform: 'uppercase',
     letterSpacing: 0.18,
-    fontWeight: "600",
+    fontWeight: '600',
     lineHeight: 17,
-    color: "#4F4F4F",
+    color: '#4F4F4F',
   },
 });

@@ -1,12 +1,12 @@
-import React, { useState } from "react";
-import { View, Text, TextInput, StyleSheet, Platform } from "react-native";
+import React, { useState } from 'react';
+import { View, Text, TextInput, StyleSheet, Platform } from 'react-native';
 
 const AppInput = (props) => {
   const {
     label,
     value,
     onChangeText,
-    textAlignVertical = "top",
+    textAlignVertical = 'top',
     styleInput,
     styleLabel,
     styleWrap,
@@ -54,7 +54,7 @@ const AppInput = (props) => {
 
 const styles = StyleSheet.create({
   formControl: {
-    width: "100%",
+    width: '100%',
     marginVertical: 10,
   },
   basic: {
@@ -64,27 +64,27 @@ const styles = StyleSheet.create({
   },
   label: {
     marginVertical: 8,
-    color: "rgba(0, 0, 0, 0.3)",
-    position: "absolute",
+    color: 'rgba(0, 0, 0, 0.3)',
+    position: 'absolute',
     marginTop: 13,
     bottom: 20,
     left: 10,
-    backgroundColor: "white",
+    backgroundColor: 'white',
     paddingHorizontal: 5,
   },
   lineLabel: {
     marginVertical: 8,
     fontSize: 15,
-    color: "rgb(60,60,70)",
+    color: 'rgb(60,60,70)',
   },
   endLabel: {
     zIndex: 10,
   },
   inputColor: {
-    color: "rgba(0, 0, 0, 0.3)",
+    color: 'rgba(0, 0, 0, 0.3)',
   },
   focusedInputColor: {
-    color: "rgba(0, 0, 0, 0.5)",
+    color: 'rgba(0, 0, 0, 0.5)',
   },
   input: {
     paddingHorizontal: 10,

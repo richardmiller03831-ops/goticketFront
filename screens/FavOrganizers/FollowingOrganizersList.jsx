@@ -1,18 +1,18 @@
-import React, { useState } from "react";
-import { Image, Pressable, StyleSheet, View } from "react-native";
-import { useNavigation } from "@react-navigation/native";
+import React, { useState } from 'react';
+import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-import userIMG from "@Assets/User.png";
-import AppText from "@Components/AppText";
-import rightArrow from "@Assets/rightArrow.png";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import { Wrapper } from "@Components/Wrapper";
+import userIMG from '@Assets/User.png';
+import AppText from '@Components/AppText';
+import rightArrow from '@Assets/rightArrow.png';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import { Wrapper } from '@Components/Wrapper';
 
 const CardOrganizers = (props) => {
-  const { name = "", img, city, events, soon } = props;
+  const { name = '', img, city, events, soon } = props;
 
   const onClick = () => {
-    alert("onPress");
+    alert('onPress');
   };
   return (
     <Pressable style={styles.cardOrganizers} onPress={onClick}>
@@ -29,7 +29,7 @@ const CardOrganizers = (props) => {
             <AppText
               style={[
                 styles.textInfo,
-                { fontWeight: "600", textAlign: "right" },
+                { fontWeight: '600', textAlign: 'right' },
               ]}
             >
               Events: {events}
@@ -37,7 +37,7 @@ const CardOrganizers = (props) => {
             <AppText
               style={[
                 styles.textInfo,
-                { fontWeight: "600", textAlign: "right" },
+                { fontWeight: '600', textAlign: 'right' },
               ]}
             >
               Soon: {soon}
@@ -57,26 +57,26 @@ export const FollowingOrganizersList = () => {
   const [cardOrganizers, setCardOrganizers] = useState([
     {
       id: 1,
-      name: "Emilia Clarke",
-      city: "Kharkiv",
-      events: "690",
-      soon: "98",
+      name: 'Emilia Clarke',
+      city: 'Kharkiv',
+      events: '690',
+      soon: '98',
       img: userIMG,
     },
     {
       id: 2,
-      name: "Emilia Clarke",
-      city: "Kharkiv",
-      events: "690",
-      soon: "98",
+      name: 'Emilia Clarke',
+      city: 'Kharkiv',
+      events: '690',
+      soon: '98',
       img: userIMG,
     },
     {
       id: 3,
-      name: "Emilia Clarke",
-      city: "Kharkiv",
-      events: "690",
-      soon: "98",
+      name: 'Emilia Clarke',
+      city: 'Kharkiv',
+      events: '690',
+      soon: '98',
       img: userIMG,
     },
   ]);
@@ -85,16 +85,16 @@ export const FollowingOrganizersList = () => {
     <Wrapper>
       <View style={{ marginBottom: 20 }}>
         <HeaderNavigate
-          style={{ backgroundColor: "inherit", height: 20, marginBottom: 21 }}
+          style={{ backgroundColor: 'inherit', height: 20, marginBottom: 21 }}
           arrowBack
-          onBack={() => navigation.navigate("Profile")}
+          onBack={() => navigation.navigate('Profile')}
         />
         <AppText
           style={{
-            color: "#000000",
+            color: '#000000',
             fontSize: 24,
             lineHeight: 28,
-            fontWeight: "700",
+            fontWeight: '700',
           }}
         >
           Following organizers
@@ -118,20 +118,20 @@ export const FollowingOrganizersList = () => {
 const styles = StyleSheet.create({
   cardOrganizers: {
     borderWidth: 1,
-    borderColor: "#BDBDBD",
+    borderColor: '#BDBDBD',
     borderRadius: 13,
     padding: 14,
     marginTop: 10,
   },
 
   wrapContent: {
-    width: "70%",
-    justifyContent: "space-between",
+    width: '70%',
+    justifyContent: 'space-between',
   },
 
   wrapper: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
 
   imageWrap: {
@@ -141,20 +141,20 @@ const styles = StyleSheet.create({
   },
 
   image: {
-    width: "auto",
-    height: "100%",
+    width: 'auto',
+    height: '100%',
   },
 
   name: {
-    fontWeight: "600",
+    fontWeight: '600',
     fontSize: 15,
     lineHeight: 19,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 
   textInfo: {
-    color: "#5B5B5B",
-    fontWeight: "400",
+    color: '#5B5B5B',
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 19,
   },

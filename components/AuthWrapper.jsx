@@ -1,9 +1,9 @@
-import React from "react";
-import { StyleSheet, TextInput, TouchableOpacity } from "react-native";
-import { Text, View } from "react-native";
+import React from 'react';
+import { StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { Text, View } from 'react-native';
 
-import AuthSkipButton from "./AuthSkipButton";
-import { NextButton } from "./NextButton";
+import AuthSkipButton from './AuthSkipButton';
+import { NextButton } from './NextButton';
 
 const AuthWrapper = ({
   title,
@@ -22,7 +22,7 @@ const AuthWrapper = ({
         <View
           style={[
             styles.buttonsContainer,
-            { justifyContent: buttonsAlign || "center" },
+            { justifyContent: buttonsAlign || 'center' },
           ]}
         >
           <View>
@@ -41,15 +41,15 @@ const styles = StyleSheet.create({
     paddingVertical: 60,
   },
   title: {
-    textAlign: "center",
+    textAlign: 'center',
     fontSize: 20,
     marginBottom: 16,
-    fontWeight: "bold",
-    color: "#5B5B5B",
+    fontWeight: 'bold',
+    color: '#5B5B5B',
   },
   topText: {
-    textAlign: "center",
-    color: "#5B5B5B",
+    textAlign: 'center',
+    color: '#5B5B5B',
     fontSize: 14,
     marginBottom: 27,
   },
@@ -57,8 +57,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   childrenContainer: {
-    display: "flex",
-    height: "100%",
+    display: 'flex',
+    height: '100%',
   },
 });
 

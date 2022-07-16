@@ -1,20 +1,20 @@
-import React, { useState } from "react";
-import { FlatList, Pressable, StyleSheet, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { SvgXml } from "react-native-svg";
-import AppText from "../AppText";
-import { HeaderNavigate } from "../Profile/HeaderNavigate";
-import arrowBackIcon from "@Assets/arrowBackIcon.svg";
-import { useNavigation } from "@react-navigation/native";
-import { AppIconInput } from "../AppIconInput";
-import gpsIcon from "@Assets/gpsIcon.svg";
-import { store, useSnapshot } from "@/globalState";
-import * as Location from "expo-location";
+import React, { useState } from 'react';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { SvgXml } from 'react-native-svg';
+import AppText from '../AppText';
+import { HeaderNavigate } from '../Profile/HeaderNavigate';
+import arrowBackIcon from '@Assets/arrowBackIcon.svg';
+import { useNavigation } from '@react-navigation/native';
+import { AppIconInput } from '../AppIconInput';
+import gpsIcon from '@Assets/gpsIcon.svg';
+import { store, useSnapshot } from '@/globalState';
+import * as Location from 'expo-location';
 
-import { Wrapper } from "@Components/Wrapper";
+import { Wrapper } from '@Components/Wrapper';
 
-import searchIcon from "@Assets/searchIcon.svg";
-import { Divider } from "@react-native-material/core";
+import searchIcon from '@Assets/searchIcon.svg';
+import { Divider } from '@react-native-material/core';
 
 const renderItem = ({ item }) => {
   return (
@@ -25,7 +25,7 @@ const renderItem = ({ item }) => {
         </AppText>
       </View>
       <View>
-        <AppText style={{ color: "#828282" }}>
+        <AppText style={{ color: '#828282' }}>
           {item.city}, {item.country}
         </AppText>
       </View>
@@ -34,84 +34,84 @@ const renderItem = ({ item }) => {
 };
 export const CitySelect = () => {
   const snapshot = useSnapshot(store);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
   const [popularLocations, setPopularLocations] = useState([
     {
       id: 1,
-      city: "Kharkiv",
-      country: "Kiev",
+      city: 'Kharkiv',
+      country: 'Kiev',
     },
     {
       id: 2,
-      city: "Tashkent",
-      country: "Uzbekistan",
+      city: 'Tashkent',
+      country: 'Uzbekistan',
     },
     {
       id: 3,
-      city: "London",
-      country: "United Kingdom",
+      city: 'London',
+      country: 'United Kingdom',
     },
     {
       id: 4,
-      city: "Washington",
-      country: "United States",
+      city: 'Washington',
+      country: 'United States',
     },
     {
       id: 5,
-      city: "New York",
-      country: "United States",
+      city: 'New York',
+      country: 'United States',
     },
     {
       id: 6,
-      city: "New York",
-      country: "United States",
+      city: 'New York',
+      country: 'United States',
     },
     {
       id: 7,
-      city: "New York",
-      country: "United States",
+      city: 'New York',
+      country: 'United States',
     },
     {
       id: 8,
-      city: "New York",
-      country: "United States",
+      city: 'New York',
+      country: 'United States',
     },
   ]);
 
   const getLocation = async () => {
     try {
       let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
+      if (status !== 'granted') {
         Toast.show({
-          type: "error",
-          text1: "Permission to access location was denied",
+          type: 'error',
+          text1: 'Permission to access location was denied',
         });
         return;
       }
 
       let location = await Location.getCurrentPositionAsync({});
 
-      console.log("getLocation", location);
+      console.log('getLocation', location);
     } catch (error) {
-      console.log("ERROR", error);
+      console.log('ERROR', error);
     }
   };
 
   return (
     <>
       <HeaderNavigate style={styles.headerNavigate}>
-        <Pressable onPress={() => navigation.navigate("TabNavigation")}>
+        <Pressable onPress={() => navigation.navigate('TabNavigation')}>
           <SvgXml xml={arrowBackIcon} />
         </Pressable>
 
         <Pressable
-          onPress={() => navigation.navigate("CitySelect")}
+          onPress={() => navigation.navigate('CitySelect')}
           style={[
             styles.centeredItem,
             {
-              marginLeft: "auto",
-              marginRight: "auto",
+              marginLeft: 'auto',
+              marginRight: 'auto',
             },
           ]}
         >
@@ -123,15 +123,15 @@ export const CitySelect = () => {
           icon={searchIcon}
           onChangeText={setSearchText}
           value={searchText}
-          placeholder="Find events in..."
+          placeholder='Find events in...'
           style={{ marginBottom: 22 }}
         />
         <View>
           <Pressable
             style={{
-              display: "flex",
-              justifyContent: "space-between",
-              flexDirection: "row",
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexDirection: 'row',
             }}
             onPress={getLocation}
           >
@@ -157,45 +157,45 @@ export const CitySelect = () => {
 
 const styles = StyleSheet.create({
   centeredItem: {
-    display: "flex",
-    flexDirection: "row",
-    alignItems: "center",
+    display: 'flex',
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 70,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
     marginBottom: 22,
   },
 
   checkBoxWrapper: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   checkBoxContainer: {
-    width: "23.3%",
-    flexDirection: "row",
-    alignItems: "center",
+    width: '23.3%',
+    flexDirection: 'row',
+    alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
   },
   placeText: {
-    color: "#BDBDBD",
+    color: '#BDBDBD',
     fontSize: 14,
   },
 
   textInfo: {
     marginTop: 3,
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 });

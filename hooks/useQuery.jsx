@@ -1,6 +1,6 @@
-import { actions } from "@/actions";
-import { setToken } from "@/token";
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import { actions } from '@/actions';
+import { setToken } from '@/token';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const useQuery = async (query) => {
   try {
@@ -8,9 +8,9 @@ const useQuery = async (query) => {
 
     return { data: res.data, ok: true, message: null, status: res.status };
   } catch (error) {
-    console.log("ERROR", error);
+    console.log('ERROR', error);
     if (error?.response?.status === 401) {
-      await AsyncStorage.removeItem("accessToken");
+      await AsyncStorage.removeItem('accessToken');
       actions.setAccessToken(null);
       setToken(false);
     }
@@ -18,7 +18,7 @@ const useQuery = async (query) => {
     return {
       data: null,
       ok: false,
-      message: error?.response?.data?.message || "Something went wrong",
+      message: error?.response?.data?.message || 'Something went wrong',
       status: error?.response?.status,
     };
   }

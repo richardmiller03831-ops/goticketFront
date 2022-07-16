@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import {
   Dimensions,
   FlatList,
@@ -7,82 +7,82 @@ import {
   StyleSheet,
   Text,
   View,
-} from "react-native";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import { Avatar } from "@Components/Profile/Avatar";
-import userIMG from "../../assets/User.png";
-import { ButtonFollowing } from "@Components/Profile/ButtonFollowing";
-import { TabsCustom } from "@Components/Tabs";
-import { useNavigation } from "@react-navigation/native";
-import { SceneMap } from "react-native-tab-view";
-import AppText from "@Components/AppText";
-import CardItem from "@Components/Profile/CardItem";
+} from 'react-native';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import { Avatar } from '@Components/Profile/Avatar';
+import userIMG from '../../assets/User.png';
+import { ButtonFollowing } from '@Components/Profile/ButtonFollowing';
+import { TabsCustom } from '@Components/Tabs';
+import { useNavigation } from '@react-navigation/native';
+import { SceneMap } from 'react-native-tab-view';
+import AppText from '@Components/AppText';
+import CardItem from '@Components/Profile/CardItem';
 
 const EventsRoute = () => {
   const [cards, setCards] = useState([
     {
       id: 1,
-      name: "Rhythm Büro: Natura 2022",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2022',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 2,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 3,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 4,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 5,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 6,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 7,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
     {
       id: 8,
-      name: "Rhythm Büro: Natura 2021",
-      date: "Jul 3th 2022, 19:99",
-      location: "Kyiv, Soborna, 6",
-      tickets: "1200/945",
-      price: "$ 56",
+      name: 'Rhythm Büro: Natura 2021',
+      date: 'Jul 3th 2022, 19:99',
+      location: 'Kyiv, Soborna, 6',
+      tickets: '1200/945',
+      price: '$ 56',
     },
   ]);
 
@@ -96,7 +96,7 @@ const EventsRoute = () => {
             name={item.name}
             date={item.date}
             location={item.location}
-            values={{ name: "Tickets", value: item.tickets }}
+            values={{ name: 'Tickets', value: item.tickets }}
             price={item.price}
           />
         )}
@@ -109,8 +109,8 @@ const AboutRoute = () => (
   <AppText
     style={{
       marginTop: 40,
-      color: "#BDBDBD",
-      fontWeight: "400",
+      color: '#BDBDBD',
+      fontWeight: '400',
       fontSize: 14,
       lineHeight: 19,
     }}
@@ -127,8 +127,8 @@ const AboutRoute = () => (
 const OrganizerProfile = (props) => {
   const navigation = useNavigation();
   const [routes] = React.useState([
-    { key: "events", title: "Events" },
-    { key: "about", title: "About" },
+    { key: 'events', title: 'Events' },
+    { key: 'about', title: 'About' },
   ]);
 
   const renderScene = SceneMap({
@@ -139,20 +139,20 @@ const OrganizerProfile = (props) => {
   return (
     <View>
       <HeaderNavigate
-        style={{ paddingHorizontal: "5%" }}
+        style={{ paddingHorizontal: '5%' }}
         arrowBack
         share
-        onBack={() => navigation.navigate("Profile")}
+        onBack={() => navigation.navigate('Profile')}
       />
       <View style={styles.containerHeading}>
-        <Avatar name="Emillia Clarke" img={userIMG} />
+        <Avatar name='Emillia Clarke' img={userIMG} />
         <View style={styles.infoContent}>
           <Text style={styles.infoCount}>12 444 followers </Text>
-          <ButtonFollowing onPress={() => alert("Following")} />
+          <ButtonFollowing onPress={() => alert('Following')} />
         </View>
       </View>
       <SafeAreaView>
-        <View style={{ marginTop: 20, paddingHorizontal: "5%" }}>
+        <View style={{ marginTop: 20, paddingHorizontal: '5%' }}>
           <TabsCustom
             renderScene={renderScene}
             routes={routes}
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     marginTop: StatusBar.currentHeight || 0,
   },
   item: {
-    backgroundColor: "#f9c2ff",
+    backgroundColor: '#f9c2ff',
     padding: 20,
     marginVertical: 8,
     marginHorizontal: 16,
@@ -180,23 +180,23 @@ const styles = StyleSheet.create({
   },
 
   containerHeading: {
-    display: "flex",
-    alignItems: "center",
+    display: 'flex',
+    alignItems: 'center',
     marginTop: -40,
   },
 
   infoContent: {
     marginTop: 5,
-    alignItems: "center",
-    width: "100%",
+    alignItems: 'center',
+    width: '100%',
   },
 
   infoCount: {
-    fontWeight: "500",
-    textAlign: "center",
+    fontWeight: '500',
+    textAlign: 'center',
     fontSize: 16,
     lineHeight: 19,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
 });
 

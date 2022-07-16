@@ -1,12 +1,12 @@
-import React, { useState } from "react";
-import { useMemo } from "react";
-import { Text } from "react-native";
+import React, { useState } from 'react';
+import { useMemo } from 'react';
+import { Text } from 'react-native';
 
 const AppText = ({ weight, children, style, size }) => {
   const fontFamily = {
-    400: "Roboto_400Regular",
-    500: "Roboto_500Medium",
-    700: "Roboto_700Bold",
+    400: 'Roboto_400Regular',
+    500: 'Roboto_500Medium',
+    700: 'Roboto_700Bold',
   };
 
   const componentStyle = useMemo(

@@ -1,5 +1,5 @@
-import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
+import React from 'react';
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 export const BlackButton = ({ children, onPress, style }) => {
   return (
@@ -10,12 +10,12 @@ export const BlackButton = ({ children, onPress, style }) => {
 };
 
 const styles = StyleSheet.create({
-  continueText: { color: "#FFFFFF" },
-  buttonText: { textTransform: "uppercase" },
+  continueText: { color: '#FFFFFF' },
+  buttonText: { textTransform: 'uppercase' },
   continueButton: {
-    backgroundColor: "#000000",
+    backgroundColor: '#000000',
     marginBottom: 11,
-    alignItems: "center",
+    alignItems: 'center',
     paddingVertical: 20,
     paddingHorizontal: 24,
   },

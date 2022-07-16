@@ -1,23 +1,23 @@
-import Toast from "react-native-toast-message";
-import { useNavigation } from "@react-navigation/native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
-import React, { useEffect } from "react";
+import Toast from 'react-native-toast-message';
+import { useNavigation } from '@react-navigation/native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import React, { useEffect } from 'react';
 
-import useQuery from "@Hooks/useQuery";
-import { auth } from "@Server";
-import isValid from "@Helpers/isValid";
-import SignUpProfileScreen from "@Screens/SignUpProfileScreen";
-import sleep from "@/helpers/sleep";
-import { actions } from "@/actions";
+import useQuery from '@Hooks/useQuery';
+import { auth } from '@Server';
+import isValid from '@Helpers/isValid';
+import SignUpProfileScreen from '@Screens/SignUpProfileScreen';
+import sleep from '@/helpers/sleep';
+import { actions } from '@/actions';
 
 const SignUpProfileContainer = ({ route }) => {
-  const phoneNumber = route.params?.phoneNumber;
+  const phoneNumber = route.params?.phoneNumber || '+380680243127';
 
   const navigation = useNavigation();
 
   useEffect(() => {
     if (!phoneNumber) {
-      navigation.navigate("SignIn");
+      navigation.navigate('SignIn');
     }
   }, [phoneNumber]);
 
@@ -32,16 +32,16 @@ const SignUpProfileContainer = ({ route }) => {
   ) => {
     if (!name || !surname) {
       Toast.show({
-        type: "error",
-        text1: "Name and surname is required",
+        type: 'error',
+        text1: 'Name and surname is required',
       });
       return;
     }
 
     if (email && !isValid.email(email)) {
       Toast.show({
-        type: "error",
-        text1: "Write correct email",
+        type: 'error',
+        text1: 'Write correct email',
       });
     }
 
@@ -54,7 +54,7 @@ const SignUpProfileContainer = ({ route }) => {
         birthdate,
         IDcode,
         instagram,
-        (sex = sex === "selectSex" ? undefined : sex)
+        (sex = sex === 'selectSex' ? undefined : sex)
       )
     );
 
@@ -62,7 +62,7 @@ const SignUpProfileContainer = ({ route }) => {
       if (Array.isArray(message)) {
         message.forEach(async (content) => {
           Toast.show({
-            type: "error",
+            type: 'error',
             text1: content,
           });
           await sleep(1500);
@@ -70,16 +70,16 @@ const SignUpProfileContainer = ({ route }) => {
         return;
       }
       Toast.show({
-        type: "error",
+        type: 'error',
         text1: message,
       });
       return;
     }
 
-    await AsyncStorage.setItem("accessToken", data.token);
+    await AsyncStorage.setItem('accessToken', data.token);
     actions.setAccessToken(data.token);
 
-    navigation.navigate("Home");
+    navigation.navigate('Home');
   };
 
   return <SignUpProfileScreen handleSignUp={handleSignUp} />;

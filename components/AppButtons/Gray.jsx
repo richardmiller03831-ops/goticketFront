@@ -1,5 +1,5 @@
-import React from "react";
-import { StyleSheet, Text, TouchableOpacity } from "react-native";
+import React from 'react';
+import { StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 export const GrayButton = ({ onClick, children }) => {
   return (
@@ -10,11 +10,11 @@ export const GrayButton = ({ onClick, children }) => {
 };
 
 const styles = StyleSheet.create({
-  buttonText: { textTransform: "uppercase" },
-  skipText: { color: "#000000" },
+  buttonText: { textTransform: 'uppercase' },
+  skipText: { color: '#000000' },
   skipButton: {
-    backgroundColor: "#C4C4C4",
+    backgroundColor: '#C4C4C4',
     paddingVertical: 20,
-    alignItems: "center",
+    alignItems: 'center',
   },
 });

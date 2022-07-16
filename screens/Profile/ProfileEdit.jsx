@@ -1,36 +1,36 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
 import {
   Pressable,
   SafeAreaView,
   ScrollView,
   StyleSheet,
   View,
-} from "react-native";
+} from 'react-native';
 
-import { Avatar } from "@Components/Profile/Avatar";
-import userIMG from "@Assets/User.png";
-import AppInput from "@Components/AppInput";
-import { NextButton } from "@Components/NextButton";
-import useQuery from "@Hooks/useQuery";
-import { user, profile } from "@Server";
-import Toast from "react-native-toast-message";
-import { useNavigation } from "@react-navigation/native";
+import { Avatar } from '@Components/Profile/Avatar';
+import userIMG from '@Assets/User.png';
+import AppInput from '@Components/AppInput';
+import { NextButton } from '@Components/NextButton';
+import useQuery from '@Hooks/useQuery';
+import { user, profile } from '@Server';
+import Toast from 'react-native-toast-message';
+import { useNavigation } from '@react-navigation/native';
 
 const ProfileEdit = (props) => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
   const [values, setValues] = useState({
-    name: "",
-    surname: "",
-    email: "",
-    birthday: "",
-    sex: "",
-    idCode: "",
-    instagram: "",
+    name: '',
+    surname: '',
+    email: '',
+    birthday: '',
+    sex: '',
+    idCode: '',
+    instagram: '',
   });
 
   const onUpdatePhoto = () => {
-    alert("onUpdatePhoto");
+    alert('onUpdatePhoto');
   };
 
   const onSave = async () => {
@@ -43,16 +43,16 @@ const ProfileEdit = (props) => {
     if (ok) {
       if (data) {
         Toast.show({
-          type: "success",
-          text1: "Success!",
-          position: "bottom",
+          type: 'success',
+          text1: 'Success!',
+          position: 'bottom',
         });
       }
 
       setLoading(false);
     } else {
       Toast.show({
-        type: "error",
+        type: 'error',
         text1: message,
       });
       setLoading(false);
@@ -70,7 +70,7 @@ const ProfileEdit = (props) => {
           <View>
             <Pressable onPress={onUpdatePhoto}>
               <Avatar
-                name="update photo"
+                name='update photo'
                 img={userIMG}
                 styleName={styles.styleName}
               />
@@ -82,8 +82,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, name: text }))
               }
-              label="Name*"
-              textAlignVertical="center"
+              label='Name*'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -92,8 +92,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, surname: text }))
               }
-              label="Surname*"
-              textAlignVertical="center"
+              label='Surname*'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -102,8 +102,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, email: text }))
               }
-              label="Email*"
-              textAlignVertical="center"
+              label='Email*'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -112,8 +112,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, birthday: text }))
               }
-              label="Birthday*"
-              textAlignVertical="center"
+              label='Birthday*'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -123,8 +123,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, sex: text }))
               }
-              label="Sex"
-              textAlignVertical="center"
+              label='Sex'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -134,8 +134,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, idCode: text }))
               }
-              label="ID code"
-              textAlignVertical="center"
+              label='ID code'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -145,8 +145,8 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, instagram: text }))
               }
-              label="Instagram"
-              textAlignVertical="center"
+              label='Instagram'
+              textAlignVertical='center'
               styleInput={styles.styleInput}
               styleLabel={styles.styleLabel}
             />
@@ -166,17 +166,17 @@ const styles = StyleSheet.create({
   },
 
   styleName: {
-    textTransform: "uppercase",
+    textTransform: 'uppercase',
     fontSize: 14,
-    color: "#4F4F4F",
+    color: '#4F4F4F',
   },
 
   styleInput: {
     height: 56,
     fontSize: 16,
-    color: "#5B5B5B",
-    alignItems: "center",
-    borderColor: "#eaeaea",
+    color: '#5B5B5B',
+    alignItems: 'center',
+    borderColor: '#eaeaea',
   },
 
   styleLabel: {

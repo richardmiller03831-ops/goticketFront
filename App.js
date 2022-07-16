@@ -1,53 +1,53 @@
-import React from "react";
-import { StatusBar } from "expo-status-bar";
-import { SafeAreaProvider } from "react-native-safe-area-context";
-import { DefaultTheme, NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import NetInfo from "@react-native-community/netinfo";
-import { useEffect, useState } from "react";
-import Toast from "react-native-toast-message";
-import ErrorBoundary from "react-native-error-boundary";
-import * as Location from "expo-location";
+import React from 'react';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import NetInfo from '@react-native-community/netinfo';
+import { useEffect, useState } from 'react';
+import Toast from 'react-native-toast-message';
+import ErrorBoundary from 'react-native-error-boundary';
+import * as Location from 'expo-location';
 
 import {
   useFonts,
   Roboto_400Regular,
   Roboto_500Medium,
   Roboto_700Bold,
-} from "@expo-google-fonts/roboto";
+} from '@expo-google-fonts/roboto';
 
-import NoInternetConnection from "@Components/NoInternetConnection";
-import GlobalLoader from "@Components/GlobalLoader";
-import SignInContainer from "@Containers/SignInContainer";
-import SignInConfirmContainer from "@Containers/SignInConfirmContainer";
-import SignUpProfileContainer from "@Containers/SignUpProfileContainer";
-import ErrorBoundaryContent from "@Components/ErrorBoundaryContent";
-import { FollowingOrganizersList } from "@Screens/FavOrganizers/FollowingOrganizersList";
+import NoInternetConnection from '@Components/NoInternetConnection';
+import GlobalLoader from '@Components/GlobalLoader';
+import SignInContainer from '@Containers/SignInContainer';
+import SignInConfirmContainer from '@Containers/SignInConfirmContainer';
+import SignUpProfileContainer from '@Containers/SignUpProfileContainer';
+import ErrorBoundaryContent from '@Components/ErrorBoundaryContent';
+import { FollowingOrganizersList } from '@Screens/FavOrganizers/FollowingOrganizersList';
 // import { StateProvider } from "./globalState";
 
-import TabNavigation from "@Navigation/TabNavigation";
-import { FollowingOrganizersEvents } from "@Screens/FavOrganizers/FollowingOrganizersEvents";
-import initApp from "./initApp";
-import NotificationsScene from "@Screens/Notifications/Notifications";
-import OrganizerProfile from "@Screens/OrganizerProfile/OrganizerProfile";
-import { HomeFilters } from "@/components/Home/Filters";
-import EventHistory from "@Screens/Profile/EventHistory";
-import SelectedEvents from "@Screens/Profile/SelectedEvents";
-import AddBankAccount from "@Screens/BankAccounts/AddBankAccount";
-import { HomeSearch } from "@Components/Home/Search";
-import { CitySelect } from "@Components/Home/CitySelect";
-import { BuyTickets } from "@Components/Home/BuyTickets";
-import { BuyTickets2 } from "@Components/Home/BuyTickets2";
-import { BuyTickets3 } from "@Components/Home/BuyTickets3";
-import ProfileEditContainer from "@Containers/Profile/ProfileEditContainer";
-import { SuccessBuy } from "@Components/Home/SuccessBuy";
-import { SuccessBook } from "@Components/Home/SuccessBook";
-import { useSnapshot } from "valtio";
-import { store } from "./globalState";
-import { setToken } from "@/token";
-import { actions } from "./actions";
-import GuestList from "@Screens/Event/GuestList";
-import EventInfo from "@Screens/Events/EventInfo";
+import TabNavigation from '@Navigation/TabNavigation';
+import { FollowingOrganizersEvents } from '@Screens/FavOrganizers/FollowingOrganizersEvents';
+import initApp from './initApp';
+import NotificationsScene from '@Screens/Notifications/Notifications';
+import OrganizerProfile from '@Screens/OrganizerProfile/OrganizerProfile';
+import { HomeFilters } from '@/components/Home/Filters';
+import EventHistory from '@Screens/Profile/EventHistory';
+import SelectedEvents from '@Screens/Profile/SelectedEvents';
+import AddBankAccount from '@Screens/BankAccounts/AddBankAccount';
+import { HomeSearch } from '@Components/Home/Search';
+import { CitySelect } from '@Components/Home/CitySelect';
+import { BuyTickets } from '@Components/Home/BuyTickets';
+import { BuyTickets2 } from '@Components/Home/BuyTickets2';
+import { BuyTickets3 } from '@Components/Home/BuyTickets3';
+import ProfileEditContainer from '@Containers/Profile/ProfileEditContainer';
+import { SuccessBuy } from '@Components/Home/SuccessBuy';
+import { SuccessBook } from '@Components/Home/SuccessBook';
+import { useSnapshot } from 'valtio';
+import { store } from './globalState';
+import { setToken } from '@/token';
+import { actions } from './actions';
+import GuestList from '@Screens/Event/GuestList';
+import EventInfo from '@Screens/Events/EventInfo';
 
 const Stack = createNativeStackNavigator();
 
@@ -63,16 +63,16 @@ const App = () => {
   useEffect(() => {
     (async () => {
       let { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== "granted") {
+      if (status !== 'granted') {
         Toast.show({
-          type: "error",
-          text1: "Permission to access location was denied",
+          type: 'error',
+          text1: 'Permission to access location was denied',
         });
         return;
       }
 
       let location = await Location.getCurrentPositionAsync({});
-      console.log("location", location);
+      console.log('location', location);
     })();
   }, []);
 
@@ -101,7 +101,7 @@ const App = () => {
   }, []);
 
   const theme = DefaultTheme;
-  theme.colors.background = "#ffffff";
+  theme.colors.background = '#ffffff';
 
   if (connected === null || !fontsLoaded || authorized === null) {
     return <GlobalLoader />;
@@ -119,62 +119,62 @@ const App = () => {
             screenOptions={{
               headerShown: false,
             }}
-            initialRouteName={authorized ? "TabNavigation" : "SignIn"}
+            initialRouteName={authorized ? 'TabNavigation' : 'SignIn'}
           >
-            <Stack.Screen name="TabNavigation" component={TabNavigation} />
-            <Stack.Screen name="HomeFilters" component={HomeFilters} />
-            <Stack.Screen name="HomeSearch" component={HomeSearch} />
-            <Stack.Screen name="CitySelect" component={CitySelect} />
-            <Stack.Screen name="BuyTickets" component={BuyTickets} />
-            <Stack.Screen name="BuyTickets2" component={BuyTickets2} />
-            <Stack.Screen name="BuyTickets3" component={BuyTickets3} />
-            <Stack.Screen name="SuccessBuy" component={SuccessBuy} />
-            <Stack.Screen name="SuccessBook" component={SuccessBook} />
+            <Stack.Screen name='TabNavigation' component={TabNavigation} />
+            <Stack.Screen name='HomeFilters' component={HomeFilters} />
+            <Stack.Screen name='HomeSearch' component={HomeSearch} />
+            <Stack.Screen name='CitySelect' component={CitySelect} />
+            <Stack.Screen name='BuyTickets' component={BuyTickets} />
+            <Stack.Screen name='BuyTickets2' component={BuyTickets2} />
+            <Stack.Screen name='BuyTickets3' component={BuyTickets3} />
+            <Stack.Screen name='SuccessBuy' component={SuccessBuy} />
+            <Stack.Screen name='SuccessBook' component={SuccessBook} />
 
             <Stack.Group>
               <Stack.Screen
-                name="ProfileEdit"
+                name='ProfileEdit'
                 component={ProfileEditContainer}
               />
               <Stack.Screen
-                name="FollowingOrganizersEvents"
+                name='FollowingOrganizersEvents'
                 component={FollowingOrganizersEvents}
               />
               <Stack.Screen
-                name="OrganizerProfile"
+                name='OrganizerProfile'
                 component={OrganizerProfile}
               />
               <Stack.Screen
-                name="FollowingOrganizersList"
+                name='FollowingOrganizersList'
                 component={FollowingOrganizersList}
               />
-              <Stack.Screen name="EventHistory" component={EventHistory} />
-              <Stack.Screen name="SelectedEvents" component={SelectedEvents} />
-              <Stack.Screen name="EventInfo" component={EventInfo} />
-              <Stack.Screen name="GuestList" component={GuestList} />
+              <Stack.Screen name='EventHistory' component={EventHistory} />
+              <Stack.Screen name='SelectedEvents' component={SelectedEvents} />
+              <Stack.Screen name='EventInfo' component={EventInfo} />
+              <Stack.Screen name='GuestList' component={GuestList} />
             </Stack.Group>
             <Stack.Group>
-              <Stack.Screen name="AddBankAccount" component={AddBankAccount} />
+              <Stack.Screen name='AddBankAccount' component={AddBankAccount} />
             </Stack.Group>
 
             <Stack.Screen
-              name="NotificationsScene"
+              name='NotificationsScene'
               component={NotificationsScene}
             />
 
             <Stack.Group>
-              <Stack.Screen name="SignIn" component={SignInContainer} />
+              <Stack.Screen name='SignIn' component={SignInContainer} />
               <Stack.Screen
-                name="SignInConfirm"
+                name='SignInConfirm'
                 component={SignInConfirmContainer}
               />
               <Stack.Screen
-                name="SignUpProfile"
+                name='SignUpProfile'
                 component={SignUpProfileContainer}
               />
             </Stack.Group>
           </Stack.Navigator>
-          <StatusBar styles="auto" />
+          <StatusBar styles='auto' />
         </NavigationContainer>
 
         <Toast />

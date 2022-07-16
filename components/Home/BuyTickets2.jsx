@@ -1,15 +1,22 @@
-import React, { useState } from "react";
-import { Image, Pressable, SafeAreaView, StyleSheet, TextInput, View } from "react-native";
-import { NextButton } from "@Components/NextButton";
-import { HeaderNavigate } from "@Components/Profile/HeaderNavigate";
-import closeICO from "@Assets/close.png";
-import AppText from "@Components/AppText";
-import { Wrapper } from "@/components/Wrapper";
-import CheckBox from "react-native-check-box";
-import { useNavigation } from "@react-navigation/native";
-import AppInput from "../AppInput";
-import optional from "@Assets/optional.svg";
-import { SvgXml } from "react-native-svg";
+import React, { useState } from 'react';
+import {
+  Image,
+  Pressable,
+  SafeAreaView,
+  StyleSheet,
+  TextInput,
+  View,
+} from 'react-native';
+import { NextButton } from '@Components/NextButton';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import closeICO from '@Assets/close.png';
+import AppText from '@Components/AppText';
+import { Wrapper } from '@/components/Wrapper';
+import CheckBox from 'react-native-check-box';
+import { useNavigation } from '@react-navigation/native';
+import AppInput from '../AppInput';
+import optional from '@Assets/optional.svg';
+import { SvgXml } from 'react-native-svg';
 
 export const BuyTickets2 = () => {
   const navigation = useNavigation();
@@ -20,17 +27,17 @@ export const BuyTickets2 = () => {
         <HeaderNavigate style={styles.headerNavigate}>
           <Pressable
             style={{ height: 14 }}
-            onPress={() => navigation.navigate("Home")}
+            onPress={() => navigation.navigate('Home')}
           >
-            <Image style={{ height: "100%" }} source={closeICO} />
+            <Image style={{ height: '100%' }} source={closeICO} />
           </Pressable>
           <AppText
             style={{
-              color: "#000000",
-              fontWeight: "800",
+              color: '#000000',
+              fontWeight: '800',
               fontSize: 14,
-              marginLeft: "auto",
-              marginRight: "auto",
+              marginLeft: 'auto',
+              marginRight: 'auto',
             }}
           >
             Buy Tickets
@@ -40,7 +47,9 @@ export const BuyTickets2 = () => {
           <View style={styles.ticket}>
             <View>
               <View style={styles.inlineText}>
-                <AppText style={styles.default}>{'Jul 3th 2022, 19:00 2 hours'}</AppText>
+                <AppText style={styles.default}>
+                  {'Jul 3th 2022, 19:00 2 hours'}
+                </AppText>
                 <AppText style={styles.bold}>{'BOOKED'}</AppText>
               </View>
               <View style={styles.inlineText}>
@@ -51,7 +60,7 @@ export const BuyTickets2 = () => {
             <View style={styles.flexEnd}>
               <AppText>{'1/2'}</AppText>
               <View style={styles.inlineText}>
-                <View style={{...styles.inlineText, ...styles.right20}}>
+                <View style={{ ...styles.inlineText, ...styles.right20 }}>
                   <AppText style={styles.default}>Service </AppText>
                   <AppText style={styles.bold}>$ {12} </AppText>
                 </View>
@@ -64,13 +73,18 @@ export const BuyTickets2 = () => {
           </View>
           <View>
             <View style={styles.label}>
-              <AppText style={styles.bold}>Additional info for organizers </AppText>
+              <AppText style={styles.bold}>
+                Additional info for organizers{' '}
+              </AppText>
               <SvgXml xml={optional} />
             </View>
             <TextInput style={styles.input} multiline />
           </View>
         </Wrapper>
-        <NextButton style={styles.button} onPress={() => navigation.navigate("BuyTickets3")}>
+        <NextButton
+          style={styles.button}
+          onPress={() => navigation.navigate('BuyTickets3')}
+        >
           Next
         </NextButton>
       </View>
@@ -80,18 +94,18 @@ export const BuyTickets2 = () => {
 
 const styles = StyleSheet.create({
   container: {
-    height: "100%",
-    justifyContent: "space-between",
+    height: '100%',
+    justifyContent: 'space-between',
   },
   headerNavigate: {
-    width: "100%",
+    width: '100%',
     height: 100,
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
     paddingHorizontal: 25,
     paddingBottom: 25,
-    position: "absolute",
+    position: 'absolute',
     zIndex: 2,
-    backgroundColor: "white",
+    backgroundColor: 'white',
   },
   wrapper: {
     marginTop: 100,
@@ -101,44 +115,44 @@ const styles = StyleSheet.create({
     backgroundColor: '#F0F0F0',
     minHeight: 125,
     padding: 10,
-    justifyContent: "space-between",
+    justifyContent: 'space-between',
     marginBottom: 15,
   },
   right20: {
-    marginRight: 20
+    marginRight: 20,
   },
   inlineText: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   flexEnd: {
-    alignItems: "flex-end",
+    alignItems: 'flex-end',
   },
   bold: {
     lineHeight: 22,
     fontWeight: 'bold',
-    color: '#5B5B5B'
+    color: '#5B5B5B',
   },
   default: {
-    fontWeight: "400",
+    fontWeight: '400',
     fontSize: 12,
-    color: "#5B5B5B",
+    color: '#5B5B5B',
   },
   button: {
     margin: 25,
   },
   label: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 10,
   },
-  input:{
-    flexDirection: "row",
-    alignItems: "center",
+  input: {
+    flexDirection: 'row',
+    alignItems: 'center',
     padding: 5,
-    borderColor: "#E0E0E0",
+    borderColor: '#E0E0E0',
     borderRadius: 8,
     borderWidth: 1,
-    minHeight: 150
+    minHeight: 150,
   },
 });
