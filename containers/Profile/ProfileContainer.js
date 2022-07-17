@@ -9,10 +9,13 @@ import { user as userRequest } from '@/server';
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Toast from 'react-native-toast-message';
+import { actions } from '@/actions';
+import { useSnapshot } from 'valtio';
+import { store } from '@/globalState';
 
 const ProfileContainer = () => {
+  const snap = useSnapshot(store);
   const [user, setUser] = useState(null);
-  const [unathorized, setUnathorized] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const navigation = useNavigation();
@@ -30,7 +33,6 @@ const ProfileContainer = () => {
         return;
       }
       if (status === 401) {
-        setUnathorized(true);
         setLoading(false);
         return;
       }
@@ -45,11 +47,15 @@ const ProfileContainer = () => {
 
   const logOut = async () => {
     await AsyncStorage.removeItem('accessToken');
+    actions.setAuthorized(false);
+    actions.setAccessToken(null);
+    setUser(null);
+    navigation.navigate('SignIn');
   };
 
   if (loading) return <ProfileScreenSkeleton />;
 
-  if (unathorized) {
+  if (!snap.authorized) {
     return (
       <View
         style={{

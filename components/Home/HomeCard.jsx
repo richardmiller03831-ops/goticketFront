@@ -42,7 +42,9 @@ export const HomeCard = (props) => {
         >
           <View>
             <AppText style={styles.textInfo}>{date}</AppText>
-            <AppText style={styles.textInfo}>{location}</AppText>
+            <AppText style={[styles.textInfo, { maxWidth: '80%' }]}>
+              {location}
+            </AppText>
           </View>
           <View>
             <AppText

@@ -11,7 +11,7 @@ import sleep from '@/helpers/sleep';
 import { actions } from '@/actions';
 
 const SignUpProfileContainer = ({ route }) => {
-  const phoneNumber = route.params?.phoneNumber || '+380680243127';
+  const phoneNumber = route.params?.phoneNumber;
 
   const navigation = useNavigation();
 
@@ -43,8 +43,10 @@ const SignUpProfileContainer = ({ route }) => {
         type: 'error',
         text1: 'Write correct email',
       });
+      return;
     }
 
+    console.log('IDcode', typeof IDcode);
     const { ok, data, message } = await useQuery(
       auth.signUp(
         name,
@@ -78,6 +80,7 @@ const SignUpProfileContainer = ({ route }) => {
 
     await AsyncStorage.setItem('accessToken', data.token);
     actions.setAccessToken(data.token);
+    actions.setAuthorized(true);
 
     navigation.navigate('Home');
   };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import AuthWrapper from '@Components/AuthWrapper';
 import { ScrollView, StyleSheet } from 'react-native';
 import AppInput from '@Components/AppInput';
@@ -12,6 +12,18 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
   const [idCode, setIdCode] = useState('');
   const [instagram, setInstagram] = useState('');
   const [selectedSex, setSelectedSex] = useState('selectSex');
+
+  useEffect(() => {
+    return () => {
+      setName('');
+      setSurname('');
+      setEmail('');
+      setBirthday('');
+      setIdCode('');
+      setInstagram('');
+      setSelectedSex('selectSex');
+    };
+  }, []);
 
   const sexItems = [
     { label: 'Select sex', value: 'selectSex' },
@@ -41,13 +53,24 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
       >
         <AppInput label='Name*' onChangeText={setName} value={name} />
         <AppInput label='Surname*' onChangeText={setSurname} value={surname} />
-        <AppInput label='Email' onChangeText={setEmail} value={email} />
+        <AppInput
+          label='Email'
+          inputProps={{ keyboardType: 'email-address' }}
+          onChangeText={setEmail}
+          value={email}
+        />
         <AppInput
           label='Birthday'
+          inputProps={{ keyboardType: 'numeric' }}
           onChangeText={setBirthday}
           value={birthday}
         />
-        <AppInput label='ID code' onChangeText={setIdCode} value={idCode} />
+        <AppInput
+          label='ID code'
+          inputProps={{ keyboardType: 'numeric' }}
+          onChangeText={setIdCode}
+          value={idCode}
+        />
         <AppInput
           label='Instagram'
           onChangeText={setInstagram}

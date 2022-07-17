@@ -155,13 +155,15 @@ const DateBlock = () => {
           <AppText>Month</AppText>
         </View>
       </View>
+
       <Calendar
         // Minimum date that can be selected, dates before minDate will be grayed out. Default = undefined
+
         minDate={isOfTheEvent && !isOfAdding ? currentDate : undefined}
         monthFormat={'MMMM yyyy'}
+        current={'2022-07-13'}
         disableAllTouchEventsForDisabledDays={true}
         renderHeader={(date) => {
-          // date = 2022-07-09T08:04:31.253Z
           console.log('DATE', date);
           return (
             <View>
@@ -170,6 +172,9 @@ const DateBlock = () => {
           );
         }}
         enableSwipeMonths={true}
+        onDayPress={(day) => {
+          console.log('selected day', day);
+        }}
       />
     </View>
   );

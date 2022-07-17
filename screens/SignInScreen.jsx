@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import PhoneInput from 'react-native-phone-input';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -7,9 +7,15 @@ import AuthWrapper from '@Components/AuthWrapper';
 const SignIn = ({ handleGetCode }) => {
   const [phoneNumber, setPhoneNumber] = useState('');
 
-  const getCode = () => {
-    handleGetCode(phoneNumber);
+  const getCode = async () => {
+    await handleGetCode(phoneNumber);
   };
+
+  useEffect(() => {
+    return () => {
+      setPhoneNumber('');
+    };
+  }, []);
 
   return (
     <AuthWrapper

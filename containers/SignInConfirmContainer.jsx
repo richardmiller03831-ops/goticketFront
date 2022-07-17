@@ -9,7 +9,7 @@ import { auth } from '../server';
 import { actions } from '@/actions';
 
 const SignInConfirmContainer = ({ route }) => {
-  const phoneNumber = route.params?.phoneNumber || '+380680243127';
+  const phoneNumber = route.params?.phoneNumber;
 
   const navigation = useNavigation();
 
@@ -34,6 +34,7 @@ const SignInConfirmContainer = ({ route }) => {
         console.log('Sign in confirm AsyncStorage error', err)
       );
       actions.setAccessToken(data.token);
+      actions.setAuthorized(true);
       navigation.navigate('TabNavigation');
       return;
     }

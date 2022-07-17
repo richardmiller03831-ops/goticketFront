@@ -6,6 +6,7 @@ import useQuery from '@/hooks/useQuery';
 import { event } from '@/server';
 import Toast from 'react-native-toast-message';
 import GlobalLoader from '@/components/GlobalLoader';
+import dayjs from 'dayjs';
 
 const renderItem = ({ item }) => (
   <Wrapper key={item.id} style={{ marginTop: 0 }}>
@@ -43,15 +44,15 @@ export const HomeContainer = () => {
         });
         return;
       }
-
+      console.log('data[0]', data[0]);
       const mappedData = data.map((item) => {
         return {
           id: item?.id || 'id:',
           name: item?.name || 'name',
-          date: 'Jul 3th 2022, 19:99',
-          location: 'Kyiv, Soborna, 6',
-          tickets: item?.bank || 'tickets',
-          textInfo: item?.fullDescription || 'textInfo',
+          date: dayjs(item?.endDate).format('MMM D YYYY, HH:mm'),
+          location: item?.address,
+          tickets: item?.bank,
+          textInfo: item?.shortDescription,
           price: '12 $',
           event: item,
           demoLinks: item?.demoLinks || [],

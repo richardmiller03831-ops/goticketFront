@@ -14,7 +14,6 @@ import {
 import userIMG from '@Assets/User.png';
 
 const ProfileScreen = ({ user, logOut }) => {
-  console.log('user', user);
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
