@@ -92,7 +92,13 @@ const EventInfo = ({ route, ...props }) => {
         <Wrapper style={styles.eventInfo}>
           <View style={styles.imageContainer}>
             <Like />
-            <ContentSlider images={[img, img, img]} />
+            <ContentSlider
+              images={[
+                { id: 1, img },
+                { id: 2, img },
+                { id: 3, img },
+              ]}
+            />
           </View>
           <View style={styles.infoContainer}>
             <AppText style={styles.boldText}>{eventInfo.name}</AppText>

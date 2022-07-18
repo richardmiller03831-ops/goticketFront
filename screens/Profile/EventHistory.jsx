@@ -13,60 +13,24 @@ import { event } from '@/server';
 import dayjs from 'dayjs';
 import crash from '@Assets/crashIMG.png';
 
+const renderSkeletonItem = ({ item }) => (
+  <Wrapper key={item.id} style={{ marginTop: 0 }}>
+    <View style={styles.container}>
+      <View style={styles.containerImg} />
+      <View style={{ width: '100%', marginLeft: '4%' }}>
+        <View style={[styles.content, { width: '45%' }]} />
+        <View style={styles.content} />
+        <View style={styles.content} />
+        <View style={[styles.content, { width: '25%' }]} />
+      </View>
+    </View>
+  </Wrapper>
+);
+
 const AllEventsTab = (props) => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 3,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 4,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 5,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 6,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 7,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-  ]);
+  const [cards, setCards] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -103,34 +67,42 @@ const AllEventsTab = (props) => {
 
   return (
     <View style={{ paddingBottom: 210 }}>
-      <FlatList
-        data={cards}
-        renderItem={({ item }) => (
-          <Pressable
-            key={item.id}
-            onPress={() => navigation.navigate('SelectedEvents')}
-          >
-            <CardItem
+      {loading ? (
+        <FlatList
+          data={[{ id: 1 }, { id: 2 }]}
+          renderItem={renderSkeletonItem}
+          keyExtractor={(item) => item.id}
+        />
+      ) : (
+        <FlatList
+          data={cards}
+          renderItem={({ item }) => (
+            <Pressable
               key={item.id}
-              name={item.name}
-              date={item.date}
-              demoLinks={item.demoLinks}
-              location={item.location}
+              onPress={() => navigation.navigate('SelectedEvents')}
             >
-              <View style={{ marginTop: 5 }}>
-                <Pressable onPress={() => alert('view reviews')}>
-                  <AppText style={styles.viewReviews}>view reviews</AppText>
-                </Pressable>
-                <Like
-                  isActive={item.isActiveLike}
-                  style={{ paddingTop: 0, marginTop: -5, right: 0 }}
-                  onPress={() => alert('like')}
-                />
-              </View>
-            </CardItem>
-          </Pressable>
-        )}
-      />
+              <CardItem
+                key={item.id}
+                name={item.name}
+                date={item.date}
+                images={[]}
+                location={item.location}
+              >
+                <View style={{ marginTop: 5 }}>
+                  <Pressable onPress={() => alert('view reviews')}>
+                    <AppText style={styles.viewReviews}>view reviews</AppText>
+                  </Pressable>
+                  <Like
+                    isActive={item.isActiveLike}
+                    style={{ paddingTop: 0, marginTop: -5, right: 0 }}
+                    onPress={() => alert('like')}
+                  />
+                </View>
+              </CardItem>
+            </Pressable>
+          )}
+        />
+      )}
     </View>
   );
 };
@@ -182,21 +154,29 @@ const MyEventsTab = () => {
 
   return (
     <View style={{ paddingBottom: 210 }}>
-      <FlatList
-        data={cards}
-        renderItem={({ item }) => (
-          <CardItem
-            key={item.id}
-            name={item.name}
-            date={item.date}
-            location={item.location}
-            values={{ name: 'Reviews', value: item.reviews }}
-            demoLinks={item.demoLinks}
-            deleteButton
-            onDelete={() => alert('red')}
-          />
-        )}
-      />
+      {loading ? (
+        <FlatList
+          data={[{ id: 1 }, { id: 2 }]}
+          renderItem={renderSkeletonItem}
+          keyExtractor={(item) => item.id}
+        />
+      ) : (
+        <FlatList
+          data={cards}
+          renderItem={({ item }) => (
+            <CardItem
+              key={item.id}
+              name={item.name}
+              date={item.date}
+              location={item.location}
+              values={{ name: 'Reviews', value: item.reviews }}
+              demoLinks={item.demoLinks}
+              deleteButton
+              onDelete={() => alert('red')}
+            />
+          )}
+        />
+      )}
     </View>
   );
 };
@@ -252,6 +232,24 @@ const EventHistory = () => {
 };
 
 const styles = StyleSheet.create({
+  container: {
+    flexDirection: 'row',
+    marginVertical: 10,
+    justifyContent: 'space-between',
+    backgroundColor: '#BDBDBD',
+  },
+  containerImg: {
+    width: '45%',
+    backgroundColor: '#5B5B5B',
+    height: 102,
+  },
+  content: {
+    width: '40%',
+    height: 20,
+    marginVertical: '1%',
+    backgroundColor: '#5B5B5B',
+  },
+
   viewReviews: {
     fontWeight: '600',
     fontSize: 12.843,

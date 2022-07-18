@@ -10,6 +10,10 @@ import useQuery from '@Hooks/useQuery';
 import Toast from 'react-native-toast-message';
 import { NextButton } from '@Components/NextButton';
 import { SearchBackdrop } from '@Components/Home/SearchBackdrop';
+import { event } from '@/server';
+import dayjs from 'dayjs';
+import edit from '@Assets/edit.svg';
+import { SvgXml } from 'react-native-svg';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
@@ -18,81 +22,41 @@ const EnumEvents = {
 
 const AllEventsTab = () => {
   const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
+  const [cards, setCards] = useState([]);
 
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://cdn.dribbble.com/users/5016432/screenshots/15113262/media/c4e586e02690d5b882506793481eb347.png',
-      ],
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://cdn.dribbble.com/users/5016432/screenshots/15113262/media/c4e586e02690d5b882506793481eb347.png',
-      ],
-    },
-    {
-      id: 3,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://cdn.dribbble.com/users/5016432/screenshots/15113262/media/c4e586e02690d5b882506793481eb347.png',
-      ],
-    },
-    {
-      id: 4,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-      ],
-    },
-    {
-      id: 5,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-      ],
-    },
-    {
-      id: 6,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-      ],
-    },
-    {
-      id: 7,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-      demoLinks: [
-        'https://www.minecraft.net/etc.clientlibs/minecraft/clientlibs/main/resources/img/minecraft-creeper-face.jpg',
-      ],
-    },
-  ]);
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const { data, ok, message } = await useQuery(event.geEvents());
+
+      if (ok) {
+        const newData = data.map((item) => ({
+          id: item.id,
+          name: item.name,
+          date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
+          location: item.address,
+          reviews: '0',
+          isActiveLike: false,
+          //доделать как будет готов бек
+          demoLinks: item.demoLinks.map((item, index) => ({
+            id: index,
+            img: item,
+            link: 'item',
+          })),
+        }));
+        setCards(newData);
+        setLoading(false);
+      } else {
+        Toast.show({
+          type: 'error',
+          text1: message,
+        });
+        setLoading(false);
+        navigation.navigate('TabNavigation');
+      }
+    })();
+  }, []);
 
   return (
     <FlatList
@@ -107,7 +71,7 @@ const AllEventsTab = () => {
             name={item.name}
             date={item.date}
             location={item.location}
-            demoLinks={item?.demoLinks}
+            images={item.demoLinks}
           >
             <View style={{ marginTop: 5 }}>
               <Pressable onPress={() => alert('view reviews')}>
@@ -126,71 +90,43 @@ const AllEventsTab = () => {
 };
 
 const MyEventsTab = () => {
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 3,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 4,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 5,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 6,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 7,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 8,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 9,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-  ]);
+  const navigation = useNavigation();
+  const [loading, setLoading] = useState(false);
+  const [cards, setCards] = useState([]);
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true);
+      const { data, ok, message } = await useQuery(event.geEvents());
+
+      if (ok) {
+        const newData = data.map((item) => ({
+          id: item.id,
+          name: item.name,
+          date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
+          location: item.address,
+          reviews: '0',
+          isActiveLike: false,
+          bonus: '+200$',
+          //доделать как будет готов бек
+          demoLinks: item.demoLinks.map((item, index) => ({
+            id: index,
+            img: item,
+            link: 'item',
+          })),
+        }));
+        setCards(newData);
+        setLoading(false);
+      } else {
+        Toast.show({
+          type: 'error',
+          text1: message,
+        });
+        setLoading(false);
+        navigation.navigate('TabNavigation');
+      }
+    })();
+  }, []);
 
   return (
     <View>
@@ -203,8 +139,23 @@ const MyEventsTab = () => {
             date={item.date}
             location={item.location}
             values={{ name: 'Reviews', value: item.reviews }}
-            deleteButton
-            onDelete={() => alert('red')}
+            images={item.demoLinks}
+            editComponents={
+              <View
+                style={{
+                  justifyContent: 'space-between',
+                  alignItems: 'flex-end',
+                }}
+              >
+                <Pressable
+                  style={{ width: 22, height: 20 }}
+                  onPress={() => false}
+                >
+                  <SvgXml xml={edit} />
+                </Pressable>
+                <AppText>{item.bonus}</AppText>
+              </View>
+            }
           />
         )}
       />
@@ -312,7 +263,7 @@ const Events = () => {
           </AppText>
 
           {activeTab.key === EnumEvents.DiscoverEvents && (
-            <Pressable onPress={() => setShowBackdrop(true)}>
+            <Pressable onPress={() => setShowBackdrop(false)}>
               <AppText
                 style={{
                   fontWeight: '600',

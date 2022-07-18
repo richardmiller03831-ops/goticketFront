@@ -18,7 +18,7 @@ const renderItem = ({ item }) => (
       textInfo={item.textInfo}
       price={item.price}
       event={item.event}
-      img={item.demoLinks}
+      imgs={item.demoLinks}
     />
   </Wrapper>
 );
@@ -44,7 +44,6 @@ export const HomeContainer = () => {
         });
         return;
       }
-      console.log('data[0]', data[0]);
       const mappedData = data.map((item) => {
         return {
           id: item?.id || 'id:',

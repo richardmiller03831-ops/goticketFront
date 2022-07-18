@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
-import crash from '@Assets/crashIMG.png';
+import crash from '@Assets/crash.svg';
 
 const styles = {
   container: {
@@ -52,7 +52,10 @@ export const ContentSlider = ({ images = [crash] }) => {
   const renderImages = images?.length
     ? images
     : [
-        'https://cdn.dribbble.com/users/5016432/screenshots/15113262/media/c4e586e02690d5b882506793481eb347.png',
+        {
+          id: 1,
+          img: images[0],
+        },
       ];
 
   return (
@@ -95,7 +98,7 @@ export const ContentSlider = ({ images = [crash] }) => {
             }}
           >
             <Image
-              source={{ uri: image || crash }}
+              source={{ uri: image.img || crash }}
               style={{ height: '100%', width: '100%' }}
             />
           </Pressable>

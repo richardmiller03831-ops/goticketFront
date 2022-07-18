@@ -1,7 +1,6 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import AppText from '../AppText';
-import crash from '@Assets/crashIMG.png';
 import close from '@Assets/close.svg';
 import { SvgXml } from 'react-native-svg';
 import { ContentSlider } from '@Components/Home/ContentSlider';
@@ -12,25 +11,33 @@ const CardItem = (props) => {
     date = '',
     location = '',
     price = '',
-    img = crash,
-    demoLinks = [],
+    images = [],
     values = {
       name: 0,
       value: '',
     },
     deleteButton = false,
+    editComponents = false,
     onDelete,
     children,
   } = props;
+  const [slides, setSlides] = useState([]);
 
-  const slides = useMemo(() => demoLinks, [demoLinks]);
+  useEffect(() => {
+    if (images.length) {
+      setSlides(images);
+    }
+  }, [images]);
+
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
         <ContentSlider images={slides} />
       </View>
       <View style={styles.info}>
-        <View style={{ width: deleteButton ? '85%' : '100%' }}>
+        <View
+          style={{ width: deleteButton || !!editComponents ? '85%' : '100%' }}
+        >
           <AppText style={styles.boldText}>{name}</AppText>
           <View
             style={{
@@ -61,6 +68,7 @@ const CardItem = (props) => {
             <SvgXml xml={close} />
           </Pressable>
         )}
+        {!!editComponents && editComponents}
       </View>
     </View>
   );

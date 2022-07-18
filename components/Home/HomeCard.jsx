@@ -15,20 +15,23 @@ export const HomeCard = (props) => {
     tickets = '',
     price = '',
     textInfo = '',
-    img = crash,
+    imgs = crash,
     event,
   } = props;
 
-  console.log('img', img);
-
   const navigation = useNavigation();
+
+  const source = imgs.map((img, index) => ({
+    id: index,
+    img,
+  }));
 
   return (
     <View style={styles.container}>
       <View style={styles.containerImg}>
         <View>
           <Like />
-          <ContentSlider images={img} />
+          <ContentSlider images={source} />
         </View>
       </View>
       <View style={styles.info}>
