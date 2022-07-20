@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   Image,
   Pressable,
@@ -19,6 +19,8 @@ import { Calendar } from 'react-native-calendars';
 import getTimeForCalendar from '@Helpers/getTimeForCalendar';
 import { Slider } from '@miblanchard/react-native-slider';
 import dayjs from 'dayjs';
+import {actions} from "@/actions";
+import {store, useSnapshot} from "@/globalState";
 
 const DEFAULT_VALUE = 100;
 const borderWidth = 2;
@@ -181,7 +183,7 @@ const DateBlock = () => {
 };
 
 //Type of event
-const TicketsOfEvent = () => {
+const TicketsOfEvent = ({ value, onChange }) => {
   const [checkBoxes, setCheckBoxes] = useState([
     {
       id: 1,
@@ -243,7 +245,7 @@ const TicketsOfEvent = () => {
       value: 'Exhibition',
       active: false,
     },
-  ]);
+  ].map(item => value.includes(item.value) ? {...item, active: true} : item));
 
   const onlyInStock = (id) => {
     setCheckBoxes((prev) =>
@@ -252,6 +254,12 @@ const TicketsOfEvent = () => {
       )
     );
   };
+
+  useEffect(() => {
+    if (onChange) {
+    onChange(checkBoxes.filter(item => item.active).map(item => item.value).join(', '))
+    }
+  }, [checkBoxes]);
 
   return (
     <View style={{ flexDirection: 'row', paddingTop: 18, flexWrap: 'wrap' }}>
@@ -272,7 +280,7 @@ const TicketsOfEvent = () => {
 };
 
 // Place
-const PlaceSlider = () => {
+const PlaceSlider = ({ value, onChange }) => {
   return (
     <View>
       <AppText style={styles.placeText}>
@@ -288,6 +296,8 @@ const PlaceSlider = () => {
           minimumValue={100}
           step={2}
           thumbTintColor='#1a9274'
+          value={[value]}
+          onSlidingComplete={(date) => onChange(date[0])}
         />
       </SliderContainer>
     </View>
@@ -295,11 +305,10 @@ const PlaceSlider = () => {
 };
 
 //Tickets
-const TicketsBlock = () => {
-  const [isOnlyInStock, setOnlyInStock] = useState(false);
+const TicketsBlock = ({ value, onChange }) => {
 
   const onlyInStock = () => {
-    setOnlyInStock((prev) => !prev);
+      onChange(!value);
   };
 
   return (
@@ -308,7 +317,7 @@ const TicketsBlock = () => {
         <CheckBox
           checkedCheckBoxColor='#4F4F4F'
           onClick={onlyInStock}
-          isChecked={isOnlyInStock}
+          isChecked={value}
         />
         <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
           only in stock
@@ -320,9 +329,20 @@ const TicketsBlock = () => {
 
 export const HomeFilters = () => {
   const navigation = useNavigation();
+  const { filters: currFilters } = useSnapshot(store);
+  const [filters, setFilters] = useState(currFilters || {
+    place: 100,
+    eventType: '',
+    onlyInStock: false,
+  });
+
+  const changeFiltersValue = (newValue) => {
+    setFilters(prev => ({...prev, ...newValue}))
+  }
 
   const addFilters = () => {
-    alert('addFilters');
+      actions.setFiltersForHome(filters);
+      navigation.navigate('Home')
   };
   return (
     <SafeAreaView>
@@ -351,13 +371,13 @@ export const HomeFilters = () => {
             <DateBlock />
           </Block>
           <Block title='Place'>
-            <PlaceSlider />
+            <PlaceSlider value={filters.place} onChange={(value) => changeFiltersValue({place: value})} />
           </Block>
           <Block title='Type of event'>
-            <TicketsOfEvent />
+            <TicketsOfEvent value={filters.eventType} onChange={(value) => changeFiltersValue({ eventType: value })} />
           </Block>
           <Block title='Tickets'>
-            <TicketsBlock />
+            <TicketsBlock value={filters.onlyInStock} onChange={(value) => changeFiltersValue({ onlyInStock: value })} />
           </Block>
           <NextButton onPress={addFilters}>Add filter</NextButton>
         </Wrapper>

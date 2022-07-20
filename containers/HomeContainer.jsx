@@ -7,6 +7,8 @@ import { event } from '@/server';
 import Toast from 'react-native-toast-message';
 import GlobalLoader from '@/components/GlobalLoader';
 import dayjs from 'dayjs';
+import {store, useSnapshot} from "@/globalState";
+import objectToQuery from "@Helpers/objectToQuery";
 
 const renderItem = ({ item }) => (
   <Wrapper key={item.id} style={{ marginTop: 0 }}>
@@ -30,37 +32,54 @@ const renderSkeletonItem = ({ item }) => (
 );
 
 export const HomeContainer = () => {
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const { filters, userCurrentLocation } = useSnapshot(store);
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    (async () => {
-      setLoading(true);
-      const { data, message, ok } = await useQuery(event.getList());
-      if (!ok) {
-        Toast.show({
-          type: 'error',
-          text1: message,
-        });
-        return;
-      }
-      const mappedData = data.map((item) => {
-        return {
-          id: item?.id || 'id:',
-          name: item?.name || 'name',
-          date: dayjs(item?.endDate).format('MMM D YYYY, HH:mm'),
-          location: item?.address,
-          tickets: item?.bank,
-          textInfo: item?.shortDescription,
-          price: '12 $',
-          event: item,
-          demoLinks: item?.demoLinks || [],
-        };
-      });
-      setData(mappedData);
-      setLoading(false);
-    })();
-  }, []);
+    // TODO: remove this const
+    const ACTIVE_PLACE = false;
+
+    useEffect(() => {
+        (async () => {
+            setLoading(true);
+            const params = filters ? objectToQuery({
+                onlyInStock: filters.onlyInStock,
+                eventType: filters.eventType,
+                ...(userCurrentLocation && ACTIVE_PLACE ? {
+                    placeNearInMeters: filters.place,
+                    userLocation: userCurrentLocation
+                } : {})
+            }) : '';
+            const {
+                data,
+                message,
+                ok
+            } = await useQuery(event.getList(params));
+            if (!ok) {
+                Toast.show({
+                    type: 'error',
+                    text1: message,
+                });
+                return;
+            }
+            console.log('data[0]', data[0]);
+            const mappedData = data.map((item) => {
+                return {
+                    id: item?.id || 'id:',
+                    name: item?.name || 'name',
+                    date: dayjs(item?.endDate).format('MMM D YYYY, HH:mm'),
+                    location: item?.address,
+                    tickets: item?.bank,
+                    textInfo: item?.shortDescription,
+                    price: '12 $',
+                    event: item,
+                    demoLinks: item?.demoLinks || [],
+                };
+            });
+            setData(mappedData);
+            setLoading(false);
+        })();
+    }, [filters]);
 
   return (
     <View style={{ marginTop: 78 }}>

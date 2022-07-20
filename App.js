@@ -72,7 +72,8 @@ const App = () => {
       }
 
       let location = await Location.getCurrentPositionAsync({});
-      console.log('location', location);
+      const locationFormatted = location.coords.latitude + ', ' + location.coords.longitude;
+      actions.setUserLocation(locationFormatted);
     })();
   }, []);
 
