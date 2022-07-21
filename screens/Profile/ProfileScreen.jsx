@@ -25,8 +25,8 @@ const ProfileScreen = ({ user, logOut }) => {
         <View style={styles.container}>
           <View style={styles.containerHeading}>
             <Avatar
-              name={`${user.name} ${user.surname}`}
-              img={user.avatar || userIMG}
+              name={`${user?.name} ${user?.surname}`}
+              img={user?.avatar || userIMG}
             />
             <View style={styles.infoWrap}>
               <View style={styles.infoContent}>

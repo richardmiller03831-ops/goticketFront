@@ -233,7 +233,7 @@ const Events = () => {
         return;
       }
       case EnumEvents.CreateEvents: {
-        return;
+        navigation.navigate('CreateEvent');
       }
       default:
         return;

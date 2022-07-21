@@ -48,6 +48,7 @@ import { setToken } from '@/token';
 import { actions } from './actions';
 import GuestList from '@Screens/Event/GuestList';
 import EventInfo from '@Screens/Events/EventInfo';
+import CreateEvent from '@Screens/Event/CreateEvent';
 
 const Stack = createNativeStackNavigator();
 
@@ -72,7 +73,8 @@ const App = () => {
       }
 
       let location = await Location.getCurrentPositionAsync({});
-      const locationFormatted = location.coords.latitude + ', ' + location.coords.longitude;
+      const locationFormatted =
+        location.coords.latitude + ', ' + location.coords.longitude;
       actions.setUserLocation(locationFormatted);
     })();
   }, []);
@@ -131,6 +133,10 @@ const App = () => {
             <Stack.Screen name='BuyTickets3' component={BuyTickets3} />
             <Stack.Screen name='SuccessBuy' component={SuccessBuy} />
             <Stack.Screen name='SuccessBook' component={SuccessBook} />
+
+            <Stack.Group>
+              <Stack.Screen name='CreateEvent' component={CreateEvent} />
+            </Stack.Group>
 
             <Stack.Group>
               <Stack.Screen
