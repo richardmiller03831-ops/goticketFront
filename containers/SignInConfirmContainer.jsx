@@ -5,7 +5,7 @@ import Toast from 'react-native-toast-message';
 
 import useQuery from '@Hooks/useQuery';
 import SignInConfirmScreen from '@Screens/SignInConfirmScreen';
-import { auth } from '../server';
+import { auth } from '@/server';
 import { actions } from '@/actions';
 
 const SignInConfirmContainer = ({ route }) => {

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Image,
   Pressable,
@@ -19,8 +19,8 @@ import { Calendar } from 'react-native-calendars';
 import getTimeForCalendar from '@Helpers/getTimeForCalendar';
 import { Slider } from '@miblanchard/react-native-slider';
 import dayjs from 'dayjs';
-import {actions} from "@/actions";
-import {store, useSnapshot} from "@/globalState";
+import { actions } from '@/actions';
+import { store, useSnapshot } from '@/globalState';
 
 const DEFAULT_VALUE = 100;
 const borderWidth = 2;
@@ -184,68 +184,72 @@ const DateBlock = () => {
 
 //Type of event
 const TicketsOfEvent = ({ value, onChange }) => {
-  const [checkBoxes, setCheckBoxes] = useState([
-    {
-      id: 1,
-      value: 'Music',
-      active: false,
-    },
-    {
-      id: 2,
-      value: 'Concert',
-      active: false,
-    },
-    {
-      id: 3,
-      value: 'Dance',
-      active: false,
-    },
-    {
-      id: 4,
-      value: 'Education',
-      active: false,
-    },
-    {
-      id: 5,
-      value: 'Conference',
-      active: false,
-    },
-    {
-      id: 6,
-      value: 'Workshop',
-      active: false,
-    },
-    {
-      id: 7,
-      value: 'Festival',
-      active: false,
-    },
-    {
-      id: 8,
-      value: 'DJ-set',
-      active: false,
-    },
-    {
-      id: 9,
-      value: 'Аrt',
-      active: false,
-    },
-    {
-      id: 10,
-      value: 'Theater',
-      active: false,
-    },
-    {
-      id: 11,
-      value: 'Cinema',
-      active: false,
-    },
-    {
-      id: 12,
-      value: 'Exhibition',
-      active: false,
-    },
-  ].map(item => value.includes(item.value) ? {...item, active: true} : item));
+  const [checkBoxes, setCheckBoxes] = useState(
+    [
+      {
+        id: 1,
+        value: 'Music',
+        active: false,
+      },
+      {
+        id: 2,
+        value: 'Concert',
+        active: false,
+      },
+      {
+        id: 3,
+        value: 'Dance',
+        active: false,
+      },
+      {
+        id: 4,
+        value: 'Education',
+        active: false,
+      },
+      {
+        id: 5,
+        value: 'Conference',
+        active: false,
+      },
+      {
+        id: 6,
+        value: 'Workshop',
+        active: false,
+      },
+      {
+        id: 7,
+        value: 'Festival',
+        active: false,
+      },
+      {
+        id: 8,
+        value: 'DJ-set',
+        active: false,
+      },
+      {
+        id: 9,
+        value: 'Аrt',
+        active: false,
+      },
+      {
+        id: 10,
+        value: 'Theater',
+        active: false,
+      },
+      {
+        id: 11,
+        value: 'Cinema',
+        active: false,
+      },
+      {
+        id: 12,
+        value: 'Exhibition',
+        active: false,
+      },
+    ].map((item) =>
+      value.includes(item.value) ? { ...item, active: true } : item
+    )
+  );
 
   const onlyInStock = (id) => {
     setCheckBoxes((prev) =>
@@ -257,7 +261,12 @@ const TicketsOfEvent = ({ value, onChange }) => {
 
   useEffect(() => {
     if (onChange) {
-    onChange(checkBoxes.filter(item => item.active).map(item => item.value).join(', '))
+      onChange(
+        checkBoxes
+          .filter((item) => item.active)
+          .map((item) => item.value)
+          .join(', ')
+      );
     }
   }, [checkBoxes]);
 
@@ -306,9 +315,8 @@ const PlaceSlider = ({ value, onChange }) => {
 
 //Tickets
 const TicketsBlock = ({ value, onChange }) => {
-
   const onlyInStock = () => {
-      onChange(!value);
+    onChange(!value);
   };
 
   return (
@@ -330,19 +338,21 @@ const TicketsBlock = ({ value, onChange }) => {
 export const HomeFilters = () => {
   const navigation = useNavigation();
   const { filters: currFilters } = useSnapshot(store);
-  const [filters, setFilters] = useState(currFilters || {
-    place: 100,
-    eventType: '',
-    onlyInStock: false,
-  });
+  const [filters, setFilters] = useState(
+    currFilters || {
+      place: 100,
+      eventType: '',
+      onlyInStock: false,
+    }
+  );
 
   const changeFiltersValue = (newValue) => {
-    setFilters(prev => ({...prev, ...newValue}))
-  }
+    setFilters((prev) => ({ ...prev, ...newValue }));
+  };
 
   const addFilters = () => {
-      actions.setFiltersForHome(filters);
-      navigation.navigate('Home')
+    actions.setFiltersForHome(filters);
+    navigation.navigate('Home');
   };
   return (
     <SafeAreaView>
@@ -371,13 +381,22 @@ export const HomeFilters = () => {
             <DateBlock />
           </Block>
           <Block title='Place'>
-            <PlaceSlider value={filters.place} onChange={(value) => changeFiltersValue({place: value})} />
+            <PlaceSlider
+              value={filters.place}
+              onChange={(value) => changeFiltersValue({ place: value })}
+            />
           </Block>
           <Block title='Type of event'>
-            <TicketsOfEvent value={filters.eventType} onChange={(value) => changeFiltersValue({ eventType: value })} />
+            <TicketsOfEvent
+              value={filters.eventType}
+              onChange={(value) => changeFiltersValue({ eventType: value })}
+            />
           </Block>
           <Block title='Tickets'>
-            <TicketsBlock value={filters.onlyInStock} onChange={(value) => changeFiltersValue({ onlyInStock: value })} />
+            <TicketsBlock
+              value={filters.onlyInStock}
+              onChange={(value) => changeFiltersValue({ onlyInStock: value })}
+            />
           </Block>
           <NextButton onPress={addFilters}>Add filter</NextButton>
         </Wrapper>
