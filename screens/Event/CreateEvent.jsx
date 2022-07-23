@@ -1,6 +1,4 @@
-import { AppHeader } from '@/components/AppHeader';
-import AppInput from '@/components/AppInput';
-import AppPicker from '@/components/AppPicker';
+import { AppInput } from '@/components/NewAppInput';
 import AppText from '@/components/AppText';
 import { Wrapper } from '@/components/Wrapper';
 import { useMemo, useState } from 'react';
@@ -8,12 +6,12 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
 import plusIcon from '@/assets/plusIcon.svg';
 import orangeLocationIcon from '@/assets/orangeLocationIcon.svg';
-import { SwitchButton } from '@Components/SwitchButton';
+import { SwitchButton } from '@Components/NewSwitchButton';
 
 import { BlackButton } from '@/components/AppButtons/Black';
 import CheckBox from 'react-native-check-box';
 import { HeaderNavigate } from '@/components/Profile/HeaderNavigate';
-import { AppIconInput } from '@/components/AppIconInput';
+import { AppIconInput } from '@/components/NewAppIconInput';
 import { SvgXml } from 'react-native-svg';
 
 const AddButton = ({ text }) => (
@@ -71,10 +69,10 @@ const CreateEvent = () => {
   const [lastPrice, setLastPrice] = useState('');
   const [ticketsQuantity, setTicketsQuantity] = useState('');
 
-  const [selectedBankAccount, setSelectedBankAccount] = useState({
-    label: '131231232',
-    value: '131231232',
-  });
+  // const [selectedBankAccount, setSelectedBankAccount] = useState({
+  //   label: '131231232',
+  //   value: '131231232',
+  // });
 
   const typeOfEvent = useMemo(() => [
     {
@@ -187,12 +185,12 @@ const CreateEvent = () => {
         </AppText>
       </HeaderNavigate>
       <ScrollView>
-        <Wrapper style={{ marginTop: 0, paddingBottom: 86 }}>
+        <Wrapper style={{ marginTop: 0, paddingBottom: 100 }}>
           <View style={{ marginBottom: 32 }}>
             <AppText weight={500} size={20} style={{ marginBottom: 18 }}>
               General info
             </AppText>
-            <AppInput label='Name  *' onChangeText={setName} value={name} />
+            <AppInput label='Name*' onChangeText={setName} value={name} />
             <View
               style={{
                 display: 'flex',
@@ -201,16 +199,18 @@ const CreateEvent = () => {
               }}
             >
               <AppInput
+                styleInput={{ marginVertical: 8 }}
                 label='Start*'
                 onChangeText={setStartDate}
                 value={startDate}
-                styleWrap={{ width: '49%' }}
+                styleWrap={{ width: '50%' }}
               />
               <AppInput
+                styleInput={{ marginVertical: 8 }}
                 label='End*'
                 onChangeText={setEndDate}
                 value={endDate}
-                styleWrap={{ width: '49%' }}
+                styleWrap={{ width: '50%' }}
               />
             </View>
             <AppIconInput
@@ -221,10 +221,15 @@ const CreateEvent = () => {
               icon={orangeLocationIcon}
             />
             <AppInput
+              styleInput={{
+                marginVertical: 8,
+                height: 150,
+                paddingVertical: 24,
+              }}
+              textAlignVertical='top'
               label='Description'
               onChangeText={setDescription}
               value={description}
-              styleInput={{ height: 150 }}
             />
             <AppInput label='Min age' onChangeText={setMinAge} value={minAge} />
           </View>
@@ -250,8 +255,9 @@ const CreateEvent = () => {
               {typeOfEvent.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
-                    checkedCheckBoxColor='#4F4F4F'
-                    onClick={() => onlyInStock(item.id)}
+                    checkBoxColor='#FFDBAA'
+                    checkedCheckBoxColor='#FF9100'
+                    onClick={() => alert(item.value)}
                     isChecked={item.active}
                   />
                   <AppText
@@ -284,11 +290,13 @@ const CreateEvent = () => {
               Tickets
             </AppText>
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Type of tickets'
               onChangeText={setTypeOfTickets}
               value={typeOfTickets}
             />
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Name of type'
               onChangeText={setNameOfType}
               value={nameOfType}
@@ -296,21 +304,25 @@ const CreateEvent = () => {
           </View>
           <View style={{ marginBottom: 25 }}>
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Price Early Bird'
               onChangeText={setEarlyPrice}
               value={earlyPrice}
             />
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Regular price'
               onChangeText={setRegularPrice}
               value={regularPrice}
             />
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Price Last Chance'
               onChangeText={setLastPrice}
               value={lastPrice}
             />
             <AppInput
+              styleInput={{ marginVertical: 8 }}
               label='Quantity of tickets'
               onChangeText={setTicketsQuantity}
               value={ticketsQuantity}
@@ -332,8 +344,9 @@ const CreateEvent = () => {
               {requiredOptions.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
-                    checkedCheckBoxColor='#4F4F4F'
-                    onClick={() => onlyInStock(item.id)}
+                    checkBoxColor='#FFDBAA'
+                    checkedCheckBoxColor='#FF9100'
+                    onClick={() => alert(item.value)}
                     isChecked={item.active}
                   />
                   <AppText
