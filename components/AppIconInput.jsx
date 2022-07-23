@@ -2,16 +2,21 @@ import React from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
+const InputIcon = ({ icon }) => (
+  <View style={styles.searchIcon}>{!!icon && <SvgXml xml={icon} />}</View>
+);
+
 export const AppIconInput = ({
   onChangeText,
   value,
   placeholder,
   icon,
   style = {},
+  iconPosition = 'left',
 }) => (
   <View style={style}>
-    <View style={styles.searchSection}>
-      <View style={styles.searchIcon}>{!!icon && <SvgXml xml={icon} />}</View>
+    <View style={styles.inputWrapper}>
+      {iconPosition === 'left' && <InputIcon icon={icon} />}
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -19,12 +24,13 @@ export const AppIconInput = ({
         placeholder={placeholder}
         underlineColorAndroid='transparent'
       />
+      {iconPosition === 'right' && <InputIcon icon={icon} />}
     </View>
   </View>
 );
 
 const styles = StyleSheet.create({
-  searchSection: {
+  inputWrapper: {
     display: 'flex',
     flexDirection: 'row',
     justifyContent: 'center',
@@ -39,7 +45,6 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 10,
     paddingBottom: 8,
-    paddingLeft: 0,
     backgroundColor: '#F5F5F5',
   },
 });

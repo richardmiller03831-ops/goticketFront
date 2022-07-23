@@ -6,9 +6,12 @@ import { Wrapper } from '@/components/Wrapper';
 import { useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
+import tabNavigationStarOn from '@/assets/tabNavigationStarOn.svg';
 
 import { BlackButton } from '@/components/AppButtons/Black';
 import CheckBox from 'react-native-check-box';
+import { HeaderNavigate } from '@/components/Profile/HeaderNavigate';
+import { AppIconInput } from '@/components/AppIconInput';
 
 const CreateEvent = () => {
   const [name, setName] = useState('');
@@ -101,32 +104,48 @@ const CreateEvent = () => {
 
   return (
     <View>
-      <AppHeader>
-        <AppText weight={700}>Create events</AppText>
-      </AppHeader>
+      <HeaderNavigate arrowBack style={styles.headerNavigate}>
+        <AppText
+          style={{ marginRight: 'auto', marginLeft: 'auto' }}
+          weight={700}
+          size={16}
+        >
+          Create event
+        </AppText>
+      </HeaderNavigate>
       <ScrollView>
         <Wrapper style={{ marginTop: 0, paddingBottom: 86 }}>
           <View style={{ marginBottom: 52 }}>
-            <AppText weight={500} style={{ marginBottom: 18 }}>
+            <AppText weight={500} size={20} style={{ marginBottom: 18 }}>
               General info
             </AppText>
-            <AppInput label='Name*' onChangeText={setName} value={name} />
-            <View style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <AppInput label='Name  *' onChangeText={setName} value={name} />
+            <View
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                flexDirection: 'row',
+              }}
+            >
               <AppInput
                 label='Start*'
                 onChangeText={setStartDate}
                 value={startDate}
+                styleWrap={{ width: '49%' }}
               />
               <AppInput
                 label='End*'
                 onChangeText={setEndDate}
                 value={endDate}
+                styleWrap={{ width: '49%' }}
               />
             </View>
-            <AppInput
-              label='Address'
+            <AppIconInput
+              placeholder='Address'
               onChangeText={setAddress}
               value={address}
+              iconPosition='right'
+              icon={tabNavigationStarOn}
             />
             <AppPicker
               label='Bank account'
@@ -138,6 +157,7 @@ const CreateEvent = () => {
               label='Description'
               onChangeText={setDescription}
               value={description}
+              styleInput={{ height: 150 }}
             />
             <AppInput label='Min age' onChangeText={setMinAge} value={minAge} />
           </View>
@@ -268,6 +288,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 22,
     marginRight: 30,
+  },
+  headerNavigate: {
+    width: '100%',
+    height: 100,
+    alignItems: 'flex-end',
+    paddingHorizontal: 25,
+    paddingBottom: 25,
+    zIndex: 2,
+    backgroundColor: 'white',
   },
 });
 
