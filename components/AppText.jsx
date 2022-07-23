@@ -2,7 +2,7 @@ import React from 'react';
 import { useMemo } from 'react';
 import { Text } from 'react-native';
 
-const AppText = ({ weight, children, style, size }) => {
+const AppText = ({ weight, children, style = {}, size }) => {
   const fontFamily = {
     400: 'Roboto_400Regular',
     500: 'Roboto_500Medium',
@@ -11,7 +11,7 @@ const AppText = ({ weight, children, style, size }) => {
 
   const componentStyle = useMemo(
     () => ({
-      fontFamily: fontFamily[weight || 400],
+      fontFamily: fontFamily[fontFamily[weight] ? weight : 400],
     }),
     [weight]
   );
@@ -23,6 +23,8 @@ const AppText = ({ weight, children, style, size }) => {
         : [componentStyle, style],
     [size, style, weight]
   );
+
+  console.log('styleArr', styleArr);
 
   return <Text style={styleArr}>{children}</Text>;
 };
