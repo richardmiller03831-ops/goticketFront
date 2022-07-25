@@ -3,23 +3,29 @@ import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import AppText from '@Components/AppText';
 
 const Selector = ({
+    styleContainer,
+    styleItem,
+    styleButton,
+    styleButtonText,
+    styleActiveButton,
+    styleActiveButtonText,
   selectors,
   selectValue,
   onChange,
   getLabel = (value) => value,
 }) => {
   return (
-    <View style={style.selector}>
+    <View style={[style.selector, styleContainer]}>
       {selectors.map((selector) => {
         const isActive = selector === selectValue;
         return (
-          <View key={getLabel(selector)} style={style.item}>
+          <View key={getLabel(selector)} style={[style.item && styleItem]}>
             <TouchableOpacity
-              style={[style.button, isActive && style.activeButton]}
+              style={[style.button, styleButton, ...(isActive ? [style.activeButton, styleActiveButton] : [])]}
               onPress={() => onChange(selector)}
             >
               <AppText
-                style={[style.buttonText, isActive && style.activeButtonText]}
+                style={[style.buttonText, ...(isActive ? [style.activeButtonText, styleActiveButtonText] : []), styleButtonText]}
                 size={12}
                 weight={400}
               >

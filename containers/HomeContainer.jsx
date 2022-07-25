@@ -5,7 +5,6 @@ import { Wrapper } from '@Components/Wrapper';
 import useQuery from '@/hooks/useQuery';
 import { event } from '@/server';
 import Toast from 'react-native-toast-message';
-import GlobalLoader from '@/components/GlobalLoader';
 import dayjs from 'dayjs';
 import {store, useSnapshot} from "@/globalState";
 import objectToQuery from "@Helpers/objectToQuery";
@@ -45,10 +44,12 @@ export const HomeContainer = () => {
             const params = filters ? objectToQuery({
                 onlyInStock: filters.onlyInStock,
                 eventType: filters.eventType,
+                dateType: filters.dateType,
+                date: filters.date,
                 ...(userCurrentLocation && ACTIVE_PLACE ? {
                     placeNearInMeters: filters.place,
                     userLocation: userCurrentLocation
-                } : {})
+                } : {}),
             }) : '';
             const {
                 data,
