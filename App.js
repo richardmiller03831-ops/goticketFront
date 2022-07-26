@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import NetInfo from '@react-native-community/netinfo';
 import { useEffect, useState } from 'react';
@@ -49,6 +49,7 @@ import { actions } from './actions';
 import GuestList from '@Screens/Event/GuestList';
 import EventInfo from '@Screens/Events/EventInfo';
 import CreateEvent from '@Screens/Event/CreateEvent';
+import { ThemeOptions } from '@/themeOptions';
 
 const Stack = createNativeStackNavigator();
 
@@ -103,9 +104,6 @@ const App = () => {
     };
   }, []);
 
-  const theme = DefaultTheme;
-  theme.colors.background = '#ffffff';
-
   if (connected === null || !fontsLoaded || authorized === null) {
     return <GlobalLoader />;
   }
@@ -117,7 +115,7 @@ const App = () => {
   return (
     <ErrorBoundary FallbackComponent={ErrorBoundaryContent}>
       <SafeAreaProvider>
-        <NavigationContainer theme={theme}>
+        <NavigationContainer theme={ThemeOptions}>
           <Stack.Navigator
             screenOptions={{
               headerShown: false,

@@ -24,8 +24,6 @@ const AppText = ({ weight, children, style = {}, size }) => {
     [size, style, weight]
   );
 
-  console.log('styleArr', styleArr);
-
   return <Text style={styleArr}>{children}</Text>;
 };
 
