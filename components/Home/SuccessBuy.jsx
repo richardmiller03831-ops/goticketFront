@@ -16,7 +16,6 @@ import CheckBox from 'react-native-check-box';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import AppInput from '../AppInput';
 import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
-import { SvgXml } from 'react-native-svg';
 import { event } from '@/server';
 import GlobalLoader from '../GlobalLoader';
 import Toast from 'react-native-toast-message';

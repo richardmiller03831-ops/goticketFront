@@ -12,48 +12,56 @@ import {
   HeaderNavigateSkeleton,
 } from '@Components/Profile/HeaderNavigate';
 import userIMG from '@Assets/User.png';
+import { useNavigation, useTheme } from '@react-navigation/native';
 
 const ProfileScreen = ({ user, logOut }) => {
+  const navigation = useNavigation();
+  const theme = useTheme();
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
         <HeaderNavigate
-          style={{ paddingHorizontal: 25 }}
+          style={{
+            backgroundColor: theme.colors.primary,
+            paddingHorizontal: 25,
+          }}
           notifications
           onNotifications={() => navigation.navigate('NotificationsScene')}
         />
-        <View style={styles.container}>
-          <View style={styles.containerHeading}>
-            <Avatar
-              name={`${user?.name} ${user?.surname}`}
-              img={user?.avatar || userIMG}
-            />
-            <View style={styles.infoWrap}>
-              <View style={styles.infoContent}>
-                <Text style={styles.infoCount}>45</Text>
-                <Text style={styles.infoName}>Events</Text>
-              </View>
-              <View
-                style={[
-                  styles.infoContent,
-                  {
-                    borderLeftWidth: 1,
-                    borderRightWidth: 1,
-                    borderColor: '#C4C4C4',
-                  },
-                ]}
-              >
-                <Text style={styles.infoCount}>214</Text>
-                <Text style={styles.infoName}>Tickets</Text>
-              </View>
-              <View style={styles.infoContent}>
-                <Text style={styles.infoCount}>0</Text>
-                <Text style={styles.infoName}>Following</Text>
+        <View style={styles(theme).wrapper}>
+          <View style={styles(theme).container}>
+            <View style={styles(theme).containerHeading}>
+              <Avatar
+                name={`${user?.name} ${user?.surname}`}
+                img={user?.avatar || userIMG}
+              />
+              <View style={styles(theme).infoWrap}>
+                <View style={styles(theme).infoContent}>
+                  <Text style={styles(theme).infoCount}>45</Text>
+                  <Text style={styles(theme).infoName}>Events</Text>
+                </View>
+                <View
+                  style={[
+                    styles(theme).infoContent,
+                    {
+                      borderLeftWidth: 1,
+                      borderRightWidth: 1,
+                      borderColor: '#C4C4C4',
+                    },
+                  ]}
+                >
+                  <Text style={styles(theme).infoCount}>214</Text>
+                  <Text style={styles(theme).infoName}>Tickets</Text>
+                </View>
+                <View style={styles(theme).infoContent}>
+                  <Text style={styles(theme).infoCount}>0</Text>
+                  <Text style={styles(theme).infoName}>Following</Text>
+                </View>
               </View>
             </View>
+            <ParamsContainer />
+            <LogOut onPress={logOut} />
           </View>
-          <ParamsContainer />
-          <LogOut onPress={logOut} />
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -103,50 +111,57 @@ export const ProfileScreenSkeleton = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    paddingLeft: 25,
-    paddingRight: 25,
-    marginTop: -44,
-  },
-  containerHeading: {
-    display: 'flex',
-    alignItems: 'center',
-  },
+const styles = (theme) =>
+  StyleSheet.create({
+    wrapper: {
+      borderTopLeftRadius: 40,
+      borderTopRightRadius: 40,
+      paddingLeft: 25,
+      paddingRight: 25,
+      marginTop: -40,
+      backgroundColor: theme.background,
+    },
+    container: {
+      marginTop: -40,
+    },
+    containerHeading: {
+      display: 'flex',
+      alignItems: 'center',
+    },
 
-  infoWrap: {
-    flexDirection: 'row',
-    marginTop: 21,
-    width: '100%',
-  },
-  infoContent: {
-    width: '33.3%',
-  },
-  infoName: {
-    textAlign: 'center',
-    color: '#C4C4C4',
-    fontWeight: '500',
-    fontSize: 12,
-    lineHeight: 19,
-  },
-  infoCount: {
-    fontWeight: '500',
-    textAlign: 'center',
-    fontSize: 16,
-    lineHeight: 19,
-    color: '#5B5B5B',
-  },
-  infoCountSkeleton: {
-    backgroundColor: '#BDBDBD',
-    width: '50%',
-    alignSelf: 'center',
-    marginBottom: 2,
-  },
-  infoNameSkeleton: {
-    backgroundColor: '#BDBDBD',
-    width: '60%',
-    alignSelf: 'center',
-  },
-});
+    infoWrap: {
+      flexDirection: 'row',
+      marginTop: 21,
+      width: '100%',
+    },
+    infoContent: {
+      width: '33.3%',
+    },
+    infoName: {
+      textAlign: 'center',
+      color: theme.colors.text,
+      fontWeight: '400',
+      fontSize: 12,
+      lineHeight: 19,
+    },
+    infoCount: {
+      fontWeight: '700',
+      textAlign: 'center',
+      fontSize: 16,
+      lineHeight: 19,
+      color: theme.colors.text,
+    },
+    infoCountSkeleton: {
+      backgroundColor: '#BDBDBD',
+      width: '50%',
+      alignSelf: 'center',
+      marginBottom: 2,
+    },
+    infoNameSkeleton: {
+      backgroundColor: '#BDBDBD',
+      width: '60%',
+      alignSelf: 'center',
+    },
+  });
 
 export default ProfileScreen;

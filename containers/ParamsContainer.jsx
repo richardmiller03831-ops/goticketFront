@@ -1,13 +1,14 @@
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import AppText from '@Components/AppText';
 import { Params, ParamsSkeleton } from '@Components/Profile/Params';
 import { SwitchButton } from '@Components/SwitchButton';
+import { Wrapper } from '@Components/Wrapper';
 
 export const ParamsContainer = () => {
   const navigation = useNavigation();
-
+  const theme = useTheme();
   const onBankAccounts = () => {
     alert('Bank accounts');
     // navigation.navigate("AddBankAccount");
@@ -52,76 +53,105 @@ export const ParamsContainer = () => {
 
   return (
     <View>
-      <AppText weight={700} style={styles.paramsTitle}>
-        Profile
-      </AppText>
-      <Params text={'Bank accounts'} isArrow onPress={onBankAccounts} />
-      <Params
-        text={'Following organizers'}
-        onPress={onFollowingOrganizers}
-        contentWithRights={'45'}
-      />
-      <Params text={'Event history'} onPress={onEventHistory} isArrow />
-      <Params
-        text={'Selected Events'}
-        onPress={onSelectedEvents}
-        contentWithRights={'16'}
-      />
+      <View style={styles(theme).wrapper}>
+        <AppText style={styles(theme).paramsTitle}>Profile</AppText>
+        <Params text={'Wallet'} isArrow onPress={onBankAccounts} />
+        <Params
+          text={'Following organizers'}
+          onPress={onFollowingOrganizers}
+          contentWithRights={'45'}
+          isArrow
+        />
+        <Params
+          text={'Event history'}
+          onPress={onEventHistory}
+          contentWithRights={'0'}
+          isArrow
+        />
+        <Params text={'Event statictics'} onPress={() => false} isArrow />
+        <Params
+          text={'Selected Events'}
+          onPress={onSelectedEvents}
+          contentWithRights={'16'}
+          isArrow
+        />
+      </View>
+      <View style={styles(theme).wrapper}>
+        <Text style={styles(theme).paramsTitle}>Settings</Text>
+        <Params
+          text={'Primary city'}
+          onPress={onPrimaryCity}
+          contentWithRights={'Kharkiv'}
+          isArrow
+        />
+        <Params
+          text={'Edit personal info'}
+          onPress={onEditPersonalInfo}
+          isArrow
+        />
+        <Params
+          text={'Language'}
+          onPress={onLanguage}
+          contentWithRights={'English'}
+          isArrow
+        />
+        <Params
+          text={'Manage notifications'}
+          onPress={() => false}
+          contentWithRights={<SwitchButton />}
+        />
+      </View>
 
-      <Text style={[styles.paramsTitle, { marginTop: 19 }]}>Settings</Text>
-      <Params
-        text={'Primary city'}
-        onPress={onPrimaryCity}
-        contentWithRights={'Kharkiv'}
-      />
-      <Params
-        text={'Edit personal info'}
-        onPress={onEditPersonalInfo}
-        isArrow
-      />
-      <Params
-        text={'Language'}
-        onPress={onLanguage}
-        contentWithRights={'English'}
-      />
-      <Params
-        text={'Manage notifications'}
-        onPress={() => false}
-        contentWithRights={<SwitchButton />}
-      />
-      <Text style={styles.paramsTitle}>Support</Text>
-      <Params text={'Support'} onPress={onSupport} isArrow />
-      <Params text={'About app'} onPress={onAboutApp} isArrow />
+      <View style={styles(theme).wrapper}>
+        <Text style={styles(theme).paramsTitle}>Support</Text>
+        <Params text={'Support'} onPress={onSupport} isArrow />
+        <Params text={'About app'} onPress={onAboutApp} isArrow />
+      </View>
     </View>
   );
 };
 
 export const ParamsContainerSkeleton = () => {
+  const theme = useTheme();
+
   return (
     <View>
-      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <Text
+        style={[styles(theme).paramsTitle, styles(theme).paramsTitleSkeleton]}
+      />
       <ParamsSkeleton isArrow />
       <ParamsSkeleton contentWithRights />
       <ParamsSkeleton isArrow />
       <ParamsSkeleton contentWithRights />
-      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <Text
+        style={[styles(theme).paramsTitle, styles(theme).paramsTitleSkeleton]}
+      />
       <ParamsSkeleton contentWithRights />
       <ParamsSkeleton isArrow />
       <ParamsSkeleton contentWithRights />
       <ParamsSkeleton contentWithRights />
-      <Text style={[styles.paramsTitle, styles.paramsTitleSkeleton]} />
+      <Text
+        style={[styles(theme).paramsTitle, styles(theme).paramsTitleSkeleton]}
+      />
       <ParamsSkeleton isArrow />
       <ParamsSkeleton isArrow />
     </View>
   );
 };
 
-const styles = StyleSheet.create({
-  paramsTitle: {
-    marginTop: 35,
-    fontSize: 16,
-    lineHeight: 19,
-    color: '#5B5B5B',
-  },
-  paramsTitleSkeleton: { backgroundColor: '#5B5B5B', width: '30%' },
-});
+const styles = ({ colors }) =>
+  StyleSheet.create({
+    wrapper: {
+      marginTop: 24,
+      backgroundColor: '#fff',
+      padding: 20,
+      borderRadius: 15,
+    },
+    paramsTitle: {
+      fontWeight: '700',
+      fontSize: 16,
+      lineHeight: 19,
+      color: colors.text,
+    },
+    paramsTitleSkeleton: { backgroundColor: '#5B5B5B', width: '30%' },
+  });

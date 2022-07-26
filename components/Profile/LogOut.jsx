@@ -1,23 +1,26 @@
 import React from 'react';
 import { Text, StyleSheet, Pressable, View } from 'react-native';
+import { useTheme } from '@react-navigation/native';
 
 export const LogOut = (props) => {
+  const theme = useTheme();
   const { onPress, title = 'LOG OUT' } = props;
   return (
     <Pressable
-      style={styles.button}
+      style={styles(theme).button}
       onPress={() => (onPress ? onPress() : null)}
     >
-      <Text style={styles.text}>{title}</Text>
+      <Text style={styles(theme).text}>{title}</Text>
     </Pressable>
   );
 };
 
 export const LogOutSkeleton = () => {
+  const theme = useTheme();
   return (
     <View
       style={[
-        styles.button,
+        styles(theme).button,
         {
           backgroundColor: '#5B5B5B',
           width: '70%',
@@ -29,20 +32,21 @@ export const LogOutSkeleton = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  button: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 20,
-    borderRadius: 4,
-    borderColor: 'none',
-  },
-  text: {
-    letterSpacing: 0.25,
-    color: '#4F4F4F',
-    fontStyle: 'normal',
-    fontWeight: '600',
-    fontSize: 14,
-    lineHeight: 18,
-  },
-});
+const styles = ({ colors }) =>
+  StyleSheet.create({
+    button: {
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: 20,
+      borderRadius: 4,
+      borderColor: 'none',
+    },
+    text: {
+      letterSpacing: 0.25,
+      color: colors.primary,
+      fontStyle: 'normal',
+      fontWeight: '600',
+      fontSize: 14,
+      lineHeight: 18,
+    },
+  });

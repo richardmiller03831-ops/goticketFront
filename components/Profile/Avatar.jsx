@@ -1,14 +1,16 @@
 import React from 'react';
 import { Image, StyleSheet, Text, View } from 'react-native';
 import AppText from '../AppText';
+import { useTheme } from '@react-navigation/native';
 
 export const Avatar = ({ name, img, styleName, styleWrap, styleImageWrap }) => {
+  const theme = useTheme();
   return (
-    <View style={[styles.container, styleWrap]}>
-      <View style={[styles.imageWrap, styleImageWrap]}>
-        <Image style={styles.image} source={img} />
+    <View style={[styles(theme).container, styleWrap]}>
+      <View style={[styles(theme).imageWrap, styleImageWrap]}>
+        <Image style={styles(theme).image} source={img} />
       </View>
-      <AppText style={[styles.name, { ...styleName }]}>{name}</AppText>
+      <AppText style={[styles(theme).name, { ...styleName }]}>{name}</AppText>
     </View>
   );
 };
@@ -41,25 +43,27 @@ export const AvatarSkeleton = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    alignItems: 'center',
-  },
-  imageWrap: {
-    width: 84.55,
-    height: 84.55,
-    marginBottom: 10,
-  },
-  image: {
-    width: 'auto',
-    height: '100%',
-  },
-  name: {
-    fontFamily: 'Roboto',
-    fontStyle: 'normal',
-    fontWeight: '700',
-    fontSize: 28,
-    lineHeight: 33,
-    color: '#5B5B5B',
-  },
-});
+const styles = (theme) =>
+  StyleSheet.create({
+    container: {
+      alignItems: 'center',
+    },
+    imageWrap: {
+      width: 84.55,
+      height: 84.55,
+      marginBottom: 30,
+    },
+    image: {
+      width: 'auto',
+      height: '100%',
+    },
+    name: {
+      fontFamily: 'Roboto',
+      fontStyle: 'normal',
+      fontWeight: '700',
+      fontSize: 28,
+      textTransform: 'capitalize',
+      lineHeight: 33,
+      color: theme.colors.text,
+    },
+  });

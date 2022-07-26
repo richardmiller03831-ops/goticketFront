@@ -1,6 +1,9 @@
 import React from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
-import rightArrow from '@Assets/rightArrow.png';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { useTheme } from '@react-navigation/native';
+import AppText from '@Components/AppText';
+import ArrowRight from '@Assets/svg/ArrowRight.svg';
+import { SvgXml } from 'react-native-svg';
 
 export const Params = ({
   text,
@@ -8,29 +11,37 @@ export const Params = ({
   isArrow = false,
   onPress,
 }) => {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Pressable style={styles.paramsButton} onPress={onPress}>
-        <Text style={styles.paramsText}>{text}</Text>
-        {isArrow ? (
-          <Image style={{ width: 8, height: 10 }} source={rightArrow} />
-        ) : null}
-        {contentWithRights ? (
-          typeof contentWithRights === 'string' ? (
-            <Text style={styles.contentWithRights}>{contentWithRights}</Text>
-          ) : (
-            contentWithRights
-          )
-        ) : null}
+    <View>
+      <Pressable style={styles(theme).paramsButton} onPress={onPress}>
+        <AppText style={styles(theme).paramsText}>{text}</AppText>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          {contentWithRights ? (
+            typeof contentWithRights === 'string' ? (
+              <AppText style={styles(theme).contentWithRights}>
+                {contentWithRights}
+              </AppText>
+            ) : (
+              contentWithRights
+            )
+          ) : null}
+          {isArrow ? (
+            <SvgXml xml={ArrowRight} style={{ marginLeft: 10 }} />
+          ) : null}
+        </View>
       </Pressable>
     </View>
   );
 };
 
 export const ParamsSkeleton = ({ contentWithRights, isArrow }) => {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Pressable style={styles.paramsButton}>
+    <View>
+      <Pressable style={styles(theme).paramsButton}>
         <Text
           style={{ backgroundColor: '#BDBDBD', width: '20%', height: '100%' }}
         />
@@ -45,32 +56,26 @@ export const ParamsSkeleton = ({ contentWithRights, isArrow }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    fontFamily: 'Roboto',
-    fontStyle: 'normal',
-  },
-  paramsButton: {
-    display: 'flex',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderColor: '#E4E4E4',
-    alignItems: 'center',
-  },
-  paramsText: {
-    fontFamily: 'Roboto',
-    fontWeight: '400',
-    fontSize: 12,
-    lineHeight: 24,
-    letterSpacing: 0.2,
-    color: '#828282',
-  },
-  contentWithRights: {
-    fontWeight: '500',
-    fontSize: 14,
-    lineHeight: 16,
-    color: '#5B5B5B',
-  },
-});
+const styles = (theme) =>
+  StyleSheet.create({
+    paramsButton: {
+      display: 'flex',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingVertical: 10,
+      alignItems: 'center',
+    },
+    paramsText: {
+      fontWeight: '400',
+      fontSize: 12,
+      lineHeight: 24,
+      letterSpacing: 0.2,
+      color: theme.colors.text,
+    },
+    contentWithRights: {
+      fontWeight: '500',
+      fontSize: 14,
+      lineHeight: 16,
+      color: theme.colors.text,
+    },
+  });
