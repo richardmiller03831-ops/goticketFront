@@ -26,7 +26,7 @@ const AddBankAccount = () => {
                 marginBottom: 21,
               }}
               arrowBack
-              onBack={() => navigation.navigate('Profile')}
+              onBack={() => navigation.navigate('Wallet')}
             />
             <AppText
               style={{
