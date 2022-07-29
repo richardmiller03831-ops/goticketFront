@@ -8,17 +8,20 @@ export const NextButton = ({
   onPress,
   style,
   textStyle,
+  variant = 'contained'
 }) => {
   const theme = useTheme();
+  const isTextVariant = variant === 'text';
   return (
     <TouchableOpacity
-      style={[styles(theme).continueButton, style]}
+      style={[styles(theme).continueButton, isTextVariant && styles(theme).continueButtonVariantText, style]}
       onPress={onPress}
     >
       <AppText
         style={[
           styles(theme).buttonText,
           styles(theme).continueText,
+          isTextVariant && styles(theme).continueTextVariantText,
           textStyle,
         ]}
       >
@@ -43,4 +46,11 @@ const styles = ({ colors }) =>
       borderColor: '#E57D00',
       borderBottomWidth: 2,
     },
+    continueButtonVariantText: {
+        backgroundColor: 'transparent',
+        borderColor: 'transparent'
+    },
+    continueTextVariantText: {
+        color: colors.primary
+    }
   });

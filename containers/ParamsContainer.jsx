@@ -12,7 +12,7 @@ export const ParamsContainer = () => {
   const onBankAccounts = () => {
     alert('Bank accounts');
     // navigation.navigate("AddBankAccount");
-    navigation.navigate('OrganizerProfile');
+    navigation.navigate('Wallet');
   };
 
   const onFollowingOrganizers = () => {

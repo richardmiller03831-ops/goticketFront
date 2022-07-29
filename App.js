@@ -50,6 +50,9 @@ import GuestList from '@Screens/Event/GuestList';
 import EventInfo from '@Screens/Events/EventInfo';
 import CreateEvent from '@Screens/Event/CreateEvent';
 import { ThemeOptions } from '@/themeOptions';
+import Wallet from "@Screens/Profile/Wallet";
+import AddCard from "@Screens/CardPatment/AddCard";
+import SuccesCardCreate from "@Screens/CardPatment/SuccesCardCreate";
 
 const Stack = createNativeStackNavigator();
 
@@ -160,6 +163,9 @@ const App = () => {
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />
+              <Stack.Screen name='AddCard' component={AddCard} />
+              <Stack.Screen name='SuccesCardCreate' component={SuccesCardCreate} />
+              <Stack.Screen name='Wallet' component={Wallet} />
             </Stack.Group>
 
             <Stack.Screen
