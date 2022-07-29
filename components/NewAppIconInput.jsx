@@ -18,7 +18,7 @@ export const AppIconInput = ({
     <View style={styles.inputWrapper}>
       {iconPosition === 'left' && <InputIcon icon={icon} />}
       <TextInput
-        value={'asdasd'}
+        value={value}
         onChangeText={onChangeText}
         style={styles.input}
         placeholder={placeholder}

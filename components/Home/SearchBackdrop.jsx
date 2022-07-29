@@ -37,10 +37,10 @@ export const SearchBackdrop = ({
     },
   ]);
 
-  function onPressRadioButton(buttons) {
+  const onPressRadioButton = (buttons) => {
     const selectedValue = buttons.find((button) => button.selected);
     setSelectedSort({ value: selectedValue.value, label: selectedValue.label });
-  }
+  };
 
   useEffect(() => {
     if (values) {

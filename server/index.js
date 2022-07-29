@@ -60,25 +60,36 @@ const event = {
     fullDescription,
     startDate,
     endDate,
-    demo,
+    files,
     type,
     bank,
     address,
+    isPrivate,
+    isHidden,
+    requiredAdditionalInfo,
     location,
-    tickets
+    tickets,
+    coupons,
+    editors
   ) =>
-    await axios.post('/event', {
+    await axiosJwt.post('/event', {
       name,
       shortDescription,
       fullDescription,
       startDate,
       endDate,
-      demo,
+      demoLinks: [],
+      files,
       type,
       bank,
       address,
+      isPrivate,
+      isHidden,
+      requiredAdditionalInfo,
       location,
       tickets,
+      coupons,
+      editors,
     }),
 };
 

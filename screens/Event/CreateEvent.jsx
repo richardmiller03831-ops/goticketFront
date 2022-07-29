@@ -1,21 +1,30 @@
 import { AppInput } from '@/components/NewAppInput';
 import AppText from '@/components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
 import plusIcon from '@/assets/plusIcon.svg';
 import orangeLocationIcon from '@/assets/orangeLocationIcon.svg';
 import { SwitchButton } from '@Components/NewSwitchButton';
+import redCircleCloseIcon from '@/assets/svg/redCircleCloseIcon.svg';
+import * as DocumentPicker from 'expo-document-picker';
 
-import { BlackButton } from '@/components/AppButtons/Black';
 import CheckBox from 'react-native-check-box';
 import { HeaderNavigate } from '@/components/Profile/HeaderNavigate';
 import { AppIconInput } from '@/components/NewAppIconInput';
 import { SvgXml } from 'react-native-svg';
+import { useNavigation } from '@react-navigation/native';
+import { NextButton } from '@/components/NextButton';
+import useQuery from '@/hooks/useQuery';
+import { event } from '@/server';
+import AccessToEvent from './AccessToEvent';
 
-const AddButton = ({ text }) => (
-  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+const AddButton = ({ text, onPress, style }) => (
+  <Pressable
+    onPress={onPress}
+    style={[{ flexDirection: 'row', alignItems: 'center' }, style]}
+  >
     <SvgXml xml={plusIcon} style={{ marginRight: 10 }} />
     <AppText
       size={14}
@@ -24,10 +33,32 @@ const AddButton = ({ text }) => (
     >
       {text}
     </AppText>
+  </Pressable>
+);
+
+const EventInput = ({
+  styleInput,
+  label,
+  onChangeText,
+  value,
+  textAlignVertical,
+}) => (
+  <AppInput
+    styleInput={[{ marginVertical: 8 }, styleInput]}
+    label={label}
+    textAlignVertical={textAlignVertical}
+    onChangeText={onChangeText}
+    value={value}
+  />
+);
+
+const TicketsSubtitle = ({ children }) => (
+  <View style={{ marginBottom: 10 }}>
+    <AppText size={14}>{children}</AppText>
   </View>
 );
 
-const ContentWithSwitchButton = ({ title, text }) => (
+const ContentWithSwitchButton = ({ title, text, active, setActive }) => (
   <View>
     <View
       style={{
@@ -39,7 +70,11 @@ const ContentWithSwitchButton = ({ title, text }) => (
       <AppText weight={500} size={16}>
         {title}
       </AppText>
-      <SwitchButton style={{ padding: 0, margin: 0 }} />
+      <SwitchButton
+        style={{ padding: 0, margin: 0 }}
+        active={active}
+        setActive={setActive}
+      />
     </View>
     <View style={{ maxWidth: '70%' }}>
       <AppText weight={400} size={14}>
@@ -56,29 +91,163 @@ const Line = ({ style }) => (
 );
 
 const CreateEvent = () => {
-  const [name, setName] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [name, setName] = useState('Name');
+  const [startDate, setStartDate] = useState('03/07/2022');
+  const [endDate, setEndDate] = useState('06/07/2022');
   const [address, setAddress] = useState('');
-  const [description, setDescription] = useState('');
-  const [minAge, setMinAge] = useState('');
-  const [typeOfTickets, setTypeOfTickets] = useState('');
-  const [nameOfType, setNameOfType] = useState('');
-  const [earlyPrice, setEarlyPrice] = useState('');
-  const [regularPrice, setRegularPrice] = useState('');
-  const [lastPrice, setLastPrice] = useState('');
-  const [ticketsQuantity, setTicketsQuantity] = useState('');
+  const [description, setDescription] = useState('Description');
+  const [minAge, setMinAge] = useState('16');
+  const [isPrivate, setIsPrivate] = useState(false);
+  const [bankAccounts, setBankAccounts] = useState([
+    { id: 1, value: '123123' },
+  ]);
+  const [ticketTypes, setTicketTypes] = useState([
+    {
+      id: 1,
+      type: '',
+      name: '',
+      earlyPrice: '',
+      earlyQuantity: '',
+      earlyEndDate: '',
+      regularPrice: '',
+      regularQuantity: '',
+      regularEndDate: '',
+      lastPrice: '',
+      lastQuantity: '',
+      lastDate: '',
+    },
+  ]);
+  const [showAccessToEvent, setShowAccessToEvent] = useState(false);
+  const [filesToUpload, setFilesToUpload] = useState([]);
 
-  // const [selectedBankAccount, setSelectedBankAccount] = useState({
-  //   label: '131231232',
-  //   value: '131231232',
-  // });
+  console.log('filesToUpload', filesToUpload);
 
-  const typeOfEvent = useMemo(() => [
+  const addTicketType = () => {
+    setTicketTypes((prev) => [
+      ...prev,
+      {
+        id: prev.length + 1,
+        type: '',
+        name: '',
+        earlyPrice: '',
+        earlyQuantity: '',
+        earlyEndDate: '',
+        regularPrice: '',
+        regularQuantity: '',
+        regularEndDate: '',
+        lastPrice: '',
+        lastQuantity: '',
+        lastDate: '',
+      },
+    ]);
+  };
+
+  const chooseDocument = async () => {
+    const result = await DocumentPicker.getDocumentAsync({
+      type: 'image/*, video/*',
+      copyToCacheDirectory: true,
+    });
+
+    console.log('result', result);
+
+    if (result.type === 'success') {
+      const { name, size, uri } = result;
+      const nameParts = name.split('.');
+      const fileType = nameParts[nameParts.length - 1];
+      const fileToUpload = {
+        id: filesToUpload.length + 1 + Date.now(),
+        name,
+        size,
+        uri,
+        type: `application/${fileType}`,
+      };
+      setFilesToUpload((prev) => [...prev, fileToUpload]);
+    }
+
+    console.log('result', result);
+  };
+
+  const removeDocument = (id) => {
+    setFilesToUpload((prev) => prev.filter((file) => file.id !== id));
+  };
+
+  const changeTicketType = (id, inputName, value) => {
+    setTicketTypes((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, [inputName]: value } : item
+      )
+    );
+  };
+
+  const addBankAccountInput = () => {
+    setBankAccounts((prev) => [...prev, { id: prev.length + 1, value: '' }]);
+  };
+
+  const onBankAccountInputChange = (id, value) =>
+    setBankAccounts((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, value } : item))
+    );
+
+  const create = () => {
+    const eventType = getActiveTypes();
+    const requiredOptions = getActiveRequiredOptions();
+    requiredOptions.minRequiredAge = minAge;
+
+    console.log('eventType', eventType);
+    console.log('requiredOptions', requiredOptions);
+
+    // todo change hardcode
+
+    const location = {
+      lat: 48.187019,
+      lon: 23.88558,
+    };
+    const tickets = [
+      {
+        type: 'VIP',
+        name: 'Natura 2021 VIP',
+        price: 3500,
+        preOrderPrice: 250,
+        lastChancePrice: 5000,
+        totalCount: 500,
+        canBeBooked: true,
+      },
+    ];
+    const coupons = ['ZPFK'];
+    const editors = [];
+
+    const parsedStartDate = new Date(startDate).toISOString();
+    const parsedEndDate = new Date(endDate).toISOString();
+
+    console.log('parsedEndDate', parsedEndDate);
+
+    const res = useQuery(
+      event.create(
+        name,
+        description,
+        description,
+        parsedStartDate,
+        parsedEndDate,
+        filesToUpload,
+        eventType,
+        bankAccounts[0].value, // todo change that code to bankAccounts
+        address,
+        isPrivate,
+        undefined,
+        requiredOptions,
+        location, // todo change hardcode
+        tickets,
+        coupons,
+        editors
+      )
+    );
+  };
+
+  const [typeCheckBoxes, setTypeCheckBoxes] = useState([
     {
       id: 1,
       value: 'Music',
-      active: false,
+      active: true,
     },
     {
       id: 2,
@@ -137,45 +306,76 @@ const CreateEvent = () => {
     },
   ]);
 
-  const requiredOptions = useMemo(() => [
+  const setActiveType = (id) => {
+    setTypeCheckBoxes((prev) =>
+      prev.map((element) =>
+        element.id === id ? { ...element, active: !element.active } : element
+      )
+    );
+  };
+
+  const getActiveTypes = () =>
+    typeCheckBoxes.filter((item) => item.active).map((item) => item.value);
+
+  const [requiredOptionsCheckBoxes, setRequiredOptionsCheckBoxes] = useState([
     {
       id: 1,
       value: 'Age',
+      nameForBack: 'isAgeRequired',
       active: false,
     },
     {
       id: 2,
-      value: 'Phone',
+      nameForBack: 'isCityRequired',
+      value: 'City',
       active: false,
     },
     {
       id: 3,
       value: 'Sex',
+      nameForBack: 'isSexRequired',
       active: false,
     },
     {
       id: 4,
       value: 'ID-code',
+      nameForBack: 'isIDCodeRequired',
       active: false,
     },
     {
       id: 5,
       value: 'Instagram',
+      nameForBack: 'isInstagramRequired',
       active: false,
     },
   ]);
 
-  const bankAccounts = useMemo(
-    () => [
-      { label: '131231232', value: '131231232' },
-      { label: '123123123123', value: '123123123123' },
-    ],
-    []
-  );
+  const setActiveRequiredOption = (id) => {
+    setRequiredOptionsCheckBoxes((prev) =>
+      prev.map((element) =>
+        element.id === id ? { ...element, active: !element.active } : element
+      )
+    );
+  };
+
+  const getActiveRequiredOptions = () =>
+    requiredOptionsCheckBoxes.reduce((acc, item) => {
+      acc[item.nameForBack] = item.active;
+      return acc;
+    }, {});
+
+  const navigation = useNavigation();
+
+  if (showAccessToEvent)
+    return <AccessToEvent closeAccess={() => setShowAccessToEvent(false)} />;
 
   return (
     <View>
-      <HeaderNavigate arrowBack style={styles.headerNavigate}>
+      <HeaderNavigate
+        arrowBack
+        onBack={() => navigation.navigate('TabNavigation')}
+        style={styles.headerNavigate}
+      >
         <AppText
           style={{ marginRight: 'auto', marginLeft: 'auto' }}
           weight={700}
@@ -190,7 +390,7 @@ const CreateEvent = () => {
             <AppText weight={500} size={20} style={{ marginBottom: 18 }}>
               General info
             </AppText>
-            <AppInput label='Name*' onChangeText={setName} value={name} />
+            <EventInput label='Name*' onChangeText={setName} value={name} />
             <View
               style={{
                 display: 'flex',
@@ -198,19 +398,17 @@ const CreateEvent = () => {
                 flexDirection: 'row',
               }}
             >
-              <AppInput
-                styleInput={{ marginVertical: 8 }}
+              <EventInput
+                styleInput={{ width: '50%' }}
                 label='Start*'
                 onChangeText={setStartDate}
                 value={startDate}
-                styleWrap={{ width: '50%' }}
               />
-              <AppInput
-                styleInput={{ marginVertical: 8 }}
+              <EventInput
+                styleInput={{ width: '50%' }}
                 label='End*'
                 onChangeText={setEndDate}
                 value={endDate}
-                styleWrap={{ width: '50%' }}
               />
             </View>
             <AppIconInput
@@ -220,9 +418,8 @@ const CreateEvent = () => {
               iconPosition='right'
               icon={orangeLocationIcon}
             />
-            <AppInput
+            <EventInput
               styleInput={{
-                marginVertical: 8,
                 height: 150,
                 paddingVertical: 24,
               }}
@@ -231,14 +428,33 @@ const CreateEvent = () => {
               onChangeText={setDescription}
               value={description}
             />
-            <AppInput label='Min age' onChangeText={setMinAge} value={minAge} />
+            <EventInput
+              styleInput={{ marginVertical: 0 }}
+              label='Min age'
+              onChangeText={setMinAge}
+              value={minAge}
+            />
           </View>
           <Line style={{ marginBottom: 32 }} />
           <View style={{ marginBottom: 26 }}>
             <AppText size={20} weight={600} style={{ marginBottom: 18 }}>
               Bank account
             </AppText>
-            <AddButton text='add bank account' />
+            {bankAccounts.map((account) => (
+              <EventInput
+                key={account.id}
+                label='Bank account'
+                onChangeText={(text) =>
+                  onBankAccountInputChange(account.id, text)
+                }
+                value={account.value}
+              />
+            ))}
+            <AddButton
+              onPress={addBankAccountInput}
+              text='add bank account'
+              style={{ marginTop: 10 }}
+            />
           </View>
           <Line style={{ marginBottom: 24 }} />
           <View style={{ marginBottom: 26 }}>
@@ -252,12 +468,12 @@ const CreateEvent = () => {
                 flexWrap: 'wrap',
               }}
             >
-              {typeOfEvent.map((item) => (
+              {typeCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
                     checkBoxColor='#FFDBAA'
                     checkedCheckBoxColor='#FF9100'
-                    onClick={() => alert(item.value)}
+                    onClick={() => setActiveType(item.id)}
                     isChecked={item.active}
                   />
                   <AppText
@@ -281,53 +497,146 @@ const CreateEvent = () => {
             >
               You can add only 3 photos or videos
             </AppText>
-
-            <AddButton text='add photos' />
+            <View
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                marginBottom: 18,
+              }}
+            >
+              {filesToUpload.map((file) => (
+                <View
+                  key={file.id}
+                  style={{
+                    position: 'relative',
+                    marginRight: 20,
+                  }}
+                >
+                  <SvgXml
+                    xml={redCircleCloseIcon}
+                    style={{
+                      position: 'absolute',
+                      zIndex: 2,
+                      right: -3,
+                      top: -3,
+                    }}
+                    onPress={() => removeDocument(file.id)}
+                  />
+                  <Image
+                    style={{ width: 80, height: 80, borderRadius: 15 }}
+                    source={{ uri: file.uri }}
+                  />
+                </View>
+              ))}
+            </View>
+            {filesToUpload.length < 3 && (
+              <AddButton text='add photos' onPress={chooseDocument} />
+            )}
           </View>
           <Line style={{ marginBottom: 24 }} />
           <View>
             <AppText weight={600} size={20} style={{ marginBottom: 16 }}>
               Tickets
             </AppText>
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Type of tickets'
-              onChangeText={setTypeOfTickets}
-              value={typeOfTickets}
-            />
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Name of type'
-              onChangeText={setNameOfType}
-              value={nameOfType}
-            />
           </View>
-          <View style={{ marginBottom: 25 }}>
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Price Early Bird'
-              onChangeText={setEarlyPrice}
-              value={earlyPrice}
-            />
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Regular price'
-              onChangeText={setRegularPrice}
-              value={regularPrice}
-            />
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Price Last Chance'
-              onChangeText={setLastPrice}
-              value={lastPrice}
-            />
-            <AppInput
-              styleInput={{ marginVertical: 8 }}
-              label='Quantity of tickets'
-              onChangeText={setTicketsQuantity}
-              value={ticketsQuantity}
-            />
-          </View>
+          {ticketTypes.map((type) => (
+            <View key={type.id}>
+              <View>
+                <EventInput
+                  label='Type of tickets'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'type', text)
+                  }
+                  value={type.type}
+                />
+                <EventInput
+                  label='Name of type'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'name', text)
+                  }
+                  value={type.name}
+                />
+              </View>
+              <View style={{ marginBottom: 25 }}>
+                <TicketsSubtitle>Early Bird</TicketsSubtitle>
+                <EventInput
+                  label='Price'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'earlyPrice', text)
+                  }
+                  value={type.earlyPrice}
+                />
+
+                <EventInput
+                  label='Quantity'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'earlyQuantity', text)
+                  }
+                  value={type.earlyQuantity}
+                />
+                <EventInput
+                  label='End date'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'earlyEndDate', text)
+                  }
+                  value={type.earlyEndDate}
+                />
+              </View>
+              <View style={{ marginBottom: 25 }}>
+                <TicketsSubtitle>Regular</TicketsSubtitle>
+                <EventInput
+                  label='Price'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'regularPrice', text)
+                  }
+                  value={type.regularPrice}
+                />
+                <EventInput
+                  label='Quantity'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'regularQuantity', text)
+                  }
+                  value={type.regularQuantity}
+                />
+                <EventInput
+                  label='End date'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'regularEndDate', text)
+                  }
+                  value={type.regularEndDate}
+                />
+              </View>
+              <View style={{ marginBottom: 10 }}>
+                <TicketsSubtitle>Last Chance</TicketsSubtitle>
+                <EventInput
+                  label='Price'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'lastPrice', text)
+                  }
+                  value={type.lastPrice}
+                />
+                <EventInput
+                  label='Quantity'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'lastQuantity', text)
+                  }
+                  value={type.lastQuantity}
+                />
+                <EventInput
+                  label='Date'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'lastDate', text)
+                  }
+                  value={type.lastDate}
+                />
+              </View>
+            </View>
+          ))}
+          <AddButton
+            text='add another type'
+            onPress={addTicketType}
+            style={{ marginBottom: 24 }}
+          />
           <Line style={{ marginBottom: 24 }} />
           <View style={{ marginBottom: 26 }}>
             <AppText weight={600} size={20} style={{ marginBottom: 4 }}>
@@ -341,12 +650,12 @@ const CreateEvent = () => {
               To require user input at the purchase stage
             </AppText>
             <View>
-              {requiredOptions.map((item) => (
+              {requiredOptionsCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
                     checkBoxColor='#FFDBAA'
                     checkedCheckBoxColor='#FF9100'
-                    onClick={() => alert(item.value)}
+                    onClick={() => setActiveRequiredOption(item.id)}
                     isChecked={item.active}
                   />
                   <AppText
@@ -361,6 +670,8 @@ const CreateEvent = () => {
           <Line />
           <View style={{ marginBottom: 16 }}>
             <ContentWithSwitchButton
+              active={isPrivate}
+              setActive={setIsPrivate}
               title='Private event'
               text='The event can only be viewed directly via the link'
             />
@@ -368,7 +679,9 @@ const CreateEvent = () => {
           <Line />
           <View style={{ marginBottom: 16 }}>
             <ContentWithSwitchButton
-              title='Confirmation '
+              active={isPrivate}
+              setActive={setIsPrivate}
+              title='Confirmation'
               text='You will be able to manually confirm ticket purchase requests'
             />
           </View>
@@ -384,9 +697,12 @@ const CreateEvent = () => {
             >
               add other users to control event
             </AppText>
-            <AddButton text='edit access' />
+            <AddButton
+              text='edit access'
+              onPress={() => setShowAccessToEvent(true)}
+            />
           </View>
-          <BlackButton>Create event</BlackButton>
+          <NextButton onPress={create}>Create event</NextButton>
         </Wrapper>
       </ScrollView>
     </View>

@@ -10,6 +10,7 @@ const setTokenOnSubmit = (req) => {
     return req;
   } catch (error) {
     console.log('ERROR setTokenOnSubmit', error);
+    return req;
   }
 };
 
