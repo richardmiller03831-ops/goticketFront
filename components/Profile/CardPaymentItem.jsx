@@ -4,7 +4,12 @@ import AppText from "@Components/AppText";
 import {SvgXml} from "react-native-svg";
 import deleteIcon from "@Assets/delete.svg";
 
-const CardPaymentItem = ({ item }) => {
+const CardPaymentItem = ({ item, removePayment }) => {
+
+    const handleRemovePayment = () => {
+        removePayment(item.id)
+    }
+
     return (
         <View style={styles.container}>
             <View>
@@ -15,6 +20,7 @@ const CardPaymentItem = ({ item }) => {
             <View style={styles.actions}>
                 <Pressable
                     style={{ height: 20, marginLeft: 'auto' }}
+                    onPress={handleRemovePayment}
                 >
                     <SvgXml xml={deleteIcon} />
                 </Pressable>
@@ -32,7 +38,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderStyle: 'solid',
         borderColor: 'rgba(0, 0, 0, 0.1)',
-        borderRadius: 15
+        borderRadius: 15,
     },
     actions: {
         justifyContent: 'flex-start'
