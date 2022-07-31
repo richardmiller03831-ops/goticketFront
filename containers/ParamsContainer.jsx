@@ -10,8 +10,6 @@ export const ParamsContainer = () => {
   const navigation = useNavigation();
   const theme = useTheme();
   const onBankAccounts = () => {
-    alert('Bank accounts');
-    // navigation.navigate("AddBankAccount");
     navigation.navigate('Wallet');
   };
 

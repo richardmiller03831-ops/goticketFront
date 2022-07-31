@@ -24,7 +24,8 @@ const user = {
   getUser: async (id) => await axios.get(`/user/${id}`),
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
   addPayment:  async (data) => await axiosJwt.post('/user/add-payment', data),
-  getPayments: async () => await axiosJwt.get('/user/payments')
+  getPayments: async () => await axiosJwt.get('/user/payments'),
+  removePayment: async (id) => await axiosJwt.post('/user/remove-payment', {id})
 };
 
 const guest = {
