@@ -52,16 +52,6 @@ export const FollowingOrganizersEvents = () => {
           arrowBack
           onBack={() => navigation.navigate('Profile')}
         />
-        <AppText
-          style={{
-            color: '#000000',
-            fontSize: 24,
-            lineHeight: 28,
-            fontWeight: '700',
-          }}
-        >
-          Following organizers
-        </AppText>
       </View>
 
       <AppText style={[styles.text, { marginBottom: 25 }]}>

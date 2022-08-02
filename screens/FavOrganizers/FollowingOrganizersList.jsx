@@ -4,7 +4,6 @@ import { useNavigation } from '@react-navigation/native';
 
 import userIMG from '@Assets/User.png';
 import AppText from '@Components/AppText';
-import rightArrow from '@Assets/rightArrow.png';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { Wrapper } from '@Components/Wrapper';
 
@@ -43,9 +42,6 @@ const CardOrganizers = (props) => {
               Soon: {soon}
             </AppText>
           </View>
-        </View>
-        <View style={{ marginLeft: 17 }}>
-          <Image style={{ width: 8, height: 10 }} source={rightArrow} />
         </View>
       </View>
     </Pressable>
@@ -88,17 +84,8 @@ export const FollowingOrganizersList = () => {
           style={{ backgroundColor: 'inherit', height: 20, marginBottom: 21 }}
           arrowBack
           onBack={() => navigation.navigate('Profile')}
+          title='Following organizers'
         />
-        <AppText
-          style={{
-            color: '#000000',
-            fontSize: 24,
-            lineHeight: 28,
-            fontWeight: '700',
-          }}
-        >
-          Following organizers
-        </AppText>
       </View>
 
       {cardOrganizers.map((item) => (
@@ -117,15 +104,19 @@ export const FollowingOrganizersList = () => {
 
 const styles = StyleSheet.create({
   cardOrganizers: {
-    borderWidth: 1,
+    backgroundColor: '#fff',
     borderColor: '#BDBDBD',
     borderRadius: 13,
     padding: 14,
-    marginTop: 10,
+    marginTop: 5,
+
+    borderBottomWidth: 1,
+    borderBottomColor: '#ebebeb',
+    elevation: 4,
   },
 
   wrapContent: {
-    width: '70%',
+    width: '80%',
     justifyContent: 'space-between',
   },
 
@@ -146,15 +137,13 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    fontWeight: '600',
+    fontWeight: '700',
     fontSize: 15,
     lineHeight: 19,
-    color: '#5B5B5B',
   },
 
   textInfo: {
-    color: '#5B5B5B',
-    fontWeight: '400',
+    fontWeight: '600',
     fontSize: 12,
     lineHeight: 19,
   },

@@ -3,6 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { HeaderBack } from '../HeaderBack';
 import notificationsIMG from '@Assets/notifications.png';
 import shareIMG from '@Assets/share.png';
+import AppText from '@Components/AppText';
 
 export const HeaderNavigate = ({
   children,
@@ -12,6 +13,7 @@ export const HeaderNavigate = ({
   onNotifications,
   share = false,
   onShare,
+  title,
   style,
 }) => {
   return (
@@ -27,6 +29,25 @@ export const HeaderNavigate = ({
             source={notificationsIMG}
           />
         </Pressable>
+      )}
+
+      {title && (
+        <View
+          style={{
+            marginRight: 'auto',
+            marginLeft: 'auto',
+          }}
+        >
+          <AppText
+            style={{
+              color: '#000000',
+              fontSize: 16,
+              fontWeight: '700',
+            }}
+          >
+            {title}
+          </AppText>
+        </View>
       )}
 
       {share && (

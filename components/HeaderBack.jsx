@@ -1,6 +1,7 @@
 import React from 'react';
-import { Image, Pressable } from 'react-native';
-import arrowBack from '../assets/arrowBack.png';
+import { Pressable } from 'react-native';
+import arrowBack from '../assets/svg/Left.svg';
+import { SvgXml } from 'react-native-svg';
 
 export const HeaderBack = ({ onBack }) => {
   const onClick = () => {
@@ -8,7 +9,7 @@ export const HeaderBack = ({ onBack }) => {
   };
   return (
     <Pressable onPress={onClick}>
-      <Image source={arrowBack} />
+      <SvgXml xml={arrowBack} />
     </Pressable>
   );
 };
