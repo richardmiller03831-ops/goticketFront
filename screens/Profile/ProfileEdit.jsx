@@ -14,7 +14,13 @@ import { NextButton } from '@Components/NextButton';
 import useQuery from '@Hooks/useQuery';
 import { user, profile } from '@Server';
 import Toast from 'react-native-toast-message';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import { SvgXml } from 'react-native-svg';
+import closeIcon from '@Assets/svg/closeIcon.svg';
+import warningIcon from '@Assets/svg/Warning.svg';
+import arrowDown from '@Assets/svg/ArrowDown.svg';
+import AppText from '@Components/AppText';
 
 const ProfileEdit = (props) => {
   const navigation = useNavigation();
@@ -27,7 +33,9 @@ const ProfileEdit = (props) => {
     sex: '',
     idCode: '',
     instagram: '',
+    description: '',
   });
+  const theme = useTheme();
 
   const onUpdatePhoto = () => {
     alert('onUpdatePhoto');
@@ -66,13 +74,31 @@ const ProfileEdit = (props) => {
   return (
     <SafeAreaView>
       <ScrollView decelerationRate={3}>
-        <View style={styles.container}>
-          <View>
+        <View style={styles(theme).container}>
+          <View style={{ marginBottom: 20 }}>
+            <HeaderNavigate
+              style={{
+                backgroundColor: 'inherit',
+                height: 20,
+                marginBottom: 21,
+              }}
+              onBack={() => navigation.navigate('Profile')}
+              title='Following organizers'
+            >
+              <Pressable
+                style={{ height: 18 }}
+                onPress={() => navigation.navigate('HomeSearch')}
+              >
+                <SvgXml xml={closeIcon} />
+              </Pressable>
+            </HeaderNavigate>
+          </View>
+          <View style={{ marginBottom: 15 }}>
             <Pressable onPress={onUpdatePhoto}>
               <Avatar
                 name='update photo'
                 img={userIMG}
-                styleName={styles.styleName}
+                styleName={styles(theme).styleName}
               />
             </Pressable>
           </View>
@@ -82,40 +108,32 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, name: text }))
               }
-              label='Name*'
               textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Name*',
+              }}
             />
+
             <AppInput
               value={values.surname}
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, surname: text }))
               }
-              label='Surname*'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Surname*',
+              }}
             />
             <AppInput
               value={values.email}
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, email: text }))
               }
-              label='Email*'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
-            />
-            <AppInput
-              value={values.birthday}
-              onChangeText={(text) =>
-                setValues((prevValue) => ({ ...prevValue, birthday: text }))
-              }
-              label='Birthday*'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Email*',
+              }}
             />
 
             <AppInput
@@ -123,10 +141,23 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, sex: text }))
               }
-              label='Sex'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Sex',
+              }}
+              icon={arrowDown}
+            />
+
+            <AppInput
+              value={values.birthday}
+              onChangeText={(text) =>
+                setValues((prevValue) => ({ ...prevValue, birthday: text }))
+              }
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Birthday*',
+              }}
+              icon={warningIcon}
             />
 
             <AppInput
@@ -134,10 +165,11 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, idCode: text }))
               }
-              label='ID code'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'ID code',
+              }}
+              icon={warningIcon}
             />
 
             <AppInput
@@ -145,11 +177,42 @@ const ProfileEdit = (props) => {
               onChangeText={(text) =>
                 setValues((prevValue) => ({ ...prevValue, instagram: text }))
               }
-              label='Instagram'
-              textAlignVertical='center'
-              styleInput={styles.styleInput}
-              styleLabel={styles.styleLabel}
+              styleInput={styles(theme).styleInput}
+              inputProps={{
+                placeholder: 'Instagram',
+              }}
+              icon={warningIcon}
             />
+
+            <View>
+              <View style={{ marginTop: 24, paddingHorizontal: 5 }}>
+                <AppText style={{ fontWeight: '700' }}>Person’s role</AppText>
+                <AppText style={{ color: '#999999', marginVertical: 16 }}>
+                  Add a description of your organization or yourself. This
+                  information will appear on the tab “About” when other users
+                  view your account
+                </AppText>
+              </View>
+              <AppInput
+                value={values.description}
+                onChangeText={(text) =>
+                  setValues((prevValue) => ({
+                    ...prevValue,
+                    description: text,
+                  }))
+                }
+                styleInput={[
+                  styles(theme).styleInput,
+                  {
+                    height: 150,
+                    padding: 20,
+                  },
+                ]}
+                inputProps={{
+                  textAlignVertical: 'top',
+                }}
+              />
+            </View>
           </View>
 
           <NextButton onPress={onSave}>Save</NextButton>
@@ -159,29 +222,33 @@ const ProfileEdit = (props) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    paddingTop: 106,
-    paddingHorizontal: 40,
-  },
+const styles = (theme) =>
+  StyleSheet.create({
+    container: {
+      paddingTop: 56,
+      paddingHorizontal: 30,
+    },
 
-  styleName: {
-    textTransform: 'uppercase',
-    fontSize: 14,
-    color: '#4F4F4F',
-  },
+    styleName: {
+      textTransform: 'uppercase',
+      fontSize: 14,
+      color: theme.colors.primary,
+      fontWeight: '800',
+    },
 
-  styleInput: {
-    height: 56,
-    fontSize: 16,
-    color: '#5B5B5B',
-    alignItems: 'center',
-    borderColor: '#eaeaea',
-  },
+    styleInput: {
+      borderRadius: 13,
+      elevation: 1,
+      height: 56,
+      margin: 0,
 
-  styleLabel: {
-    marginVertical: 30,
-  },
-});
+      fontSize: 16,
+      fontWeight: '400',
+
+      backgroundColor: '#fff',
+      borderColor: '#eaeaea',
+      color: theme.colors.text,
+    },
+  });
 
 export default ProfileEdit;

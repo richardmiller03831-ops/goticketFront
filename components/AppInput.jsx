@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, StyleSheet } from 'react-native';
+import { View, Text, TextInput, StyleSheet, Image } from 'react-native';
+import { SvgXml } from 'react-native-svg';
 
 const AppInput = ({
   label,
   value,
+  icon,
   onChangeText,
   styleInput,
   styleLabel,
@@ -20,17 +22,19 @@ const AppInput = ({
         styleWrap,
       ]}
     >
-      <Text
-        style={[
-          styles.label,
-          styles.endLabel,
-          styles.basic,
-          focused ? styles.focusedInputColor : styles.inputColor,
-          styleLabel,
-        ]}
-      >
-        {label}
-      </Text>
+      {label && (
+        <Text
+          style={[
+            styles.label,
+            styles.endLabel,
+            styles.basic,
+            focused ? styles.focusedInputColor : styles.inputColor,
+            styleLabel,
+          ]}
+        >
+          {label}
+        </Text>
+      )}
       <TextInput
         onFocus={() => {
           setFocused(true);
@@ -38,12 +42,17 @@ const AppInput = ({
         onBlur={() => {
           setFocused(false);
         }}
-        textAlignVertical='top'
+        textAlignVertical='center'
         onChangeText={onChangeText}
         value={value}
         style={[styles.input, styles.focusedInputColor, styleInput]}
         {...inputProps}
       />
+      {icon && (
+        <View style={[styles.icon, { transform: [{ translateY: 15 }] }]}>
+          <SvgXml xml={icon} />
+        </View>
+      )}
     </View>
   );
 };
@@ -51,8 +60,19 @@ const AppInput = ({
 const styles = StyleSheet.create({
   formControl: {
     width: '100%',
-    marginVertical: 10,
+    marginVertical: 5,
+    position: 'relative',
   },
+
+  icon: {
+    position: 'absolute',
+    minWidth: 30,
+    height: 30,
+    right: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
   basic: {
     fontSize: 13,
     marginTop: -7,
@@ -83,9 +103,7 @@ const styles = StyleSheet.create({
     color: 'rgba(0, 0, 0, 0.5)',
   },
   input: {
-    paddingHorizontal: 10,
-    paddingTop: 10,
-    paddingBottom: 4,
+    paddingHorizontal: 20,
     height: 36,
     borderWidth: 1,
     borderRadius: 5,

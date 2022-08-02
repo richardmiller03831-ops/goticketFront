@@ -51,7 +51,7 @@ const styles = (theme) =>
     imageWrap: {
       width: 84.55,
       height: 84.55,
-      marginBottom: 30,
+      marginBottom: 10,
     },
     image: {
       width: 'auto',
