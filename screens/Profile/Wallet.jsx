@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useState} from 'react';
 import {SafeAreaView} from "react-native-safe-area-context";
 import {HeaderNavigate} from "@Components/Profile/HeaderNavigate";
 import AppText from "@Components/AppText";
@@ -21,17 +21,6 @@ const Wallet = () => {
     const navigation = useNavigation();
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState();
-
-    const renderScene = ({route}) => {
-        switch (route.key) {
-            case 'cards':
-                return <Cards user={user} />;
-            case 'bankAccounts':
-                return <BankAccounts user={user} />;
-            default:
-                return null;
-        }
-    };
 
     useEffect(() => {
         (async () => {
@@ -57,6 +46,21 @@ const Wallet = () => {
             navigation.navigate('TabNavigation');
         })();
     }, []);
+
+
+    const renderScene = useCallback(
+        ({route}) => {
+            switch (route.key) {
+                case 'cards':
+                    return <Cards user={user} />;
+                case 'bankAccounts':
+                    return <BankAccounts user={user} />;
+                default:
+                    return null;
+            }
+        },
+        [user],
+    );
 
     return (
         <SafeAreaView>

@@ -10,8 +10,8 @@ const EmptyBankAccounts = () => {
                 <Image source={noBankAccounts} />
             </View>
             <View>
-                <AppText style={styles.text}  size={20} weight={600}>No cards here</AppText>
-                <AppText style={styles.text} >Here will be your cards  for buying tickets</AppText>
+                <AppText style={styles.text}  size={20} weight={600}>No bank accounts </AppText>
+                <AppText style={styles.text} >Here will be your bank accounts  for selling tickets</AppText>
             </View>
         </View>
     );

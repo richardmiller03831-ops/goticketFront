@@ -25,8 +25,15 @@ const user = {
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
   addPayment:  async (data) => await axiosJwt.post('/user/add-payment', data),
   getPayments: async () => await axiosJwt.get('/user/payments'),
-  removePayment: async (id) => await axiosJwt.post('/user/remove-payment', {id})
+  removePayment: async (id) => await axiosJwt.delete('/user/payments', {id})
 };
+
+const bank = {
+    getBankAccounts: async () => await axiosJwt.get('/bank'),
+    getBankAccountById: async (id) => await axiosJwt.get(`/bank?id=${id}`),
+    addBankAccounts: async (data) => await axiosJwt.post('/bank', data),
+    removeBankAccounts: async (id) => await axiosJwt.delete('/bank', {id})
+}
 
 const guest = {
   getList: async (eventId) => await axios.get(`/guest?eventId=${eventId}`),
@@ -96,4 +103,4 @@ const event = {
     }),
 };
 
-export { auth, user, guest, ticket, event, profile };
+export { auth, user, guest, ticket, event, profile, bank };
