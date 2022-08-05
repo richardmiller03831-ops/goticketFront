@@ -29,6 +29,8 @@ const SignInConfirmContainer = ({ route }) => {
       return;
     }
 
+    console.log('data', data);
+
     if (data?.token) {
       await AsyncStorage.setItem('accessToken', data.token).catch((err) =>
         console.log('Sign in confirm AsyncStorage error', err)

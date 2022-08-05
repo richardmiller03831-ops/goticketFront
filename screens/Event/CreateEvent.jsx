@@ -1,7 +1,7 @@
 import { AppInput } from '@/components/NewAppInput';
 import AppText from '@/components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
 import plusIcon from '@/assets/plusIcon.svg';
@@ -9,6 +9,7 @@ import orangeLocationIcon from '@/assets/orangeLocationIcon.svg';
 import { SwitchButton } from '@Components/NewSwitchButton';
 import redCircleCloseIcon from '@/assets/svg/redCircleCloseIcon.svg';
 import * as DocumentPicker from 'expo-document-picker';
+import toast from 'react-native-toast-message';
 
 import CheckBox from 'react-native-check-box';
 import { HeaderNavigate } from '@/components/Profile/HeaderNavigate';
@@ -37,6 +38,8 @@ const AddButton = ({ text, onPress, style }) => (
 );
 
 const EventInput = ({
+  multiline,
+  numberOfLines,
   styleInput,
   label,
   onChangeText,
@@ -44,7 +47,9 @@ const EventInput = ({
   textAlignVertical,
 }) => (
   <AppInput
-    styleInput={[{ marginVertical: 8 }, styleInput]}
+    multiline={multiline}
+    numberOfLines={numberOfLines}
+    styleInput={[{ marginBottom: 8 }, styleInput]}
     label={label}
     textAlignVertical={textAlignVertical}
     onChangeText={onChangeText}
@@ -53,7 +58,7 @@ const EventInput = ({
 );
 
 const TicketsSubtitle = ({ children }) => (
-  <View style={{ marginBottom: 10 }}>
+  <View style={{ marginBottom: 10, marginLeft: 14 }}>
     <AppText size={14}>{children}</AppText>
   </View>
 );
@@ -108,19 +113,40 @@ const CreateEvent = () => {
       name: '',
       earlyPrice: '',
       earlyQuantity: '',
-      earlyEndDate: '',
       regularPrice: '',
       regularQuantity: '',
       regularEndDate: '',
       lastPrice: '',
       lastQuantity: '',
-      lastDate: '',
+    },
+  ]);
+  const [editors, setEditors] = useState([
+    {
+      phone: '+123321123',
+      qrScanner: false,
+      guestConfirmation: false,
+      editEvent: false,
+      editAccesses: false,
     },
   ]);
   const [showAccessToEvent, setShowAccessToEvent] = useState(false);
   const [filesToUpload, setFilesToUpload] = useState([]);
 
-  console.log('filesToUpload', filesToUpload);
+  useEffect(() => {
+    if (minAge) {
+      setRequiredOptionsCheckBoxes((prev) =>
+        prev.map((element) =>
+          element.value === 'Age' ? { ...element, active: true } : element
+        )
+      );
+    } else {
+      setRequiredOptionsCheckBoxes((prev) =>
+        prev.map((element) =>
+          element.value === 'Age' ? { ...element, active: false } : element
+        )
+      );
+    }
+  }, [minAge]);
 
   const addTicketType = () => {
     setTicketTypes((prev) => [
@@ -131,40 +157,36 @@ const CreateEvent = () => {
         name: '',
         earlyPrice: '',
         earlyQuantity: '',
-        earlyEndDate: '',
         regularPrice: '',
         regularQuantity: '',
         regularEndDate: '',
         lastPrice: '',
         lastQuantity: '',
-        lastDate: '',
       },
     ]);
   };
 
   const chooseDocument = async () => {
     const result = await DocumentPicker.getDocumentAsync({
-      type: 'image/*, video/*',
+      type: ['image/*', 'video/*'],
       copyToCacheDirectory: true,
     });
 
-    console.log('result', result);
+    if (result.size > 100000) {
+      return toast.show({ type: 'error', text1: 'Very big size of file' });
+    }
 
     if (result.type === 'success') {
-      const { name, size, uri } = result;
-      const nameParts = name.split('.');
-      const fileType = nameParts[nameParts.length - 1];
+      const { name, size, uri, mimeType } = result;
       const fileToUpload = {
         id: filesToUpload.length + 1 + Date.now(),
         name,
         size,
         uri,
-        type: `application/${fileType}`,
+        type: mimeType,
       };
       setFilesToUpload((prev) => [...prev, fileToUpload]);
     }
-
-    console.log('result', result);
   };
 
   const removeDocument = (id) => {
@@ -191,10 +213,8 @@ const CreateEvent = () => {
   const create = () => {
     const eventType = getActiveTypes();
     const requiredOptions = getActiveRequiredOptions();
-    requiredOptions.minRequiredAge = minAge;
 
-    console.log('eventType', eventType);
-    console.log('requiredOptions', requiredOptions);
+    requiredOptions.minRequiredAge = minAge;
 
     // todo change hardcode
 
@@ -202,24 +222,22 @@ const CreateEvent = () => {
       lat: 48.187019,
       lon: 23.88558,
     };
-    const tickets = [
-      {
-        type: 'VIP',
-        name: 'Natura 2021 VIP',
-        price: 3500,
-        preOrderPrice: 250,
-        lastChancePrice: 5000,
-        totalCount: 500,
-        canBeBooked: true,
-      },
-    ];
+    const tickets = ticketTypes.map((ticket) => ({
+      type: ticket.type,
+      name: ticket.name,
+      price: ticket.regularPrice,
+      preOrderPrice: ticket.earlyPrice,
+      lastChancePrice: ticket.lastChancePrice,
+      preOrderCount: ticket.earlyQuantity,
+      regularCount: ticket.regularQuantity,
+      lastChanceQuantity: ticket.lastQuantity,
+    }));
+
     const coupons = ['ZPFK'];
     const editors = [];
 
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
-
-    console.log('parsedEndDate', parsedEndDate);
 
     const res = useQuery(
       event.create(
@@ -230,7 +248,7 @@ const CreateEvent = () => {
         parsedEndDate,
         filesToUpload,
         eventType,
-        bankAccounts[0].value, // todo change that code to bankAccounts
+        bankAccounts, // todo change that code to bankAccounts
         address,
         isPrivate,
         undefined,
@@ -399,13 +417,13 @@ const CreateEvent = () => {
               }}
             >
               <EventInput
-                styleInput={{ width: '50%' }}
+                styleInput={{ width: '49%' }}
                 label='Start*'
                 onChangeText={setStartDate}
                 value={startDate}
               />
               <EventInput
-                styleInput={{ width: '50%' }}
+                styleInput={{ width: '49%' }}
                 label='End*'
                 onChangeText={setEndDate}
                 value={endDate}
@@ -415,18 +433,21 @@ const CreateEvent = () => {
               placeholder='Address'
               onChangeText={setAddress}
               value={address}
+              style={{ marginBottom: 8 }}
               iconPosition='right'
               icon={orangeLocationIcon}
             />
             <EventInput
               styleInput={{
-                height: 150,
                 paddingVertical: 24,
+                height: 150,
               }}
               textAlignVertical='top'
               label='Description'
               onChangeText={setDescription}
               value={description}
+              multiline
+              numberOfLines={10}
             />
             <EventInput
               styleInput={{ marginVertical: 0 }}
@@ -471,7 +492,7 @@ const CreateEvent = () => {
               {typeCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
-                    checkBoxColor='#FFDBAA'
+                    uncheckedCheckBoxColor='#FFDBAA'
                     checkedCheckBoxColor='#FF9100'
                     onClick={() => setActiveType(item.id)}
                     isChecked={item.active}
@@ -541,7 +562,7 @@ const CreateEvent = () => {
           </View>
           {ticketTypes.map((type) => (
             <View key={type.id}>
-              <View>
+              <View style={{ marginBottom: 25 }}>
                 <EventInput
                   label='Type of tickets'
                   onChangeText={(text) =>
@@ -573,13 +594,6 @@ const CreateEvent = () => {
                     changeTicketType(type.id, 'earlyQuantity', text)
                   }
                   value={type.earlyQuantity}
-                />
-                <EventInput
-                  label='End date'
-                  onChangeText={(text) =>
-                    changeTicketType(type.id, 'earlyEndDate', text)
-                  }
-                  value={type.earlyEndDate}
                 />
               </View>
               <View style={{ marginBottom: 25 }}>
@@ -621,13 +635,6 @@ const CreateEvent = () => {
                     changeTicketType(type.id, 'lastQuantity', text)
                   }
                   value={type.lastQuantity}
-                />
-                <EventInput
-                  label='Date'
-                  onChangeText={(text) =>
-                    changeTicketType(type.id, 'lastDate', text)
-                  }
-                  value={type.lastDate}
                 />
               </View>
             </View>
@@ -679,8 +686,20 @@ const CreateEvent = () => {
           <Line />
           <View style={{ marginBottom: 16 }}>
             <ContentWithSwitchButton
-              active={isPrivate}
-              setActive={setIsPrivate}
+              title='Only Card Payment'
+              text='If the switch is on, users will not be able to book tickets and pay for them in cash'
+            />
+          </View>
+          <Line />
+          <View style={{ marginBottom: 16 }}>
+            <ContentWithSwitchButton
+              title='Personalization of tickets'
+              text='if this switch is on,  the buyer will be asked the name and phone number of the visitor'
+            />
+          </View>
+          <Line />
+          <View style={{ marginBottom: 16 }}>
+            <ContentWithSwitchButton
               title='Confirmation'
               text='You will be able to manually confirm ticket purchase requests'
             />

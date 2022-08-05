@@ -46,7 +46,6 @@ const SignUpProfileContainer = ({ route }) => {
       return;
     }
 
-    console.log('IDcode', typeof IDcode);
     const { ok, data, message } = await useQuery(
       auth.signUp(
         name,
@@ -55,6 +54,7 @@ const SignUpProfileContainer = ({ route }) => {
         email,
         birthdate,
         IDcode,
+        undefined,
         instagram,
         (sex = sex === 'selectSex' ? undefined : sex)
       )
@@ -82,7 +82,7 @@ const SignUpProfileContainer = ({ route }) => {
     actions.setAccessToken(data.token);
     actions.setAuthorized(true);
 
-    navigation.navigate('Home');
+    navigation.navigate('TabNavigation');
   };
 
   return <SignUpProfileScreen handleSignUp={handleSignUp} />;

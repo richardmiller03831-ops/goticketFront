@@ -8,7 +8,13 @@ const useQuery = async (query) => {
 
     return { data: res.data, ok: true, message: null, status: res.status };
   } catch (error) {
-    console.log('ERROR', error, error?.response?.data);
+    console.log(
+      'ERROR',
+      error,
+      JSON.parse(JSON.stringify(error)),
+      error?.response,
+      error?.response?.data
+    );
     if (error?.response?.status === 401) {
       await AsyncStorage.removeItem('accessToken');
       actions.setAccessToken(null);

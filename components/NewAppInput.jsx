@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet } from 'react-native';
 
 export const AppInput = ({
+  multiline,
+  numberOfLines,
   label,
   value,
   onChangeText,
@@ -12,6 +14,8 @@ export const AppInput = ({
 }) => {
   return (
     <TextInput
+      multiline={multiline}
+      numberOfLines={numberOfLines}
       textAlignVertical={textAlignVertical}
       onChangeText={onChangeText}
       value={value}
@@ -24,6 +28,7 @@ export const AppInput = ({
 
 const styles = StyleSheet.create({
   input: {
+    backgroundColor: 'white',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
