@@ -53,6 +53,7 @@ import { ThemeOptions } from '@/themeOptions';
 import Wallet from "@Screens/Profile/Wallet";
 import AddCard from "@Screens/CardPatment/AddCard";
 import SuccesCardCreate from "@Screens/CardPatment/SuccesCardCreate";
+import SuccesBankAccountCreate from "@Screens/BankAccounts/SuccesBankAccountCreate";
 
 const Stack = createNativeStackNavigator();
 
@@ -165,6 +166,7 @@ const App = () => {
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />
               <Stack.Screen name='AddCard' component={AddCard} />
               <Stack.Screen name='SuccesCardCreate' component={SuccesCardCreate} />
+              <Stack.Screen name='SuccesBankAccountCreate' component={SuccesBankAccountCreate} />
               <Stack.Screen name='Wallet' component={Wallet} />
             </Stack.Group>
 
