@@ -5,10 +5,11 @@ import { useTheme } from '@react-navigation/native';
 
 export const Avatar = ({ name, img, styleName, styleWrap, styleImageWrap }) => {
   const theme = useTheme();
+  const source = typeof img === 'string' ? {uri: img} : img
   return (
     <View style={[styles(theme).container, styleWrap]}>
       <View style={[styles(theme).imageWrap, styleImageWrap]}>
-        <Image style={styles(theme).image} source={img} />
+        <Image style={styles(theme).image} source={source} />
       </View>
       <AppText style={[styles(theme).name, { ...styleName }]}>{name}</AppText>
     </View>
@@ -56,6 +57,8 @@ const styles = (theme) =>
     image: {
       width: 'auto',
       height: '100%',
+      overflow: 'hidden',
+      borderRadius: 50
     },
     name: {
       fontFamily: 'Roboto',

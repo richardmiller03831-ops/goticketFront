@@ -38,7 +38,7 @@ const BankAccounts = ({ user }) => {
 
     const removeBankAccount = async (id) => {
         setLoading(true);
-        const {data, ok, message} = await useQuery(bank.removeBankAccounts(id));
+        const {data, ok, message} = await useQuery(bank.removeBankAccounts(Number(id)));
 
         if (!ok) {
             Toast.show({

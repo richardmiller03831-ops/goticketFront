@@ -103,4 +103,8 @@ const event = {
     }),
 };
 
-export { auth, user, guest, ticket, event, profile, bank };
+const staticFile = {
+    getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`
+}
+
+export { auth, user, guest, ticket, event, profile, bank, staticFile };
