@@ -42,6 +42,8 @@ export const BuyTickets = () => {
     })();
   }, [params.event]);
 
+  console.log(params.event)
+
   if (!tickets.length) {
     return <GlobalLoader />;
   }
@@ -119,7 +121,7 @@ export const BuyTickets = () => {
         <NextButton
           style={styles.button}
           onPress={() =>
-            navigation.navigate('BuyTickets3', { event: params.event, tickets })
+            navigation.navigate(Object.keys(params.event?.requiredAdditionalInfo || {}).some(key => Boolean(params.event.requiredAdditionalInfo[key])) ? 'BuyTickets2' : 'BuyTickets3', { event: params.event, tickets })
           }
         >
           Next

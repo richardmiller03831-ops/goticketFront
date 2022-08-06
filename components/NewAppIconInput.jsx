@@ -15,7 +15,7 @@ export const AppIconInput = ({
   iconPosition = 'left',
 }) => (
   <View style={style}>
-    <View style={styles.inputWrapper}>
+    <View style={[{ backgroundColor: '#fff' }, styles.inputWrapper]}>
       {iconPosition === 'left' && <InputIcon icon={icon} />}
       <TextInput
         value={value}

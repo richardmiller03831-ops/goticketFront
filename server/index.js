@@ -23,17 +23,17 @@ const auth = {
 const user = {
   getUser: async (id) => await axios.get(`/user/${id}`),
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
-  addPayment:  async (data) => await axiosJwt.post('/user/add-payment', data),
+  addPayment: async (data) => await axiosJwt.post('/user/add-payment', data),
   getPayments: async () => await axiosJwt.get('/user/payments'),
-  removePayment: async (id) => await axiosJwt.delete('/user/payments', {id})
+  removePayment: async (id) => await axiosJwt.delete('/user/payments', { id }),
 };
 
 const bank = {
-    getBankAccounts: async () => await axiosJwt.get('/bank'),
-    getBankAccountById: async (id) => await axiosJwt.get(`/bank?id=${id}`),
-    addBankAccounts: async (data) => await axiosJwt.post('/bank', data),
-    removeBankAccounts: async (id) => await axiosJwt.delete('/bank', {id})
-}
+  getBankAccounts: async () => await axiosJwt.get('/bank'),
+  getBankAccountById: async (id) => await axiosJwt.get(`/bank?id=${id}`),
+  addBankAccounts: async (data) => await axiosJwt.post('/bank', data),
+  removeBankAccounts: async (id) => await axiosJwt.delete('/bank', { id }),
+};
 
 const guest = {
   getList: async (eventId) => await axios.get(`/guest?eventId=${eventId}`),
@@ -81,26 +81,83 @@ const event = {
     tickets,
     coupons,
     editors
-  ) =>
-    await axiosJwt.post('/event', {
-      name,
-      shortDescription,
-      fullDescription,
-      startDate,
-      endDate,
-      demoLinks: [],
-      files,
-      type,
-      bank,
-      address,
-      isPrivate,
-      isHidden,
-      requiredAdditionalInfo,
-      location,
-      tickets,
-      coupons,
-      editors,
-    }),
+  ) => {
+    const formData = new FormData();
+
+    // formData.append('demoLinks', JSON.stringify([]));
+    formData.append('name', name);
+    formData.append('shortDescription', shortDescription);
+    formData.append('fullDescription', fullDescription);
+    formData.append('startDate', startDate);
+    formData.append('endDate', endDate);
+    console.log('files', files);
+    files.forEach((file) => {
+      formData.append(`files`, {
+        uri: file.uri,
+        type: file.type,
+        name: file.name,
+        size: file?.size,
+      });
+    });
+
+    bank.forEach(({ value }) => {
+      formData.append('bank[]', value);
+    });
+    // formData.append('isHidden', isHidden);
+    type.forEach((value) => {
+      formData.append('type[]', value);
+    });
+
+    for (const [key, value] of Object.entries(requiredAdditionalInfo)) {
+      formData.append(`requiredAdditionalInfo[${key}]`, value);
+    }
+
+    for (const [key, value] of Object.entries(location)) {
+      formData.append(`location[${key}]`, value);
+    }
+
+    tickets.forEach((ticket, index) => {
+      for (const [key, value] of Object.entries(ticket)) {
+        formData.append(`ticket[${index}][${key}]`, value);
+      }
+    });
+    // formData.append(`tickets[0][type]`, 'VIP');
+    // formData.append(`tickets[0][name]`, 'Natura 2021 VIP');
+    // formData.append(`tickets[0][price]`, 3500);
+    // formData.append(`tickets[0][preOrderPrice]`, 250);
+    // formData.append(`tickets[0][lastChancePrice]`, 5000);
+    // formData.append(`tickets[0][totalCount]`, 500);
+    // formData.append(`tickets[0][canBeBooked]`, false);
+
+    // {
+    //   "type": "VIP",
+    //   "name": "Natura 2021 VIP",
+    //   "price": 3500,
+    //   "preOrderPrice": 250,
+    //   "lastChancePrice": 5000,
+    //   "totalCount": 500,
+    //   "canBeBooked": true
+    // }
+
+    coupons.forEach((coupon) => {
+      formData.append('coupons[]', coupon);
+    });
+
+    editors.forEach((editor) => {
+      formData.append('editors[]', editor);
+    });
+
+    // todo remove it
+    // formData.append('isPrivate', JSON.stringify(true));
+    // formData.append('demoLinks[]', 'flex');
+
+    return await axiosJwt.post('/event', formData, {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+  },
 };
 
 const staticFile = {

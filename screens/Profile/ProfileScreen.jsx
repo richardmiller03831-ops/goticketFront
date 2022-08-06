@@ -38,7 +38,7 @@ const ProfileScreen = ({ user, logOut }) => {
               />
               <View style={styles(theme).infoWrap}>
                 <View style={styles(theme).infoContent}>
-                  <Text style={styles(theme).infoCount}>45</Text>
+                  <Text style={styles(theme).infoCount}>{user?.events?.length || 0}</Text>
                   <Text style={styles(theme).infoName}>Events</Text>
                 </View>
                 <View
@@ -51,7 +51,7 @@ const ProfileScreen = ({ user, logOut }) => {
                     },
                   ]}
                 >
-                  <Text style={styles(theme).infoCount}>214</Text>
+                  <Text style={styles(theme).infoCount}>{user?.tickets?.length || 0}</Text>
                   <Text style={styles(theme).infoName}>Tickets</Text>
                 </View>
                 <View style={styles(theme).infoContent}>

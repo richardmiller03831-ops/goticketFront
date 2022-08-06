@@ -8,15 +8,52 @@ import ProfileContainer from '@Containers/Profile/ProfileContainer';
 import { SvgXml } from 'react-native-svg';
 import tabNavigationStar from '@Assets/tabNavigationStar.svg';
 import tabNavigationStarOn from '@Assets/tabNavigationStarOn.svg';
-import { Text } from 'react-native';
 import Events from '@Screens/Events/Events';
+
+import events from '@/assets/svg/navigation/events.svg';
+import eventsActive from '@/assets/svg/navigation/eventsActive.svg';
+import tickets from '@/assets/svg/navigation/tickets.svg';
+import ticketsActive from '@/assets/svg/navigation/ticketsActive.svg';
+import profile from '@/assets/svg/navigation/profile.svg';
+import profileActive from '@/assets/svg/navigation/profileActive.svg';
+import home from '@/assets/svg/navigation/home.svg';
+import homeActive from '@/assets/svg/navigation/homeActive.svg';
+
 const Tab = createBottomTabNavigator();
 
-const TabBarIcon = ({ focused }) =>
+const HomeIcon = ({ focused }) => (
+  <TabBarIcon focused={focused} activeIcon={homeActive} defaultIcon={home} />
+);
+
+const TicketsIcon = ({ focused }) => (
+  <TabBarIcon
+    focused={focused}
+    activeIcon={ticketsActive}
+    defaultIcon={tickets}
+  />
+);
+
+const EventsIcon = ({ focused }) => (
+  <TabBarIcon
+    focused={focused}
+    activeIcon={eventsActive}
+    defaultIcon={events}
+  />
+);
+
+const ProfileIcon = ({ focused }) => (
+  <TabBarIcon
+    focused={focused}
+    activeIcon={profileActive}
+    defaultIcon={profile}
+  />
+);
+
+const TabBarIcon = ({ focused, activeIcon, defaultIcon }) =>
   focused ? (
-    <SvgXml width='20' height='20' xml={tabNavigationStarOn} />
+    <SvgXml width='20' height='20' xml={activeIcon} />
   ) : (
-    <SvgXml width='20' height='20' xml={tabNavigationStar} />
+    <SvgXml width='20' height='20' xml={defaultIcon} />
   );
 
 const TabNavigation = () => {
@@ -40,7 +77,7 @@ const TabNavigation = () => {
               </AppText>
             );
           },
-          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
+          tabBarIcon: ({ focused }) => <HomeIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -54,7 +91,7 @@ const TabNavigation = () => {
               Tickets
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
+          tabBarIcon: ({ focused }) => <TicketsIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -68,7 +105,7 @@ const TabNavigation = () => {
               Events
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
+          tabBarIcon: ({ focused }) => <EventsIcon focused={focused} />,
         })}
       />
       <Tab.Screen
@@ -82,7 +119,7 @@ const TabNavigation = () => {
               Profile
             </AppText>
           ),
-          tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} />,
+          tabBarIcon: ({ focused }) => <ProfileIcon focused={focused} />,
         })}
       />
     </Tab.Navigator>
