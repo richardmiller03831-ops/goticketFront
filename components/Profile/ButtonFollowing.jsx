@@ -17,9 +17,9 @@ const styles = StyleSheet.create({
 
   buttonText: {
     textTransform: 'uppercase',
-    letterSpacing: 0.18,
-    fontWeight: '600',
+    letterSpacing: 0.5,
+    fontWeight: '800',
     lineHeight: 17,
-    color: '#4F4F4F',
+    color: '#FF9100',
   },
 });

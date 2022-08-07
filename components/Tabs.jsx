@@ -7,24 +7,30 @@ const FirstRoute = () => (
 );
 
 const renderTabBarC = (props) => (
-  <View>
+  <View
+    style={{
+      backgroundColor: '#FFFFFF',
+    }}
+  >
     <TabBar
       {...props}
       indicatorStyle={{
-        backgroundColor: '#636366',
+        backgroundColor: '#FFDBAA',
         height: '100%',
-        borderRadius: 7,
-        borderWidth: 1,
-        borderColor: 'rgba(0, 0, 0, 0.04)',
+        borderRadius: 9,
       }}
-      initialLayout={{ backgroundColor: 'white' }}
+      initialLayout={{ backgroundColor: '#FF9100' }}
       tabStyle={{
         minHeight: 32,
         padding: 0,
-        borderRadius: 7,
+        borderRadius: 9,
       }}
-      renderLabel={({ route, focused, color }) => (
-        <Text style={{ color: focused ? color : '#A9A9A9' }}>
+      renderLabel={({ route, focused }) => (
+        <Text
+          style={{
+            color: focused ? '#FF9100' : '#999999',
+          }}
+        >
           {route.title}
         </Text>
       )}
@@ -70,9 +76,7 @@ export const TabsCustom = ({
 
 const styles = StyleSheet.create({
   tab: {
-    backgroundColor: '#dedee0',
-    borderWidth: 0.5,
-    borderColor: 'rgba(0, 0, 0, 0.04)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 9,
     margin: 0,
     padding: 0,

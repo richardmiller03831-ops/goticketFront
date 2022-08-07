@@ -13,10 +13,14 @@ import { Avatar } from '@Components/Profile/Avatar';
 import userIMG from '../../assets/User.png';
 import { ButtonFollowing } from '@Components/Profile/ButtonFollowing';
 import { TabsCustom } from '@Components/Tabs';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useTheme } from '@react-navigation/native';
 import { SceneMap } from 'react-native-tab-view';
 import AppText from '@Components/AppText';
 import CardItem from '@Components/Profile/CardItem';
+import { HeaderBack } from '@Components/HeaderBack';
+import arrowLeftWhite from '@Assets/svg/navigation/arrowLeftWhite.svg';
+import sharingWhite from '@Assets/svg/sharingWhite.svg';
+import crashIMG from '@Assets/crashIMG.png';
 
 const EventsRoute = () => {
   const [cards, setCards] = useState([
@@ -44,46 +48,6 @@ const EventsRoute = () => {
       tickets: '1200/945',
       price: '$ 56',
     },
-    {
-      id: 4,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 5,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 6,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 7,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 8,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
   ]);
 
   return (
@@ -96,8 +60,8 @@ const EventsRoute = () => {
             name={item.name}
             date={item.date}
             location={item.location}
-            values={{ name: 'Tickets', value: item.tickets }}
-            price={item.price}
+            // values={{ name: 'Tickets', value: item.tickets }}
+            // price={item.price}
           />
         )}
       />
@@ -109,7 +73,7 @@ const AboutRoute = () => (
   <AppText
     style={{
       marginTop: 40,
-      color: '#BDBDBD',
+      color: '#000000',
       fontWeight: '400',
       fontSize: 14,
       lineHeight: 19,
@@ -126,6 +90,7 @@ const AboutRoute = () => (
 
 const OrganizerProfile = (props) => {
   const navigation = useNavigation();
+  const theme = useTheme();
   const [routes] = React.useState([
     { key: 'events', title: 'Events' },
     { key: 'about', title: 'About' },
@@ -139,18 +104,31 @@ const OrganizerProfile = (props) => {
   return (
     <View>
       <HeaderNavigate
-        style={{ paddingHorizontal: '5%' }}
-        arrowBack
-        share
-        onBack={() => navigation.navigate('Profile')}
-      />
-      <View style={styles.containerHeading}>
-        <Avatar name='Emillia Clarke' img={userIMG} />
-        <View style={styles.infoContent}>
-          <Text style={styles.infoCount}>12 444 followers </Text>
-          <ButtonFollowing onPress={() => alert('Following')} />
+        style={{
+          backgroundColor: '#000000',
+          paddingHorizontal: 25,
+        }}
+      >
+        <HeaderBack
+          arrowIconXml={arrowLeftWhite}
+          onBack={() => navigation.navigate('Profile')}
+        />
+        <HeaderBack
+          arrowIconXml={sharingWhite}
+          onBack={() => navigation.navigate('Profile')}
+        />
+      </HeaderNavigate>
+
+      <View style={styles(theme).containerHeading}>
+        <View style={styles(theme).container}>
+          <Avatar name='Emillia Clarke' img={userIMG} />
+          <View style={styles(theme).infoContent}>
+            <Text style={styles(theme).infoCount}>12 444 followers </Text>
+            <ButtonFollowing onPress={() => alert('Following')} />
+          </View>
         </View>
       </View>
+
       <SafeAreaView>
         <View style={{ marginTop: 20, paddingHorizontal: '5%' }}>
           <TabsCustom
@@ -164,40 +142,45 @@ const OrganizerProfile = (props) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    marginTop: StatusBar.currentHeight || 0,
-  },
-  item: {
-    backgroundColor: '#f9c2ff',
-    padding: 20,
-    marginVertical: 8,
-    marginHorizontal: 16,
-  },
-  title: {
-    fontSize: 32,
-  },
+const styles = (theme) =>
+  StyleSheet.create({
+    container: {
+      marginTop: -40,
+    },
+    item: {
+      backgroundColor: '#f9c2ff',
+      padding: 20,
+      marginVertical: 8,
+      marginHorizontal: 16,
+    },
+    title: {
+      fontSize: 32,
+    },
 
-  containerHeading: {
-    display: 'flex',
-    alignItems: 'center',
-    marginTop: -40,
-  },
+    containerHeading: {
+      display: 'flex',
+      marginTop: -40,
 
-  infoContent: {
-    marginTop: 5,
-    alignItems: 'center',
-    width: '100%',
-  },
+      borderTopLeftRadius: 40,
+      borderTopRightRadius: 40,
+      paddingLeft: 25,
+      paddingRight: 25,
+      backgroundColor: theme.background,
+    },
 
-  infoCount: {
-    fontWeight: '500',
-    textAlign: 'center',
-    fontSize: 16,
-    lineHeight: 19,
-    color: '#5B5B5B',
-  },
-});
+    infoContent: {
+      marginTop: 5,
+      alignItems: 'center',
+      width: '100%',
+    },
+
+    infoCount: {
+      fontWeight: '400',
+      textAlign: 'center',
+      fontSize: 12,
+      lineHeight: 18,
+      color: '#000000',
+    },
+  });
 
 export default OrganizerProfile;
