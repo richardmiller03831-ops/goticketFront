@@ -3,15 +3,16 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { TabsCustom } from '@Components/Tabs';
 import { useNavigation } from '@react-navigation/native';
-import CardItem from '@Components/Profile/CardItem';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import { Like } from '@Components/Like';
 import useQuery from '@Hooks/useQuery';
 import Toast from 'react-native-toast-message';
 import { event } from '@/server';
 import dayjs from 'dayjs';
 import crash from '@Assets/crashIMG.png';
+import SelectedEventsCard, {
+  statusEnum,
+} from '@Screens/Profile/SelectedEvents/SelectedEventsCard';
 
 const renderSkeletonItem = ({ item }) => (
   <Wrapper key={item.id} style={{ marginTop: 0 }}>
@@ -38,19 +39,14 @@ const AllEventsTab = (props) => {
       const { data, ok, message } = await useQuery(event.geEvents());
 
       if (ok) {
+        console.log('data', data);
         const newData = data.map((item) => ({
           id: item.id,
           name: item.name,
           date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
           location: item.address,
-          reviews: '0',
           isActiveLike: false,
-          //доделать как будет готов бек
-          demoLinks: item.demoLinks.map((item) => ({
-            id: item,
-            img: crash,
-            link: item,
-          })),
+          img: item.demoLinks[0],
         }));
         setCards(newData);
         setLoading(false);
@@ -81,24 +77,20 @@ const AllEventsTab = (props) => {
               key={item.id}
               onPress={() => navigation.navigate('SelectedEvents')}
             >
-              <CardItem
+              <SelectedEventsCard
                 key={item.id}
                 name={item.name}
                 date={item.date}
-                images={[]}
+                img={''}
                 location={item.location}
+                hiding
               >
-                <View style={{ marginTop: 5 }}>
+                <View style={{ marginTop: 5, zIndex: 3 }}>
                   <Pressable onPress={() => alert('view reviews')}>
                     <AppText style={styles.viewReviews}>view reviews</AppText>
                   </Pressable>
-                  <Like
-                    isActive={item.isActiveLike}
-                    style={{ paddingTop: 0, marginTop: -5, right: 0 }}
-                    onPress={() => alert('like')}
-                  />
                 </View>
-              </CardItem>
+              </SelectedEventsCard>
             </Pressable>
           )}
         />
@@ -131,13 +123,8 @@ const MyEventsTab = () => {
           name: item.name,
           date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
           location: item.address,
-          reviews: '0',
-          //доделать как будет готов бек
-          demoLinks: item.demoLinks.map((item) => ({
-            id: item,
-            img: crash,
-            link: item,
-          })),
+          requests: '0',
+          img: '',
         }));
         setCards(newData);
         setLoading(false);
@@ -151,7 +138,6 @@ const MyEventsTab = () => {
       }
     })();
   }, []);
-
   return (
     <View style={{ paddingBottom: 210 }}>
       {loading ? (
@@ -164,16 +150,23 @@ const MyEventsTab = () => {
         <FlatList
           data={cards}
           renderItem={({ item }) => (
-            <CardItem
+            <SelectedEventsCard
               key={item.id}
               name={item.name}
               date={item.date}
               location={item.location}
-              values={{ name: 'Reviews', value: item.reviews }}
-              demoLinks={item.demoLinks}
-              deleteButton
-              onDelete={() => alert('red')}
-            />
+              hiding
+              status={statusEnum.Manager}
+            >
+              <View style={{ marginTop: 5, zIndex: 3 }}>
+                <Pressable onPress={() => alert('view reviews')}>
+                  <AppText>
+                    Requests: 100
+                    <AppText style={{ color: '#FF9100' }}>{'   '}+200</AppText>
+                  </AppText>
+                </Pressable>
+              </View>
+            </SelectedEventsCard>
           )}
         />
       )}
@@ -207,21 +200,11 @@ const EventHistory = () => {
           style={{
             backgroundColor: 'inherit',
             height: 20,
-            marginBottom: 21,
           }}
           arrowBack
           onBack={() => navigation.navigate('Profile')}
+          title='Event history'
         />
-        <AppText
-          style={{
-            color: '#000000',
-            fontSize: 24,
-            lineHeight: 28,
-            fontWeight: '700',
-          }}
-        >
-          Event history
-        </AppText>
       </View>
 
       <View style={{ marginTop: 20 }}>
@@ -251,10 +234,8 @@ const styles = StyleSheet.create({
   },
 
   viewReviews: {
-    fontWeight: '600',
-    fontSize: 12.843,
-    lineHeight: 17,
-    letterSpacing: 0.183471,
+    fontWeight: '700',
+    fontSize: 12,
     textTransform: 'uppercase',
     color: '#4F4F4F',
   },

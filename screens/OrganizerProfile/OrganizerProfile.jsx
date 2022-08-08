@@ -16,11 +16,10 @@ import { TabsCustom } from '@Components/Tabs';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import { SceneMap } from 'react-native-tab-view';
 import AppText from '@Components/AppText';
-import CardItem from '@Components/Profile/CardItem';
 import { HeaderBack } from '@Components/HeaderBack';
 import arrowLeftWhite from '@Assets/svg/navigation/arrowLeftWhite.svg';
 import sharingWhite from '@Assets/svg/sharingWhite.svg';
-import crashIMG from '@Assets/crashIMG.png';
+import SelectedEventsCard from '@Screens/Profile/SelectedEvents/SelectedEventsCard';
 
 const EventsRoute = () => {
   const [cards, setCards] = useState([
@@ -55,13 +54,12 @@ const EventsRoute = () => {
       <FlatList
         data={cards}
         renderItem={({ item }) => (
-          <CardItem
+          <SelectedEventsCard
             key={item.id}
             name={item.name}
             date={item.date}
             location={item.location}
-            // values={{ name: 'Tickets', value: item.tickets }}
-            // price={item.price}
+            img={''}
           />
         )}
       />

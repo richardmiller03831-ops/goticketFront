@@ -22,7 +22,7 @@ export const ParamsContainer = () => {
   };
 
   const onSelectedEvents = () => {
-    alert('Selected Events');
+    navigation.navigate('SelectedEvents');
   };
 
   const onPrimaryCity = () => {
