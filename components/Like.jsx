@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable } from 'react-native';
-import likeFilledIcon from '@Assets/likeFilledIcon.svg';
-import likeOutlinedIcon from '@Assets/likeOutlinedIcon.svg';
+import likeFilledIcon from '@Assets/svg/likeActive.svg';
+import likeIcon from '@Assets/svg/likeDisabled.svg';
 import { SvgXml } from 'react-native-svg';
 
 export const Like = ({ isActive, onPress, style }) => {
@@ -29,7 +29,7 @@ export const Like = ({ isActive, onPress, style }) => {
         style,
       ]}
     >
-      <SvgXml xml={active ? likeFilledIcon : likeOutlinedIcon} />
+      <SvgXml xml={active ? likeFilledIcon : likeIcon} />
     </Pressable>
   );
 };

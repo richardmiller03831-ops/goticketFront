@@ -3,6 +3,7 @@ import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
 import crash from '@Assets/crash.svg';
+import { SvgXml } from 'react-native-svg';
 
 const styles = {
   container: {
@@ -97,10 +98,14 @@ export const ContentSlider = ({ images = [crash] }) => {
               Linking.openURL(image.link || 'https://www.google.com/');
             }}
           >
-            <Image
-              source={{ uri: image.img || crash }}
-              style={{ height: '100%', width: '100%' }}
-            />
+            {!!image.img ? (
+              <SvgXml style={{ height: '100%', width: '100%' }} xml={crash} />
+            ) : (
+              <Image
+                source={{ uri: image.img }}
+                style={{ height: '100%', width: '100%' }}
+              />
+            )}
           </Pressable>
         ))}
       </Swiper>

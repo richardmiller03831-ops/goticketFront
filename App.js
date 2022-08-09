@@ -32,7 +32,7 @@ import NotificationsScene from '@Screens/Notifications/Notifications';
 import OrganizerProfile from '@Screens/OrganizerProfile/OrganizerProfile';
 import { HomeFilters } from '@/components/Home/Filters';
 import EventHistory from '@Screens/Profile/EventHistory';
-import SelectedEvents from '@Screens/Profile/SelectedEvents';
+import SelectedEvents from '@Screens/Profile/SelectedEvents/SelectedEvents';
 import AddBankAccount from '@Screens/BankAccounts/AddBankAccount';
 import { HomeSearch } from '@Components/Home/Search';
 import { CitySelect } from '@Components/Home/CitySelect';
@@ -50,10 +50,10 @@ import GuestList from '@Screens/Event/GuestList';
 import EventInfo from '@Screens/Events/EventInfo';
 import CreateEvent from '@Screens/Event/CreateEvent';
 import { ThemeOptions } from '@/themeOptions';
-import Wallet from "@Screens/Profile/Wallet";
-import AddCard from "@Screens/CardPatment/AddCard";
-import SuccesCardCreate from "@Screens/CardPatment/SuccesCardCreate";
-import SuccesBankAccountCreate from "@Screens/BankAccounts/SuccesBankAccountCreate";
+import Wallet from '@Screens/Profile/Wallet';
+import AddCard from '@Screens/CardPatment/AddCard';
+import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
+import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
 
 const Stack = createNativeStackNavigator();
 
@@ -165,8 +165,14 @@ const App = () => {
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />
               <Stack.Screen name='AddCard' component={AddCard} />
-              <Stack.Screen name='SuccesCardCreate' component={SuccesCardCreate} />
-              <Stack.Screen name='SuccesBankAccountCreate' component={SuccesBankAccountCreate} />
+              <Stack.Screen
+                name='SuccesCardCreate'
+                component={SuccesCardCreate}
+              />
+              <Stack.Screen
+                name='SuccesBankAccountCreate'
+                component={SuccesBankAccountCreate}
+              />
               <Stack.Screen name='Wallet' component={Wallet} />
             </Stack.Group>
 
