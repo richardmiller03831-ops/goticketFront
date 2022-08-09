@@ -15,7 +15,8 @@ const renderItem = ({ item }) => (
       name={item.name}
       date={item.date}
       location={item.location}
-      tickets={item.tickets}
+      totalTicketsCount={item.totalTicketsCount}
+      currentTicketsCount={item.currentTicketsCount}
       textInfo={item.textInfo}
       price={item.price}
       event={item.event}
@@ -64,14 +65,16 @@ export const HomeContainer = () => {
         return;
       }
       const mappedData = data.map((item) => {
+        const currTicket = item?.tickets[0];
         return {
           id: item?.id || 'id:',
           name: item?.name || 'name',
-          date: dayjs(item?.endDate).format('MMM D YYYY, HH:mm'),
+          date: dayjs(item?.endDate).format('MMM D, HH:mm'),
           location: item?.address,
-          tickets: item?.bank,
+          totalTicketsCount: currTicket.totalCount,
+          currentTicketsCount: currTicket.currentCount,
           textInfo: item?.shortDescription,
-          price: '12 $',
+          price: `$ ${currTicket.price}`,
           event: item,
           demoLinks: item?.demoLinks || [],
         };
