@@ -73,7 +73,6 @@ const event = {
     files,
     type,
     bank,
-    address,
     isPrivate,
     isHidden,
     requiredAdditionalInfo,
@@ -82,6 +81,24 @@ const event = {
     coupons,
     editors
   ) => {
+    console.log('tickets', tickets);
+    // console.log('asdasfafdfaad', {
+    //   name,
+    //   shortDescription,
+    //   fullDescription,
+    //   startDate,
+    //   endDate,
+    //   files,
+    //   type,
+    //   bank,
+    //   isPrivate,
+    //   isHidden,
+    //   requiredAdditionalInfo,
+    //   location,
+    //   tickets,
+    //   coupons,
+    //   editors,
+    // });
     const formData = new FormData();
 
     // formData.append('demoLinks', JSON.stringify([]));
@@ -90,7 +107,7 @@ const event = {
     formData.append('fullDescription', fullDescription);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
-    console.log('files', files);
+    // console.log('files', files);
     files.forEach((file) => {
       formData.append(`files`, {
         uri: file.uri,
@@ -108,19 +125,28 @@ const event = {
       formData.append('type[]', value);
     });
 
-    for (const [key, value] of Object.entries(requiredAdditionalInfo)) {
-      formData.append(`requiredAdditionalInfo[${key}]`, value);
-    }
-
-    for (const [key, value] of Object.entries(location)) {
-      formData.append(`location[${key}]`, value);
-    }
-
-    tickets.forEach((ticket, index) => {
-      for (const [key, value] of Object.entries(ticket)) {
-        formData.append(`ticket[${index}][${key}]`, value);
+    if (requiredAdditionalInfo) {
+      for (const [key, value] of Object.entries(requiredAdditionalInfo)) {
+        formData.append(`requiredAdditionalInfo[${key}]`, value);
       }
-    });
+    }
+
+    if (location) {
+      for (const [key, value] of Object.entries(location)) {
+        formData.append(`location[${key}]`, value);
+      }
+    }
+
+    // console.log('tickets', tickets);
+    if (tickets) {
+      tickets.forEach((ticket, index) => {
+        if (ticket) {
+          for (const [key, value] of Object.entries(ticket)) {
+            formData.append(`ticket[${index}][${key}]`, value);
+          }
+        }
+      });
+    }
     // formData.append(`tickets[0][type]`, 'VIP');
     // formData.append(`tickets[0][name]`, 'Natura 2021 VIP');
     // formData.append(`tickets[0][price]`, 3500);
@@ -147,6 +173,8 @@ const event = {
       formData.append('editors[]', editor);
     });
 
+    // console.log(formData);
+
     // todo remove it
     // formData.append('isPrivate', JSON.stringify(true));
     // formData.append('demoLinks[]', 'flex');
@@ -161,7 +189,7 @@ const event = {
 };
 
 const staticFile = {
-    getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`
-}
+  getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`,
+};
 
 export { auth, user, guest, ticket, event, profile, bank, staticFile };
