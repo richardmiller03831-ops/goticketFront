@@ -47,7 +47,7 @@ const AddCard = () => {
                                 height: 20,
                             }}
                             arrowBack
-                            onBack={() => navigation.navigate('Wallet')}
+                            onBack={() => navigation.goBack()}
                         >
                             <AppText
                                 style={{

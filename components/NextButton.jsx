@@ -2,13 +2,15 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import AppText from '@Components/AppText';
+import {SvgXml} from "react-native-svg";
 
 export const NextButton = ({
   children = 'Continue',
   onPress,
   style,
   textStyle,
-  variant = 'contained'
+  variant = 'contained',
+  startIcon
 }) => {
   const theme = useTheme();
   const isTextVariant = variant === 'text';
@@ -17,6 +19,7 @@ export const NextButton = ({
       style={[styles(theme).continueButton, isTextVariant && styles(theme).continueButtonVariantText, style]}
       onPress={onPress}
     >
+      {startIcon && <SvgXml style={{ marginRight: 10 }} xml={startIcon}/>}
       <AppText
         style={[
           styles(theme).buttonText,
@@ -41,7 +44,8 @@ const styles = ({ colors }) =>
       marginBottom: 11,
       alignItems: 'center',
       paddingVertical: 20,
-
+      flexDirection: 'row',
+      justifyContent: 'center',
       borderWidth: 1,
       borderColor: '#E57D00',
       borderBottomWidth: 2,

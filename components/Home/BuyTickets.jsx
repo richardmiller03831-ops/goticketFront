@@ -1,28 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Image,
-  Pressable,
   SafeAreaView,
   StyleSheet,
-  TextInput,
   View,
 } from 'react-native';
 import { NextButton } from '@Components/NextButton';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
-import closeICO from '@Assets/close.png';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import CheckBox from 'react-native-check-box';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
-import { SvgXml } from 'react-native-svg';
 import { event } from '@/server';
 import GlobalLoader from '../GlobalLoader';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
+import RadioButton from "react-native-radio-buttons-group/lib/RadioButton";
 
 export const BuyTickets = () => {
   const [tickets, setTickets] = useState([]);
+  const [selectTicket, setSelectTicket] = useState(null);
   const navigation = useNavigation();
   const { params } = useRoute();
 
@@ -39,10 +34,17 @@ export const BuyTickets = () => {
       }
 
       setTickets(data);
+      setSelectTicket(data[0]);
     })();
   }, [params.event]);
 
-  console.log(params.event)
+
+  const locationAndTime = params && `${params.event.address.split(', ')[0]}... - ${dayjs(params.event.startDate).format('MMM D, HH:mm')}`;
+  const salesEnd = params && dayjs(params.event.endDate).format(`MMM D,YYYY HH:mm`)
+
+  const onSelectTicket = (ticket) => {
+    setSelectTicket(ticket);
+  }
 
   if (!tickets.length) {
     return <GlobalLoader />;
@@ -51,13 +53,7 @@ export const BuyTickets = () => {
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate}>
-          <Pressable
-            style={{ height: 14 }}
-            onPress={() => navigation.navigate('Home')}
-          >
-            <Image style={{ height: '100%' }} source={closeICO} />
-          </Pressable>
+        <HeaderNavigate style={styles.headerNavigate} arrowBack >
           <AppText
             style={{
               color: '#000000',
@@ -67,37 +63,28 @@ export const BuyTickets = () => {
               marginRight: 'auto',
             }}
           >
-            Buy Tickets
+            Select tickets
+          </AppText>
+          <AppText>
+            1/3
           </AppText>
         </HeaderNavigate>
         <Wrapper style={styles.wrapper}>
           <View style={styles.textContainer}>
-            <View style={styles.inlineText}>
-              <AppText style={{ ...styles.textInfo, ...styles.right20 }}>
-                {dayjs(event.startDate).format('MMM Do YYYY, HH:mm')}
+            <View>
+              <AppText weight={500}>
+                {locationAndTime}
               </AppText>
-              <AppText style={styles.textInfo}>{event.address}</AppText>
+              <AppText size={16} weight={700} style={{ marginVertical: 5 }}>{params.event.name}</AppText>
+              <AppText>Sales end {salesEnd}</AppText>
             </View>
-            <AppText style={styles.textInfo}>
-              Tickets:{' '}
-              {`${tickets.reduce(
-                (calc, { totalCount }) => calc + totalCount,
-                0
-              )}/${tickets.reduce(
-                (calc, { currentCount }) => calc + currentCount,
-                0
-              )}`}
-            </AppText>
-            <AppText style={styles.textInfo}>
-              Sales end on{' '}
-              {dayjs(event.endDate).format('MMM Do, YYYY at HH:mm')}
-            </AppText>
           </View>
-          <View>
+          <View style={styles.ticketList}>
             {tickets.map((ticket) => (
               <View style={styles.ticket}>
                 <View>
                   <AppText style={styles.bold}>{ticket.name}</AppText>
+                  <AppText style={styles.textLight}>Tikcets: {ticket.currentCount}/{ticket.totalCount}</AppText>
                   <View style={styles.inlineText}>
                     <AppText style={styles.bold}>$ {ticket.price}</AppText>
                     <AppText style={styles.default}>
@@ -106,13 +93,8 @@ export const BuyTickets = () => {
                     </AppText>
                   </View>
                 </View>
-                <View style={styles.input}>
-                  <TextInput
-                    keyboardType='numeric'
-                    defaultValue='1'
-                    onChangeText={(text) => (ticket.count = Number(text))}
-                  />
-                  <SvgXml xml={bottomArrowIcon} />
+                <View>
+                  <RadioButton color={'#FF9100'} id={ticket.id} selected={ticket.id === selectTicket?.id} onClick={() => onSelectTicket(ticket)} />
                 </View>
               </View>
             ))}
@@ -121,7 +103,7 @@ export const BuyTickets = () => {
         <NextButton
           style={styles.button}
           onPress={() =>
-            navigation.navigate(Object.keys(params.event?.requiredAdditionalInfo || {}).some(key => Boolean(params.event.requiredAdditionalInfo[key])) ? 'BuyTickets2' : 'BuyTickets3', { event: params.event, tickets })
+            navigation.navigate(Object.keys(params.event?.requiredAdditionalInfo || {}).some(key => Boolean(params.event.requiredAdditionalInfo[key])) ? 'BuyTickets2' : 'BuyTickets3', { event: params.event, tickets: [selectTicket] })
           }
         >
           Next
@@ -147,13 +129,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   wrapper: {
-    marginTop: 100,
-    margin: 10,
+    marginTop: 120,
   },
   textContainer: {
-    paddingBottom: 15,
-    borderBottomColor: '#E0E0E0',
-    borderBottomWidth: 1,
+    padding: 16,
+    backgroundColor: '#FFDBAA',
+    borderRadius: 15
   },
   inlineText: {
     flexDirection: 'row',
@@ -167,21 +148,26 @@ const styles = StyleSheet.create({
     lineHeight: 25,
     color: '#5B5B5B',
   },
+  ticketList: {
+    backgroundColor: '#fff',
+    shadowOffset: 2,
+    shadowColor: '#00000011',
+    paddingHorizontal: 15,
+    marginVertical: 15,
+    borderRadius: 15
+  },
   ticket: {
     paddingVertical: 15,
-    borderBottomColor: '#E0E0E0',
-    borderBottomWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'center'
   },
   bold: {
     lineHeight: 22,
     fontWeight: 'bold',
-    color: '#5B5B5B',
   },
   default: {
     lineHeight: 22,
-    color: '#5B5B5B',
   },
   input: {
     flexDirection: 'row',
@@ -194,4 +180,8 @@ const styles = StyleSheet.create({
   button: {
     margin: 25,
   },
+  textLight: {
+    color: '#999999',
+    marginVertical: 3
+  }
 });
