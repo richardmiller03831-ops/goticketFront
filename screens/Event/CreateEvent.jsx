@@ -97,8 +97,8 @@ const Line = ({ style }) => (
 
 const CreateEvent = () => {
   const [name, setName] = useState('');
-  const [startDate, setStartDate] = useState(new Date().toISOString());
-  const [endDate, setEndDate] = useState(new Date().toISOString());
+  const [startDate, setStartDate] = useState('');
+  const [endDate, setEndDate] = useState('');
   const [address, setAddress] = useState('');
   const [description, setDescription] = useState('');
   const [minAge, setMinAge] = useState('');
@@ -214,10 +214,11 @@ const CreateEvent = () => {
       name: ticket.name,
       price: ticket.regularPrice,
       preOrderPrice: ticket.earlyPrice,
-      lastChancePrice: ticket.lastChancePrice,
-      preOrderCount: ticket.earlyQuantity,
-      regularCount: ticket.regularQuantity,
-      lastChanceQuantity: ticket.lastQuantity,
+      lastChancePrice: ticket.lastPrice,
+      // preOrderCount: ticket.earlyQuantity,
+      // regularCount: ticket.regularQuantity,
+      totalCount: ticket.regularQuantity,
+      // lastChanceQuantity: ticket.lastQuantity,
     }));
 
     const coupons = [];
@@ -226,18 +227,16 @@ const CreateEvent = () => {
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
 
-    console.log('tickets 2', tickets)
-
     const res = useQuery(
-      event.create(
+      event.create({
         name,
         description,
         description,
-        parsedStartDate,
-        parsedEndDate,
+        startDate: parsedStartDate,
+        endDate: parsedEndDate,
         filesToUpload,
-        eventType,
-        bankAccounts, // todo change that code to bankAccounts
+        type: eventType,
+        bank: bankAccounts, // todo change that code to bankAccounts
         address,
         isPrivate,
         undefined,
@@ -246,7 +245,7 @@ const CreateEvent = () => {
         tickets,
         coupons,
         editors
-      )
+  })
     );
   };
 
@@ -293,7 +292,7 @@ const CreateEvent = () => {
     },
     {
       id: 9,
-      value: 'Аrt',
+      value: 'Art',
       active: false,
     },
     {

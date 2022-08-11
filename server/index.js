@@ -64,7 +64,7 @@ const event = {
   getList: async (query = '') => await axios.get(`/event${query}`),
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post('/event/buy-tickets', data),
-  create: async (
+  create: async ({
     name,
     shortDescription,
     fullDescription,
@@ -79,9 +79,25 @@ const event = {
     location,
     tickets,
     coupons,
-    editors
-  ) => {
-    console.log('tickets', tickets);
+    editors,
+  }) => {
+    console.log('xdfsfdfs', {
+      name,
+      shortDescription,
+      fullDescription,
+      startDate,
+      endDate,
+      files,
+      type,
+      bank,
+      isPrivate,
+      isHidden,
+      requiredAdditionalInfo,
+      location,
+      tickets,
+      coupons,
+      editors,
+    });
     // console.log('asdasfafdfaad', {
     //   name,
     //   shortDescription,
@@ -108,22 +124,28 @@ const event = {
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
     // console.log('files', files);
-    files.forEach((file) => {
-      formData.append(`files`, {
-        uri: file.uri,
-        type: file.type,
-        name: file.name,
-        size: file?.size,
+    if (files) {
+      files.forEach((file) => {
+        formData.append(`files`, {
+          uri: file.uri,
+          type: file.type,
+          name: file.name,
+          size: file?.size,
+        });
       });
-    });
+    }
 
-    bank.forEach(({ value }) => {
-      formData.append('bank[]', value);
-    });
+    if (bank) {
+      bank.forEach(({ value }) => {
+        formData.append('bank[]', value);
+      });
+    }
     // formData.append('isHidden', isHidden);
-    type.forEach((value) => {
-      formData.append('type[]', value);
-    });
+    if (type) {
+      type.forEach((value) => {
+        formData.append('type[]', value);
+      });
+    }
 
     if (requiredAdditionalInfo) {
       for (const [key, value] of Object.entries(requiredAdditionalInfo)) {
@@ -142,7 +164,7 @@ const event = {
       tickets.forEach((ticket, index) => {
         if (ticket) {
           for (const [key, value] of Object.entries(ticket)) {
-            formData.append(`ticket[${index}][${key}]`, value);
+            formData.append(`tickets[${index}][${key}]`, value);
           }
         }
       });
@@ -165,13 +187,17 @@ const event = {
     //   "canBeBooked": true
     // }
 
-    coupons.forEach((coupon) => {
-      formData.append('coupons[]', coupon);
-    });
+    if (coupons) {
+      coupons.forEach((coupon) => {
+        formData.append('coupons[]', coupon);
+      });
+    }
 
-    editors.forEach((editor) => {
-      formData.append('editors[]', editor);
-    });
+    if (editors) {
+      editors.forEach((editor) => {
+        formData.append('editors[]', editor);
+      });
+    }
 
     // console.log(formData);
 
