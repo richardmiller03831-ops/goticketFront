@@ -12,6 +12,7 @@ import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import AppText from '@Components/AppText';
 import { Like } from '@Components/Like';
 import SelectedEventsCard from '@Screens/Profile/SelectedEvents/SelectedEventsCard';
+import { profile } from '@/server';
 
 const SelectedEvents = () => {
   const navigation = useNavigation();
@@ -23,56 +24,15 @@ const SelectedEvents = () => {
       location: 'Kyiv, Soborna, 6',
       reviews: '100',
     },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      reviews: '100',
-    },
   ]);
+
+  useEffect(() => {
+    (async function () {
+      // const res = await profile.getSelectedEvents();
+      // console.log('res', res);
+      // setCards();
+    })();
+  }, []);
 
   return (
     <Wrapper>
