@@ -9,7 +9,7 @@ import useQuery from '@Hooks/useQuery';
 import Toast from 'react-native-toast-message';
 import { event } from '@/server';
 import dayjs from 'dayjs';
-import crash from '@Assets/crashIMG.png';
+
 import SelectedEventsCard, {
   statusEnum,
 } from '@Screens/Profile/SelectedEvents/SelectedEventsCard';
@@ -39,7 +39,6 @@ const AllEventsTab = (props) => {
       const { data, ok, message } = await useQuery(event.geEvents());
 
       if (ok) {
-        console.log('data', data);
         const newData = data.map((item) => ({
           id: item.id,
           name: item.name,
@@ -124,7 +123,7 @@ const MyEventsTab = () => {
           date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
           location: item.address,
           requests: '0',
-          img: '',
+          img: item.demoLinks[0],
         }));
         setCards(newData);
         setLoading(false);

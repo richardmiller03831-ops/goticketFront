@@ -1,16 +1,7 @@
-import React, { useState } from 'react';
-import {
-  Dimensions,
-  FlatList,
-  SafeAreaView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import React, { useEffect, useMemo, useState } from 'react';
+import { FlatList, SafeAreaView, StyleSheet, Text, View } from 'react-native';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { Avatar } from '@Components/Profile/Avatar';
-import userIMG from '../../assets/User.png';
 import { ButtonFollowing } from '@Components/Profile/ButtonFollowing';
 import { TabsCustom } from '@Components/Tabs';
 import { useNavigation, useTheme } from '@react-navigation/native';
@@ -20,34 +11,13 @@ import { HeaderBack } from '@Components/HeaderBack';
 import arrowLeftWhite from '@Assets/svg/navigation/arrowLeftWhite.svg';
 import sharingWhite from '@Assets/svg/sharingWhite.svg';
 import SelectedEventsCard from '@Screens/Profile/SelectedEvents/SelectedEventsCard';
+import { user } from '@/server';
+import * as events from 'events';
+import dayjs from 'dayjs';
+import { Pressable } from 'react-native';
 
-const EventsRoute = () => {
-  const [cards, setCards] = useState([
-    {
-      id: 1,
-      name: 'Rhythm Büro: Natura 2022',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 2,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-    {
-      id: 3,
-      name: 'Rhythm Büro: Natura 2021',
-      date: 'Jul 3th 2022, 19:99',
-      location: 'Kyiv, Soborna, 6',
-      tickets: '1200/945',
-      price: '$ 56',
-    },
-  ]);
+const EventsRoute = (props) => {
+  const cards = useMemo(() => props.events, [props.events]);
 
   return (
     <View style={{ height: 400 }}>
@@ -57,10 +27,23 @@ const EventsRoute = () => {
           <SelectedEventsCard
             key={item.id}
             name={item.name}
-            date={item.date}
-            location={item.location}
-            img={''}
-          />
+            timeCity={item.timeCity}
+            img={item.img}
+          >
+            <Pressable onPress={() => false}>
+              <AppText
+                style={{
+                  fontSize: 14,
+                  fontWeight: '800',
+                  textTransform: 'uppercase',
+                  letterSpacing: 0.5,
+                  color: '#FF9100',
+                }}
+              >
+                buy tickets
+              </AppText>
+            </Pressable>
+          </SelectedEventsCard>
         )}
       />
     </View>
@@ -93,11 +76,40 @@ const OrganizerProfile = (props) => {
     { key: 'events', title: 'Events' },
     { key: 'about', title: 'About' },
   ]);
+  const [userInfo, setUserInfo] = useState({
+    name: '',
+    following: false,
+    countFollowers: 0,
+    avatar: '',
+    events: [],
+  });
 
   const renderScene = SceneMap({
-    events: EventsRoute,
+    events: () => <EventsRoute events={userInfo.events} />,
     about: AboutRoute,
   });
+
+  useEffect(() => {
+    (async function () {
+      const { data } = await user.getUser(1);
+      console.log('res', data);
+      setUserInfo({
+        name: data.name,
+        following: false,
+        countFollowers: 0,
+        avatar: data.avatar,
+        events: data['events'].map((item) => ({
+          id: item.id,
+          name: item.name,
+          timeCity: `${item.address.split(',')[0]} — ${dayjs(
+            item.createDate
+          ).format('MMM D, HH:mm')}`,
+          isLike: false,
+          img: item?.demoLinks[0],
+        })),
+      });
+    })();
+  }, []);
 
   return (
     <View>
@@ -119,10 +131,12 @@ const OrganizerProfile = (props) => {
 
       <View style={styles(theme).containerHeading}>
         <View style={styles(theme).container}>
-          <Avatar name='Emillia Clarke' img={userIMG} />
+          <Avatar name={userInfo.name} img={userInfo.avatar} />
           <View style={styles(theme).infoContent}>
-            <Text style={styles(theme).infoCount}>12 444 followers </Text>
-            <ButtonFollowing onPress={() => alert('Following')} />
+            <Text style={styles(theme).infoCount}>
+              {userInfo.countFollowers} followers
+            </Text>
+            <ButtonFollowing onPress={() => false} />
           </View>
         </View>
       </View>
@@ -132,7 +146,7 @@ const OrganizerProfile = (props) => {
           <TabsCustom
             renderScene={renderScene}
             routes={routes}
-            defaultIndex={props.route.params.defaultIndex || 0}
+            defaultIndex={0}
           />
         </View>
       </SafeAreaView>

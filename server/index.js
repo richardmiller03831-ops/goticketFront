@@ -21,7 +21,7 @@ const auth = {
 };
 
 const user = {
-  getUser: async (id) => await axios.get(`/user/${id}`),
+  getUser: async (id) => await axios.get(`/user?id=${id}`),
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
   addPayment: async (data) => await axiosJwt.post('/user/add-payment', data),
   getPayments: async () => await axiosJwt.get('/user/payments'),
@@ -45,6 +45,7 @@ const guest = {
 
 const profile = {
   updateProfile: async (data) => await axiosJwt.put('/user/profile', data),
+  // getSelectedEvents: async () => await axiosJwt.get('/user/payments/selected'),
 };
 
 const ticket = {
@@ -90,7 +91,6 @@ const event = {
     formData.append('fullDescription', fullDescription);
     formData.append('startDate', startDate);
     formData.append('endDate', endDate);
-    console.log('files', files);
     files.forEach((file) => {
       formData.append(`files`, {
         uri: file.uri,
@@ -161,7 +161,7 @@ const event = {
 };
 
 const staticFile = {
-    getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`
-}
+  getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`,
+};
 
 export { auth, user, guest, ticket, event, profile, bank, staticFile };
