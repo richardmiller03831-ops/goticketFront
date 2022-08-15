@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { SvgXml } from 'react-native-svg';
 import AppText from '../AppText';
 import { HeaderNavigate } from '../Profile/HeaderNavigate';
 import arrowBackIcon from '@Assets/arrowBackIcon.svg';
 import { useNavigation } from '@react-navigation/native';
 import { AppIconInput } from '../AppIconInput';
-import gpsIcon from '@Assets/gpsIcon.svg';
 import { store, useSnapshot } from '@/globalState';
 import * as Location from 'expo-location';
 
@@ -15,6 +13,7 @@ import { Wrapper } from '@Components/Wrapper';
 
 import searchIcon from '@Assets/searchIcon.svg';
 import { Divider } from '@react-native-material/core';
+import {Button} from "@Components/UI";
 
 const renderItem = ({ item }) => {
   return (
@@ -33,7 +32,6 @@ const renderItem = ({ item }) => {
   );
 };
 export const CitySelect = () => {
-  const snapshot = useSnapshot(store);
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
   const [popularLocations, setPopularLocations] = useState([
@@ -124,23 +122,12 @@ export const CitySelect = () => {
           onChangeText={setSearchText}
           value={searchText}
           placeholder='Find events in...'
-          style={{ marginBottom: 22 }}
+          style={{ marginBottom: 20 }}
         />
-        <View>
-          <Pressable
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              flexDirection: 'row',
-            }}
-            onPress={getLocation}
-          >
-            <AppText style={{ fontSize: 14 }}>Use current location</AppText>
-            <SvgXml xml={gpsIcon} />
-          </Pressable>
-        </View>
 
-        <Divider style={{ marginTop: 24, marginBottom: 28 }} />
+        <Button variant='text' onPress={getLocation} styleText={{ fontWeight: '400' }}>Use current location</Button>
+
+        <Divider style={{marginBottom: 28 }} />
 
         <AppText weight={500} style={{ marginBottom: 20 }}>
           Popular locations

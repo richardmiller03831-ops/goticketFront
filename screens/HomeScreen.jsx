@@ -2,12 +2,12 @@ import React from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Image, Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import searchIcon from '@Assets/searchIcon.svg';
 import locationIcon from '@Assets/locationIcon.svg';
-import filtersSVG from '@Assets/filters.svg';
+import filtersSVG from '@Assets/filter.svg';
 
 import AppText from '@Components/AppText';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
@@ -65,7 +65,9 @@ const styles = StyleSheet.create({
     height: 45,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#636366',
+    backgroundColor: '#FF9100',
+    borderTopLeftRadius: 15,
+    borderTopRightRadius: 15
   },
 });
 

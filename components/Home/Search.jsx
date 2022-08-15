@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {HeaderNavigate} from '@Components/Profile/HeaderNavigate';
 import {
-    Image,
     Pressable,
     StyleSheet,
     View,
@@ -12,7 +11,6 @@ import AppText from '@Components/AppText';
 import {Wrapper} from '@Components/Wrapper';
 import arrowBackIcon from '@Assets/arrowBackIcon.svg';
 import {SvgXml} from 'react-native-svg';
-import {Like} from '@Components/Like';
 import {SearchBackdrop} from './SearchBackdrop';
 import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
 import {useNavigation} from '@react-navigation/native';
@@ -22,93 +20,20 @@ import dayjs from 'dayjs';
 import {store, useSnapshot} from '@/globalState';
 
 import searchIcon from '@Assets/searchIcon.svg';
-import searchCrash from '@Assets/searchCrash.svg';
 import useQuery from '@/hooks/useQuery';
 import {event} from '@/server';
 import objectToQuery from "@Helpers/objectToQuery";
-
-const SearchCard = ({name = '', date = '', location = '', img = null}) => {
-    return (
-        <View
-            style={{
-                paddingLeft: 10,
-                paddingRight: 10,
-            }}
-        >
-            <View
-                style={{
-                    display: 'flex',
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                }}
-            >
-                <View>
-                    <View style={{width: 126, height: 102, marginRight: 14}}>
-                        {img ? (
-                            <Image source={img}/>
-                        ) : (
-                            <SvgXml xml={searchCrash} height='100%' width='100%'/>
-                        )}
-                    </View>
-                </View>
-                <View>
-                    <View style={styles.info}>
-                        <AppText
-                            weight={500}
-                            style={{
-                                fontSize: 16,
-                                color: '#4F4F4F',
-                                lineHeight: 19,
-                                flexWrap: 'wrap',
-                                marginBottom: 6,
-                            }}
-                        >
-                            {name}
-                        </AppText>
-
-                        <AppText style={[styles.textInfo, {marginBottom: 2}]}>
-                            {date}
-                        </AppText>
-                        <AppText style={[styles.textInfo, {marginBottom: 6}]}>
-                            {location}
-                        </AppText>
-                        <View
-                            style={{
-                                display: 'flex',
-                                flexDirection: 'row',
-                                justifyContent: 'space-between',
-                                alignItems: 'flex-end',
-                            }}
-                        >
-                            <Pressable onPress={() => alert('GO TO TICKETS')}>
-                                <AppText
-                                    weight={500}
-                                    size={12}
-                                    style={{textTransform: 'uppercase'}}
-                                >
-                                    Go to tickets
-                                </AppText>
-                            </Pressable>
-                            {/* <View style={{ marginLeft: 10 }}> */}
-                            <Like style={{right: 0}}/>
-                            {/* </View> */}
-                        </View>
-                    </View>
-                </View>
-            </View>
-        </View>
-    );
-};
+import EventItem from "@Components/Event/EventItem";
 
 const renderItem = ({item}) => {
-    const formattedDate = dayjs(item.date).format('MMM DD, YYYY at HH:mm');
+    const formattedDate = dayjs(item.date).format('MMM DD, HH:mm');
 
     return (
-        <View style={{marginBottom: 10}}>
-            <SearchCard
-                name={item.name}
-                date={formattedDate}
-                location={item.location}
+        <View style={{marginBottom: 5}}>
+            <EventItem
+                event={
+                    {...item, date: formattedDate}
+                }
             />
         </View>
     );
@@ -180,7 +105,7 @@ export const HomeSearch = () => {
                         <SvgXml xml={bottomArrowIcon}/>
                     </Pressable>
                 </HeaderNavigate>
-                <Wrapper style={{marginTop: 70}}>
+                <Wrapper style={{marginTop: 80}}>
                     <AppIconInput
                         icon={searchIcon}
                         onChangeText={setSearchText}
@@ -208,7 +133,7 @@ export const HomeSearch = () => {
                         </Pressable>
                     </View>
                 </Wrapper>
-                <View style={{paddingBottom: 330}}>
+                <View style={{paddingBottom: 330, marginHorizontal: 15}}>
                     <FlatList
                         data={cards}
                         renderItem={renderItem}
@@ -233,9 +158,10 @@ const styles = StyleSheet.create({
     },
     headerNavigate: {
         width: '100%',
-        height: 70,
+        height: 100,
         alignItems: 'flex-end',
         paddingHorizontal: 25,
+        paddingBottom: 25,
         position: 'absolute',
         zIndex: 2,
         backgroundColor: 'white',

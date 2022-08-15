@@ -7,15 +7,12 @@ import {
     StyleSheet, Vibration,
     View,
 } from 'react-native';
-import { NextButton } from '@Components/NextButton';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import closeICO from '@Assets/close.png';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import CheckBox from 'react-native-check-box';
 import { useNavigation } from '@react-navigation/native';
 import { Calendar } from 'react-native-calendars';
-
 import getTimeForCalendar from '@Helpers/getTimeForCalendar';
 import { Slider } from '@miblanchard/react-native-slider';
 import dayjs from 'dayjs';
@@ -23,67 +20,9 @@ import isSameOrAfter from 'dayjs/plugin/isSameOrAfter';
 import { actions } from '@/actions';
 import { store, useSnapshot } from '@/globalState';
 import Selector from "@Components/Selector";
+import { CheckBox, Button } from "@Components/UI";
+import SliderContainer from "@Components/UI/SliderContainer";
 
-const DEFAULT_VALUE = 100;
-const borderWidth = 2;
-const trackMarkStyles = StyleSheet.create({
-  activeMark: {
-    borderColor: 'red',
-    borderWidth,
-    left: -borderWidth / 2,
-  },
-  inactiveMark: {
-    borderColor: 'grey',
-    borderWidth,
-    left: -borderWidth / 2,
-  },
-});
-
-const SliderContainer = (props) => {
-  const { caption, sliderValue, trackMarks } = props;
-  const [value, setValue] = React.useState(
-    sliderValue ? sliderValue : DEFAULT_VALUE
-  );
-  let renderTrackMarkComponent;
-
-  if (trackMarks?.length && (!Array.isArray(value) || value?.length === 1)) {
-    renderTrackMarkComponent = (index) => {
-      const currentMarkValue = trackMarks[index];
-      const currentSliderValue =
-        value || (Array.isArray(value) && value[0]) || 0;
-      const style =
-        currentMarkValue > Math.max(currentSliderValue)
-          ? trackMarkStyles.activeMark
-          : trackMarkStyles.inactiveMark;
-      return <View style={style} />;
-    };
-  }
-
-  const renderChildren = () => {
-    return React.Children.map(props.children, (child) => {
-      if (!!child && child.type === Slider) {
-        return React.cloneElement(child, {
-          onValueChange: setValue,
-          renderTrackMarkComponent,
-          trackMarks,
-          value,
-        });
-      }
-
-      return child;
-    });
-  };
-
-  return (
-    <View style={styles.sliderContainer}>
-      <View style={styles.titleContainer}>
-        <AppText>{caption}</AppText>
-        <AppText>{Array.isArray(value) ? value.join(' - ') : value}</AppText>
-      </View>
-      {renderChildren()}
-    </View>
-  );
-};
 
 const Block = ({ title, children, style }) => {
   return (
@@ -133,12 +72,20 @@ const getMarkers = ({start, end, onHold, currentDate}) => {
                 customTextStyle: { color: "#000" }}}
     }
 
-    let dateRange = {...dateDefault, [start]: {color: "#FF9100", startingDay: true}, [end]: {color: "#FF9100", endingDay: true}};
+    const styleRange = {
+        borderRadius: 10,
+        backgroundColor: '#FF9100',
+    }
+
+    let dateRange = {...dateDefault,
+        [start]: {color: "#FF9100", startingDay: true,  customContainerStyle: styleRange},
+        [end]: {color: "#FF9100", endingDay: true, customContainerStyle: styleRange}
+    };
 
     let startDate = dayjs(start).startOf('day').add(1, 'days');
     const endDate = dayjs(end).startOf('day');
     while (endDate.isAfter(startDate)) {
-        Object.assign(dateRange, { [startDate.format('YYYY-MM-DD')]: { selected: true, color: '#FFDBAA', customTextStyle: { color: "#000" } } });
+        Object.assign(dateRange, { [startDate.format('YYYY-MM-DD')]: { selected: true, color: '#F6F6F6', customTextStyle: { color: "#000" } } });
         startDate = startDate.add(1, 'days');
     }
 
@@ -190,21 +137,19 @@ const DateBlock = ({ value: { dateType, date }, onChangeDateType, onChangeDate }
       <View style={{ flexDirection: 'row', marginBottom: 28 }}>
         <View style={[styles.checkBoxContainer]}>
           <CheckBox
-            checkedCheckBoxColor='#4F4F4F'
             onClick={ofTheEvent}
             isChecked={isOfTheEvent}
           />
-          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
+          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 5 }}>
             of the event
           </AppText>
         </View>
         <View style={styles.checkBoxContainer}>
           <CheckBox
-            checkedCheckBoxColor='#4F4F4F'
             onClick={ofAdding}
             isChecked={isOfAdding}
           />
-          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 14 }}>
+          <AppText style={{ fontSize: 12, color: '#828282', marginLeft: 5 }}>
             of adding
           </AppText>
         </View>
@@ -229,8 +174,6 @@ const DateBlock = ({ value: { dateType, date }, onChangeDateType, onChangeDate }
       </View>
 
       <Calendar
-        // Minimum date that can be selected, dates before minDate will be grayed out. Default = undefined
-
         minDate={isOfTheEvent && !isOfAdding ? currentDate : undefined}
         monthFormat={'MMMM yyyy'}
         current={currentDate}
@@ -365,7 +308,6 @@ const TicketsOfEvent = ({ value, onChange }) => {
       {checkBoxes.map((item) => (
         <View key={item.id} style={styles.checkBoxContainer}>
           <CheckBox
-            checkedCheckBoxColor='#4F4F4F'
             onClick={() => onlyInStock(item.id)}
             isChecked={item.active}
           />
@@ -386,17 +328,18 @@ const PlaceSlider = ({ value, onChange }) => {
         show places near you at a distance, km
       </AppText>
       <AppText style={styles.placeText}>min —100m, max — 400m</AppText>
-      <SliderContainer trackMarks={[100, 200, 300, 400]}>
+      <SliderContainer trackMarks={[100, 200, 300, 400]} sliderValue={value}>
         <Slider
           animateTransitions
-          maximumTrackTintColor='#d3d3d3'
+          maximumTrackTintColor='#DCDCDC'
           maximumValue={400}
-          minimumTrackTintColor='#1fb28a'
+          minimumTrackTintColor='#FF9100'
           minimumValue={100}
           step={2}
-          thumbTintColor='#1a9274'
+          thumbTintColor='#FF9100'
           value={[value]}
           onSlidingComplete={(date) => onChange(date[0])}
+          onValueChange={(date) => console.log(date)}
         />
       </SliderContainer>
     </View>
@@ -413,7 +356,6 @@ const TicketsBlock = ({ value, onChange }) => {
     <View style={{ flexDirection: 'row' }}>
       <View style={styles.checkBoxContainer}>
         <CheckBox
-          checkedCheckBoxColor='#4F4F4F'
           onClick={onlyInStock}
           isChecked={value}
         />
@@ -493,7 +435,7 @@ export const HomeFilters = () => {
               onChange={(value) => changeFiltersValue({ onlyInStock: value })}
             />
           </Block>
-          <NextButton onPress={addFilters}>Add filter</NextButton>
+          <Button onPress={addFilters}>Add filter</Button>
         </Wrapper>
       </ScrollView>
     </SafeAreaView>
@@ -510,6 +452,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
     backgroundColor: 'white',
+  },
+  sliderContainer: {
+    marginHorizontal: 10
   },
 
   checkBoxWrapper: {
