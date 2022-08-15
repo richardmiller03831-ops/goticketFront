@@ -54,8 +54,30 @@ import Wallet from '@Screens/Profile/Wallet';
 import AddCard from '@Screens/CardPatment/AddCard';
 import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
 import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
+import messaging from '@react-native-firebase/messaging';
+import PushNotification from 'react-native-push-notification';
 
 const Stack = createNativeStackNavigator();
+
+async function requestUserPermission() {
+  const authStatus = await messaging().requestPermission();
+  const enabled =
+    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+    authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+  if (enabled) {
+    console.log('Authorization status:', authStatus);
+  }
+}
+
+async function getPushData(message) {
+  PushNotification.localNotification({
+    message: message.notification.body,
+    title: message.notification.title,
+    ...message,
+  });
+  console.log(message);
+}
 
 const App = () => {
   const { authorized } = useSnapshot(store);
@@ -65,6 +87,14 @@ const App = () => {
     Roboto_500Medium,
     Roboto_700Bold,
   });
+
+  useEffect(() => {
+    (async () => {
+      await requestUserPermission();
+      messaging().onMessage(getPushData);
+      messaging().setBackgroundMessageHandler(getPushData);
+    })();
+  }, []);
 
   useEffect(() => {
     (async () => {
