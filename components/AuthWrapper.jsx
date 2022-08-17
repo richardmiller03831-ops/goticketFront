@@ -1,9 +1,9 @@
 import React from 'react';
-import { StyleSheet, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet} from 'react-native';
 import { Text, View } from 'react-native';
 
 import AuthSkipButton from './AuthSkipButton';
-import { NextButton } from './NextButton';
+import {Button} from "@Components/UI";
 
 const AuthWrapper = ({
   title,
@@ -26,7 +26,7 @@ const AuthWrapper = ({
           ]}
         >
           <View>
-            <NextButton onPress={onContinueClick} />
+            <Button onPress={onContinueClick}>Continue</Button>
             <AuthSkipButton />
           </View>
         </View>

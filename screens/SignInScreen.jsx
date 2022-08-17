@@ -3,6 +3,7 @@ import PhoneInput from 'react-native-phone-input';
 import { StyleSheet, Text, View } from 'react-native';
 
 import AuthWrapper from '@Components/AuthWrapper';
+import stylization from "@Helpers/stylization";
 
 const SignIn = ({ handleGetCode }) => {
   const [phoneNumber, setPhoneNumber] = useState('');
@@ -24,9 +25,6 @@ const SignIn = ({ handleGetCode }) => {
       onContinueClick={getCode}
     >
       <View style={[styles.formControl, styles.inputColor]}>
-        <Text style={[styles.label, styles.endLabel, styles.basic]}>
-          Phone number
-        </Text>
         <PhoneInput
           style={[styles.input]}
           onChangePhoneNumber={setPhoneNumber}
@@ -40,7 +38,7 @@ const SignIn = ({ handleGetCode }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const styles = stylization(() => ({
   phoneInput: {
     marginBottom: 27,
     marginHorizontal: 'auto',
@@ -80,13 +78,11 @@ const styles = StyleSheet.create({
     color: 'rgba(0, 0, 0, 0.5)',
   },
   input: {
-    paddingHorizontal: 10,
-    paddingTop: 10,
-    paddingBottom: 4,
-    height: 36,
+    paddingHorizontal: 20,
+    height: 64,
     borderWidth: 1,
-    borderRadius: 5,
+    borderRadius: 15,
   },
-});
+}));
 
 export default SignIn;

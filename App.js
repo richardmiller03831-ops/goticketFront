@@ -30,7 +30,7 @@ import { FollowingOrganizersEvents } from '@Screens/FavOrganizers/FollowingOrgan
 import initApp from './initApp';
 import NotificationsScene from '@Screens/Notifications/Notifications';
 import OrganizerProfile from '@Screens/OrganizerProfile/OrganizerProfile';
-import { HomeFilters } from '@/components/Home/Filters';
+import { HomeFilters } from '@Components/Home/Filter/Filters';
 import EventHistory from '@Screens/Profile/EventHistory';
 import SelectedEvents from '@Screens/Profile/SelectedEvents/SelectedEvents';
 import AddBankAccount from '@Screens/BankAccounts/AddBankAccount';

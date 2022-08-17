@@ -25,7 +25,7 @@ const styleThumb = stylization({
     },
     text: {
         color: '#FFF'
-    }
+    },
 })
 
 

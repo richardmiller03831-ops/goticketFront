@@ -7,6 +7,8 @@ export const ThemeOptions = {
   colors: {
     ...DefaultTheme.colors,
     primary: '#FF9100',
+    primaryLight: 'rgba(255, 145, 0, 0.15)',
     text: '#000',
+    background: '#FFFFFF'
   },
 };

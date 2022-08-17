@@ -24,7 +24,7 @@ const styles = stylization({
         marginRight: 3,
         marginLeft: 2,
         marginVertical: 3
-    }
+    },
 })
 
 export default CheckBox;
