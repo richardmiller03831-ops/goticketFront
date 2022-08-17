@@ -21,16 +21,8 @@ const SignUpProfileContainer = ({ route }) => {
     }
   }, [phoneNumber]);
 
-  const handleSignUp = async (
-    name,
-    surname,
-    email,
-    birthdate,
-    IDcode,
-    instagram,
-    sex
-  ) => {
-    if (!name || !surname) {
+  const handleSignUp = async (dataPerson) => {
+    if (!dataPerson.name || !dataPerson.surname) {
       Toast.show({
         type: 'error',
         text1: 'Name and surname is required',
@@ -38,7 +30,7 @@ const SignUpProfileContainer = ({ route }) => {
       return;
     }
 
-    if (email && !isValid.email(email)) {
+    if (dataPerson.email && !isValid.email(dataPerson.email)) {
       Toast.show({
         type: 'error',
         text1: 'Write correct email',
@@ -46,18 +38,10 @@ const SignUpProfileContainer = ({ route }) => {
       return;
     }
 
+      console.log({...dataPerson, birthdate: '2022-02-24T02:00:00.777Z', phone: phoneNumber})
+
     const { ok, data, message } = await useQuery(
-      auth.signUp(
-        name,
-        surname,
-        phoneNumber,
-        email,
-        birthdate,
-        IDcode,
-        undefined,
-        instagram,
-        (sex = sex === 'selectSex' ? undefined : sex)
-      )
+      auth.signUp({...dataPerson, birthdate: '2022-02-24T02:00:00.777Z', phone: phoneNumber})
     );
 
     if (!ok) {

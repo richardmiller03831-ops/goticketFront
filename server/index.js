@@ -8,16 +8,7 @@ const auth = {
   getCode: async (phone) => await axios.post('/auth/send-code', { phone }),
   signIn: async (phone, code) =>
     await axios.post('/auth/login', { phone, code }),
-  signUp: async (name, surname, phone, email, birthday, IDcode, instagram) =>
-    await axios.post('/auth/register', {
-      name,
-      surname,
-      phone,
-      email,
-      birthday,
-      IDcode,
-      instagram,
-    }),
+  signUp: async (data) => await axios.post('/auth/register', data),
 };
 
 const user = {
