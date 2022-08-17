@@ -66,17 +66,26 @@ async function requestUserPermission() {
     authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
   if (enabled) {
-    console.log('Authorization status:', authStatus);
+    console.log('authStatus', authStatus);
   }
 }
 
 async function getPushData(message) {
+  PushNotification.createChannel({
+    channelId: 'default_notification_channel_id',
+    channelName: 'default_notification_channel',
+  });
+
+  PushNotification.getChannels((channels) => console.log('channels', channels));
+
   PushNotification.localNotification({
     message: message.notification.body,
     title: message.notification.title,
+    channelId: 'default_notification_channel_id',
     ...message,
   });
-  console.log(message);
+
+  console.log('getPushData message', message);
 }
 
 const App = () => {
