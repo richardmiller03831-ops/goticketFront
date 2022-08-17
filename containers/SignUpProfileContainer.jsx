@@ -38,10 +38,8 @@ const SignUpProfileContainer = ({ route }) => {
       return;
     }
 
-      console.log({...dataPerson, birthdate: '2022-02-24T02:00:00.777Z', phone: phoneNumber})
-
     const { ok, data, message } = await useQuery(
-      auth.signUp({...dataPerson, birthdate: '2022-02-24T02:00:00.777Z', phone: phoneNumber})
+      auth.signUp({...dataPerson, phone: phoneNumber})
     );
 
     if (!ok) {

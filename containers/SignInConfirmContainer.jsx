@@ -7,6 +7,7 @@ import useQuery from '@Hooks/useQuery';
 import SignInConfirmScreen from '@Screens/SignInConfirmScreen';
 import { auth } from '@/server';
 import { actions } from '@/actions';
+import messaging from '@react-native-firebase/messaging';
 
 const SignInConfirmContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
@@ -20,8 +21,10 @@ const SignInConfirmContainer = ({ route }) => {
   }, [phoneNumber]);
 
   const handleConfirm = async (code) => {
+    const token = await messaging().getToken()
+
     const { ok, data, message } = await useQuery(
-      auth.signIn(phoneNumber, Number(code))
+      auth.signIn(phoneNumber, Number(code), token)
     );
 
     if (!ok) {
