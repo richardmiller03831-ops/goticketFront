@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import Selector from '@Components/Selector';
+import Selector from '@Components/UI/Selector';
 import { FlatList } from 'react-native';
 import GuestItem from '@Components/Event/GuestItem';
 import { Wrapper } from '@Components/Wrapper';

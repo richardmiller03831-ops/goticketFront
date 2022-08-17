@@ -1,7 +1,5 @@
-import React, { useState } from 'react';
+import React  from 'react';
 import {
-  Image,
-  Pressable,
   SafeAreaView,
   StyleSheet,
   TextInput,
@@ -9,28 +7,19 @@ import {
 } from 'react-native';
 import { NextButton } from '@Components/NextButton';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
-import closeICO from '@Assets/close.png';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import CheckBox from 'react-native-check-box';
-import { useNavigation } from '@react-navigation/native';
-import AppInput from '../AppInput';
-import optional from '@Assets/optional.svg';
-import { SvgXml } from 'react-native-svg';
+import {useNavigation, useRoute} from '@react-navigation/native';
+import TicketInfoBottomBlock from "@Components/Home/TicketInfoBottomBlock";
 
 export const BuyTickets2 = () => {
   const navigation = useNavigation();
+  const { params: {event, tickets} } = useRoute();
 
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate}>
-          <Pressable
-            style={{ height: 14 }}
-            onPress={() => navigation.navigate('Home')}
-          >
-            <Image style={{ height: '100%' }} source={closeICO} />
-          </Pressable>
+        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.navigate('Home')} arrowBack>
           <AppText
             style={{
               color: '#000000',
@@ -40,53 +29,34 @@ export const BuyTickets2 = () => {
               marginRight: 'auto',
             }}
           >
-            Buy Tickets
+            Info
           </AppText>
+          <AppText>2/3</AppText>
         </HeaderNavigate>
         <Wrapper style={styles.wrapper}>
-          <View style={styles.ticket}>
-            <View>
-              <View style={styles.inlineText}>
-                <AppText style={styles.default}>
-                  {'Jul 3th 2022, 19:00 2 hours'}
-                </AppText>
-                <AppText style={styles.bold}>{'BOOKED'}</AppText>
-              </View>
-              <View style={styles.inlineText}>
-                <AppText style={styles.default}>{'Kyiv, Soborna, 6'}</AppText>
-                <AppText style={styles.default}>{'VIP'}</AppText>
-              </View>
-            </View>
-            <View style={styles.flexEnd}>
-              <AppText>{'1/2'}</AppText>
-              <View style={styles.inlineText}>
-                <View style={{ ...styles.inlineText, ...styles.right20 }}>
-                  <AppText style={styles.default}>Service </AppText>
-                  <AppText style={styles.bold}>$ {12} </AppText>
-                </View>
-                <View style={styles.inlineText}>
-                  <AppText style={styles.default}>Tickets </AppText>
-                  <AppText style={styles.bold}>$ {56} </AppText>
-                </View>
-              </View>
-            </View>
-          </View>
-          <View>
-            <View style={styles.label}>
-              <AppText style={styles.bold}>
-                Additional info for organizers{' '}
-              </AppText>
-              <SvgXml xml={optional} />
-            </View>
+          <View style={styles.additional}>
+            <AppText size={12} style={styles.additionalText}>
+              Description of additional information for organizers
+              Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros doneVestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros done
+            </AppText>
             <TextInput style={styles.input} multiline />
           </View>
         </Wrapper>
-        <NextButton
-          style={styles.button}
-          onPress={() => navigation.navigate('BuyTickets3')}
-        >
-          Next
-        </NextButton>
+        <View style={styles.bottom}>
+          <NextButton
+              style={styles.button}
+          >
+            ADD ONE MORE TICKET
+          </NextButton>
+          <NextButton
+              variant={'text'}
+              style={[styles.button, styles.nextButton]}
+              onPress={() => navigation.navigate('BuyTickets3', { event, tickets })}
+          >
+            Next
+          </NextButton>
+          <TicketInfoBottomBlock tickets={tickets} event={event} />
+        </View>
       </View>
     </SafeAreaView>
   );
@@ -139,20 +109,45 @@ const styles = StyleSheet.create({
     color: '#5B5B5B',
   },
   button: {
-    margin: 25,
+    marginHorizontal: 25,
   },
-  label: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  nextButton: {
+    borderColor: '#00000011',
+    borderWidth: 1,
+    backgroundColor: '#fff'
+  },
+  additional: {
     marginBottom: 10,
   },
+  additionalText: {
+    marginVertical: 10,
+    marginHorizontal: 10
+  },
   input: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 5,
+    padding: 10,
     borderColor: '#E0E0E0',
+    backgroundColor: '#FFFFFF',
     borderRadius: 8,
     borderWidth: 1,
-    minHeight: 150,
+    minHeight: 100,
   },
+  ticketInfo: {
+    backgroundColor: '#FFF',
+    paddingHorizontal: 25,
+    paddingBottom: 30,
+    paddingTop: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderTopRightRadius: 16,
+    borderTopLeftRadius: 16
+  },
+  ticketInfoFirstBlock: {
+    backgroundColor: '#F6F6F6',
+    borderRadius: 10,
+    padding: 12
+  },
+  ticketInfoSecondBlock: {
+    justifyContent: 'center',
+    width: '50%'
+  }
 });

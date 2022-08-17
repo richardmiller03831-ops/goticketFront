@@ -41,13 +41,14 @@ const SelectedEventsCard = (props) => {
     name = '',
     date = '',
     location = '',
+    timeCity = '',
     img,
     hiding,
     status,
     children,
   } = props;
   const theme = useTheme();
-  const dateTime = `${location.split(',')[0]} — ${date}`;
+  const dateTime = timeCity || `${location.split(',')[0]} — ${date}`;
 
   return (
     <View style={styles(theme).container}>
@@ -81,7 +82,7 @@ const SelectedEventsCard = (props) => {
         <View style={{ width: '70%' }}>
           <AppText style={styles(theme).textInfo}>{dateTime}</AppText>
           <AppText style={styles(theme).boldText}>{name}</AppText>
-          {children}
+          <View style={{ marginTop: 'auto' }}>{children}</View>
         </View>
         <Like
           style={{ paddingTop: 0, zIndex: 3, right: 5 }}

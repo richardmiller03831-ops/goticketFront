@@ -5,42 +5,28 @@ import AppInput from '@Components/AppInput';
 import AppPicker from '@Components/AppPicker';
 
 const SignUpProfileScreen = ({ handleSignUp }) => {
-  const [name, setName] = useState('');
-  const [surname, setSurname] = useState('');
-  const [email, setEmail] = useState('');
-  const [birthday, setBirthday] = useState('');
-  const [idCode, setIdCode] = useState('');
-  const [instagram, setInstagram] = useState('');
-  const [selectedSex, setSelectedSex] = useState('selectSex');
+  const [data, setData] = useState({
+      name: '',
+      surname: '',
+      email: '',
+      birthdate: '',
+      IDCode: '',
+      instagram: '',
+      sex: 'selectSex'
+  });
 
-  useEffect(() => {
-    return () => {
-      setName('');
-      setSurname('');
-      setEmail('');
-      setBirthday('');
-      setIdCode('');
-      setInstagram('');
-      setSelectedSex('selectSex');
-    };
-  }, []);
+  const handlerDataChange = (filed) => (value) => {
+      setData((prev) => ({...prev, [filed]: value}))
+  }
 
   const sexItems = [
-    { label: 'Select sex', value: 'selectSex' },
-    { label: 'Male', value: 'male' },
-    { label: 'Female', value: 'female' },
+    { label: 'Select sex', value: 'unknown' },
+    { label: 'Male', value: 'men' },
+    { label: 'Female', value: 'women' },
   ];
 
   const signUp = () => {
-    handleSignUp(
-      name,
-      surname,
-      email,
-      birthday,
-      idCode,
-      instagram,
-      selectedSex
-    );
+    handleSignUp(data);
   };
 
   return (
@@ -51,35 +37,35 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
         onContinueClick={signUp}
         buttonsAlign={'flex-start'}
       >
-        <AppInput label='Name*' onChangeText={setName} value={name} />
-        <AppInput label='Surname*' onChangeText={setSurname} value={surname} />
+        <AppInput label='Name*' onChangeText={handlerDataChange('name')} value={data.name} />
+        <AppInput label='Surname*' onChangeText={handlerDataChange('surname')} value={data.surname} />
         <AppInput
           label='Email'
           inputProps={{ keyboardType: 'email-address' }}
-          onChangeText={setEmail}
-          value={email}
+          onChangeText={handlerDataChange('email')}
+          value={data.email}
         />
         <AppInput
           label='Birthday'
           inputProps={{ keyboardType: 'numeric' }}
-          onChangeText={setBirthday}
-          value={birthday}
+          onChangeText={handlerDataChange('birthdate')}
+          value={data.birthdate}
         />
         <AppInput
           label='ID code'
           inputProps={{ keyboardType: 'numeric' }}
-          onChangeText={setIdCode}
-          value={idCode}
+          onChangeText={handlerDataChange('IDCode')}
+          value={data.IDCode}
         />
         <AppInput
           label='Instagram'
-          onChangeText={setInstagram}
-          value={instagram}
+          onChangeText={handlerDataChange('instagram')}
+          value={data.instagram}
         />
         <AppPicker
           items={sexItems}
-          selectedValue={selectedSex}
-          onValueChange={setSelectedSex}
+          selectedValue={data.sex}
+          onValueChange={handlerDataChange('sex')}
           style={styles.appPicker}
         />
       </AuthWrapper>

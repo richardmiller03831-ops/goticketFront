@@ -1,57 +1,49 @@
 import React, { useState } from 'react';
 import {
-  Image,
-  Pressable,
-  SafeAreaView,
-  StyleSheet,
-  TextInput,
-  View,
+    SafeAreaView, ScrollView,
+    StyleSheet, TextInput,
+    View,
 } from 'react-native';
 import { NextButton } from '@Components/NextButton';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
-import closeICO from '@Assets/close.png';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@/components/Wrapper';
-import CheckBox from 'react-native-check-box';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import AppInput from '../AppInput';
-import optional from '@Assets/optional.svg';
-import { SvgXml } from 'react-native-svg';
 import { event as eventServer } from '@/server';
-import dayjs from 'dayjs';
+import SelectPaymentMethodBackdrop from "@Components/Home/SelectPaymentMethodBackdrop";
+import TicketInfoBottomBlock from "@Components/Home/TicketInfoBottomBlock";
 
 export const BuyTickets3 = () => {
+  const [showPayments, setShowPayments] = useState(false);
+  const [selectedCard, setSelectedCard] = useState(null);
   const navigation = useNavigation();
   const {
     params: { event, tickets },
   } = useRoute();
 
-  const buyTictets = async () => {
-    await eventServer.buyTickets({
-      id: event.id,
-      tickets: tickets.map(({ id, count = 1 }) => ({ id, count })),
-    });
-    navigation.navigate('SuccessBuy');
+  const buyTickets = async () => {
+    setShowPayments({ buy: true })
   };
 
-  const bookTictets = async () => {
+  const bookTickets = async () => {
+    setShowPayments({ book: true })
+  };
+
+  const handleSelectCard = async (cardID) => {
     await eventServer.buyTickets({
       id: event.id,
-      tickets: tickets.map(({ id, count = 1 }) => ({ id, count })),
-    });
-    navigation.navigate('SuccessBook');
-  };
+      tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: showPayments?.book })),
+    })
+
+    setShowPayments(false);
+
+    navigation.navigate(showPayments?.buy ? 'SuccessBuy' : 'SuccessBook');
+  }
 
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate}>
-          <Pressable
-            style={{ height: 14 }}
-            onPress={() => navigation.navigate('Home')}
-          >
-            <Image style={{ height: '100%' }} source={closeICO} />
-          </Pressable>
+        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.navigate('Home')} arrowBack>
           <AppText
             style={{
               color: '#000000',
@@ -61,63 +53,30 @@ export const BuyTickets3 = () => {
               marginRight: 'auto',
             }}
           >
-            Buy Tickets
+            Payment
           </AppText>
+          <AppText>3/3</AppText>
         </HeaderNavigate>
+        <ScrollView>
         <Wrapper style={styles.wrapper}>
-          <View style={styles.ticket}>
-            <View>
-              <View style={styles.inlineText}>
-                <AppText style={styles.default}>
-                  {dayjs(event.startDate).format('MMM Do YYYY, HH:mm')}
-                </AppText>
-                <AppText style={styles.bold}>{tickets[0].status}</AppText>
-              </View>
-              <View style={styles.inlineText}>
-                <AppText style={styles.default}>{event.address}</AppText>
-                <AppText style={styles.default}>{tickets[0].type}</AppText>
-              </View>
-            </View>
-            <View style={styles.flexEnd}>
-              <AppText>
-                {`${tickets.reduce(
-                  (calc, { totalCount }) => calc + totalCount,
-                  0
-                )}/${tickets.reduce(
-                  (calc, { currentCount }) => calc + currentCount,
-                  0
-                )}`}
-              </AppText>
-              <View style={styles.inlineText}>
-                <View style={{ ...styles.inlineText, ...styles.right20 }}>
-                  <AppText style={styles.default}>Service </AppText>
-                  <AppText style={styles.bold}>
-                    $ {tickets[0].servicePrice || 0}{' '}
-                  </AppText>
-                </View>
-                <View style={styles.inlineText}>
-                  <AppText style={styles.default}>Tickets </AppText>
-                  <AppText style={styles.bold}>$ {tickets[0].price} </AppText>
-                </View>
-              </View>
-            </View>
-          </View>
           <View style={styles.payBlock}>
             <AppText style={styles.bold}>Pay online</AppText>
             <AppText style={{ ...styles.default, ...styles.descText }}>
               You can buy tickets online and after confirmation of the purchase
               by the organizer you can find them in the "Tickets"{' '}
             </AppText>
-            <View style={styles.inlineText}>
-              <AppText style={styles.priceText}>Price</AppText>
-              <View style={styles.inlineText}>
-                <AppText style={styles.priceText}>$ {tickets[0].price}</AppText>
-                <AppText style={styles.default}>
-                  + $ {tickets[0].servicePrice || 0} Fee
-                </AppText>
+            <View style={styles.payBlockBottom}>
+              <View>
+                <AppText style={styles.priceText} weight={700}>Price</AppText>
+                <View style={styles.inlineText}>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default}>
+                    + $ {tickets[0].servicePrice || 0} Fee
+                  </AppText>
+                </View>
               </View>
+              <NextButton style={{ width: '50%' }} onPress={buyTickets}>Buy tickets</NextButton>
             </View>
-            <NextButton onPress={buyTictets}>Buy tickets</NextButton>
           </View>
           <View style={styles.payBlock}>
             <AppText style={styles.bold}>Pay cash</AppText>
@@ -125,27 +84,27 @@ export const BuyTickets3 = () => {
               You can book tickets and pay in cash at the entrance on the day of
               the event. Online you only need to pay for the booking
             </AppText>
-            <View style={styles.inlineText}>
-              <AppText style={styles.priceText}>Price</AppText>
-              <View style={styles.inlineText}>
-                <AppText style={styles.priceText}>
-                  $ {tickets[0].servicePrice || 0} Fee
-                </AppText>
-                <AppText style={styles.default}>
-                  + $ {tickets[0].price} Cash
-                </AppText>
+            <View style={styles.payBlockBottom}>
+              <View>
+                <AppText style={styles.priceText} weight={700}>Price</AppText>
+                <View style={styles.inlineText}>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default}>
+                    + $ {tickets[0].servicePrice || 0} Fee
+                  </AppText>
+                </View>
               </View>
+              <NextButton style={styles.boockButton} textStyle={styles.boockButtonText} variant={'text'} onPress={bookTickets}>Book tickets</NextButton>
             </View>
-            <NextButton
-              style={styles.boockButton}
-              textStyle={styles.boockButtonText}
-              onPress={bookTictets}
-            >
-              Book tickets
-            </NextButton>
+          </View>
+          <View>
+            <TextInput style={styles.input} placeholder={'Promocode'} />
           </View>
         </Wrapper>
+        </ScrollView>
+        <TicketInfoBottomBlock tickets={tickets} event={event} />
       </View>
+      <SelectPaymentMethodBackdrop showBackdrop={showPayments} setShowBackdrop={setShowPayments} onSelectPayment={handleSelectCard}/>
     </SafeAreaView>
   );
 };
@@ -166,7 +125,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   wrapper: {
-    marginTop: 100,
+    marginTop: 120,
     margin: 10,
   },
   ticket: {
@@ -181,7 +140,6 @@ const styles = StyleSheet.create({
   },
   inlineText: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
   },
   flexEnd: {
     alignItems: 'flex-end',
@@ -189,35 +147,47 @@ const styles = StyleSheet.create({
   bold: {
     lineHeight: 22,
     fontWeight: 'bold',
-    color: '#5B5B5B',
   },
   default: {
     fontWeight: '400',
     fontSize: 12,
-    color: '#5B5B5B',
   },
   payBlock: {
-    padding: 10,
+    padding: 15,
     borderColor: '#E0E0E0',
-    borderRadius: 8,
+    borderRadius: 15,
     borderWidth: 1,
     marginBottom: 15,
+    backgroundColor: '#FFF'
+  },
+  payBlockBottom: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center"
   },
   descText: {
-    color: '#BDBDBD',
     marginVertical: 5,
   },
   priceText: {
     fontSize: 12,
-    color: '#5B5B5B',
     fontWeight: 'bold',
-    marginBottom: 7,
+    marginBottom: 5,
   },
   boockButton: {
-    backgroundColor: '#BDBDBD',
+    backgroundColor: '#F6F6F6',
+    borderBottomWidth: 1,
+    borderBottomColor: '#E1E1E1',
+    width: '50%'
   },
   boockButtonText: {
     fontWeight: 'bold',
     color: '#4F4F4F',
+  },
+  input: {
+    padding: 15,
+    borderColor: '#E0E0E0',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 15,
+    borderWidth: 1,
   },
 });

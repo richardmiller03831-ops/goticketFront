@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import AppText from '@Components/AppText';
 import { Backdrop } from 'react-native-backdrop';
 import RadioGroup from 'react-native-radio-buttons-group';
+import {useTheme} from "@react-navigation/native";
 
 export const SearchBackdrop = ({
   showBackdrop,
@@ -10,11 +11,13 @@ export const SearchBackdrop = ({
   setSelectedSort,
   values,
 }) => {
+  const { colors } = useTheme();
   const [radioButtons, setRadioButtons] = useState([
     {
       id: '1',
       label: 'relevance',
       value: 'date',
+      color: colors.primary,
       containerStyle: {
         display: 'flex',
         flexDirection: 'row-reverse',
@@ -28,6 +31,7 @@ export const SearchBackdrop = ({
       id: '2',
       label: 'date',
       value: 'createDate',
+      color: colors.primary,
       containerStyle: {
         display: 'flex',
         flexDirection: 'row-reverse',
