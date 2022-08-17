@@ -1,4 +1,5 @@
 import React from 'react';
+import { useEffect } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '@Screens/HomeScreen';
 import TicketsScreen from '@Screens/TicketsScreen';
@@ -18,6 +19,8 @@ import profile from '@/assets/svg/navigation/profile.svg';
 import profileActive from '@/assets/svg/navigation/profileActive.svg';
 import home from '@/assets/svg/navigation/home.svg';
 import homeActive from '@/assets/svg/navigation/homeActive.svg';
+import { useNavigation } from '@react-navigation/native';
+import messaging from '@react-native-firebase/messaging';
 
 const Tab = createBottomTabNavigator();
 
@@ -57,6 +60,19 @@ const TabBarIcon = ({ focused, activeIcon, defaultIcon }) =>
   );
 
 const TabNavigation = () => {
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    async function openNotification(message) {
+      console.log('openNotification message', message);
+      const { screen, ...params } = message.data;
+      navigation.navigate(screen, params);
+    }
+
+    messaging().onNotificationOpenedApp(openNotification);
+    messaging().getInitialNotification().then(openNotification);
+  }, []);
+
   return (
     <Tab.Navigator
       initialRouteName='Home'
