@@ -11,32 +11,36 @@ import dayjs from 'dayjs';
 const ProfileEditContainer = () => {
   const [values, setValues] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(true);
 
   useEffect(() => {
-    (async () => {
-      setLoading(true);
-      const { data, ok, message } = await useQuery(
-        userRequest.getUserProfile()
-      );
+    if (fetching) {
+      (async () => {
+        setLoading(true);
+        const { data, ok, message } = await useQuery(
+          userRequest.getUserProfile()
+        );
 
-      if (ok) {
-        const newData = {
-          idCode: data.IDcode,
-          birthday: dayjs(data.birthdate).format('YYYY-MM-DD'),
-          ...data,
-        };
+        if (ok) {
+          const newData = {
+            idCode: data.IDcode,
+            birthday: dayjs(data.birthdate).format('YYYY-MM-DD'),
+            ...data,
+          };
 
-        setValues(newData);
-        setLoading(false);
-      } else {
-        Toast.show({
-          type: 'error',
-          text1: message,
-        });
-        setLoading(false);
-      }
-    })();
-  }, []);
+          setValues(newData);
+          setLoading(false);
+        } else {
+          Toast.show({
+            type: 'error',
+            text1: message,
+          });
+          setLoading(false);
+        }
+      })();
+      setFetching(false);
+    }
+  }, [fetching]);
 
   if (loading) return <GlobalLoader />;
 
@@ -44,7 +48,7 @@ const ProfileEditContainer = () => {
     return null;
   }
 
-  return <ProfileEdit values={values} />;
+  return <ProfileEdit values={values} fetching={() => setFetching(true)} />;
 };
 
 export default ProfileEditContainer;

@@ -36,6 +36,13 @@ const guest = {
 
 const profile = {
   updateProfile: async (data) => await axiosJwt.put('/user/profile', data),
+  updatePhoto: async (data) =>
+    await axiosJwt.put('/user/avatar', data, {
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'multipart/form-data',
+      },
+    }),
   // getSelectedEvents: async () => await axiosJwt.get('/user/payments/selected'),
 };
 
