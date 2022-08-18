@@ -19,7 +19,7 @@ const HomeScreen = () => {
   const navigation = useNavigation();
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={{ height: '100%' }}>
       <HeaderNavigate style={styles.headerNavigate}>
         <Pressable style={{ height: 19 }} onPress={() => alert('location')}>
           <SvgXml xml={locationIcon} />

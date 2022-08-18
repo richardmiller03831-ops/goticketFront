@@ -36,7 +36,6 @@ export const HomeFilters = () => {
   };
 
   const addFilters = () => {
-    console.log(filters)
     actions.setFiltersForHome(filters);
     navigation.navigate('Home');
   };
