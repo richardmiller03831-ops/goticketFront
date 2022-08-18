@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Button,
   Pressable,
   SafeAreaView,
   ScrollView,
   StyleSheet,
   View,
 } from 'react-native';
-
 import { Avatar } from '@Components/Profile/Avatar';
 import userIMG from '@Assets/User.png';
 import AppInput from '@Components/AppInput';
 import { NextButton } from '@Components/NextButton';
 import useQuery from '@Hooks/useQuery';
-import { user, profile } from '@Server';
+import { profile } from '@Server';
 import Toast from 'react-native-toast-message';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
@@ -21,13 +21,18 @@ import closeIcon from '@Assets/svg/closeIcon.svg';
 import warningIcon from '@Assets/svg/Warning.svg';
 import arrowDown from '@Assets/svg/ArrowDown.svg';
 import AppText from '@Components/AppText';
+import { staticFile } from '@/server';
+import * as DocumentPicker from 'expo-document-picker';
+import * as url from 'url';
 
 const ProfileEdit = (props) => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
+
   const [values, setValues] = useState({
     name: '',
     surname: '',
+    avatar: null,
     email: '',
     birthday: '',
     sex: '',
@@ -37,13 +42,48 @@ const ProfileEdit = (props) => {
   });
   const theme = useTheme();
 
-  const onUpdatePhoto = () => {
-    alert('onUpdatePhoto');
+  const onUpdatePhoto = async (file) => {
+    const bodyFormData = new FormData();
+    bodyFormData.append('image', file);
+    const res = await profile.updatePhoto(bodyFormData);
+
+    if (res.data) {
+      props.fetching();
+      Toast.show({
+        type: 'success',
+        text1: 'Success!',
+        position: 'bottom',
+      });
+    } else {
+      Toast.show({
+        type: 'error',
+        text1: 'Error!',
+        position: 'bottom',
+      });
+    }
+  };
+
+  const chooseDocument = async () => {
+    const result = await DocumentPicker.getDocumentAsync({
+      type: ['image/*'],
+      copyToCacheDirectory: true,
+    });
+
+    if (result.type === 'success') {
+      const { name, size, uri, mimeType } = result;
+      const fileToUpload = {
+        id: Date.now(),
+        name,
+        size,
+        uri,
+        type: mimeType,
+      };
+      await onUpdatePhoto(fileToUpload);
+    }
   };
 
   const onSave = async () => {
     const { idCode: IDcode, birthday: birthdate, ...params } = values;
-
     const { data, ok, message } = await useQuery(
       profile.updateProfile({ IDcode, birthdate, ...params })
     );
@@ -56,7 +96,6 @@ const ProfileEdit = (props) => {
           position: 'bottom',
         });
       }
-
       setLoading(false);
     } else {
       Toast.show({
@@ -93,13 +132,35 @@ const ProfileEdit = (props) => {
               </Pressable>
             </HeaderNavigate>
           </View>
-          <View style={{ marginBottom: 15 }}>
-            <Pressable onPress={onUpdatePhoto}>
-              <Avatar
-                name='update photo'
-                img={userIMG}
-                styleName={styles(theme).styleName}
-              />
+          <View
+            style={{
+              marginBottom: 15,
+              justifyContent: 'center',
+              display: 'flex',
+            }}
+          >
+            <Avatar
+              img={
+                values?.avatar ? staticFile.getStatic(values?.avatar) : userIMG
+              }
+              styleName={styles(theme).styleName}
+            />
+            <Pressable
+              onPress={chooseDocument}
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginLeft: 'auto',
+                marginRight: 'auto',
+              }}
+            >
+              <AppText
+                size={14}
+                weight={500}
+                style={{ color: '#FF9100', textTransform: 'uppercase' }}
+              >
+                update photo
+              </AppText>
             </Pressable>
           </View>
           <View style={{ marginBottom: 45 }}>
