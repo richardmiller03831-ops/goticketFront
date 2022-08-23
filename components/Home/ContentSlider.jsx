@@ -59,6 +59,8 @@ export const ContentSlider = ({ images = [crash] }) => {
         },
       ];
 
+  console.log(renderImages);
+
   return (
     <View style={styles.container}>
       <Swiper
@@ -98,7 +100,7 @@ export const ContentSlider = ({ images = [crash] }) => {
               Linking.openURL(image.link || 'https://www.google.com/');
             }}
           >
-            {!!image.img ? (
+            {!image.img ? (
               <SvgXml style={{ height: '100%', width: '100%' }} xml={crash} />
             ) : (
               <Image

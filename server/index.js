@@ -8,16 +8,8 @@ const auth = {
   getCode: async (phone) => await axios.post('/auth/send-code', { phone }),
   signIn: async (phone, code, pushNotificationToken) =>
     await axios.post('/auth/login', { phone, code, pushNotificationToken }),
-  signUp: async (name, surname, phone, email, birthday, IDcode, instagram) =>
-    await axios.post('/auth/register', {
-      name,
-      surname,
-      phone,
-      email,
-      birthday,
-      IDcode,
-      instagram,
-    }),
+  signUp: async (data) =>
+    await axios.post('/auth/register', data)
 };
 
 const user = {
@@ -25,21 +17,21 @@ const user = {
   getUserProfile: async () => await axiosJwt.get(`/user/profile`),
   addPayment: async (data) => await axiosJwt.post('/user/add-payment', data),
   getPayments: async () => await axiosJwt.get('/user/payments'),
-  removePayment: async (id) => await axiosJwt.delete('/user/payments', { id }),
+  removePayment: async (id) => await axiosJwt.delete('/user/payments', { id })
 };
 
 const bank = {
   getBankAccounts: async () => await axiosJwt.get('/bank'),
   getBankAccountById: async (id) => await axiosJwt.get(`/bank?id=${id}`),
   addBankAccounts: async (data) => await axiosJwt.post('/bank', data),
-  removeBankAccounts: async (id) => await axiosJwt.delete('/bank', { id }),
+  removeBankAccounts: async (id) => await axiosJwt.delete('/bank', { id })
 };
 
 const guest = {
   getList: async (eventId) => await axios.get(`/guest?eventId=${eventId}`),
   setStatus: async ({ id, status }) =>
     await axiosJwt.put('/guest/status', { id, status }),
-  getById: async (id) => await axios.get(`/guest?id=${id}`),
+  getById: async (id) => await axios.get(`/guest?id=${id}`)
   // getList: async (id) => await axios.get(`/guest?id=${id}`),
 };
 
@@ -49,9 +41,9 @@ const profile = {
     await axiosJwt.put('/user/avatar', data, {
       headers: {
         Accept: 'application/json',
-        'Content-Type': 'multipart/form-data',
-      },
-    }),
+        'Content-Type': 'multipart/form-data'
+      }
+    })
   // getSelectedEvents: async () => await axiosJwt.get('/user/payments/selected'),
 };
 
@@ -62,8 +54,8 @@ const ticket = {
   buy: async (id, tickets) =>
     await axios.post('/event/buy-tickets', {
       id,
-      tickets,
-    }),
+      tickets
+    })
 };
 
 const event = {
@@ -73,23 +65,23 @@ const event = {
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post('/event/buy-tickets', data),
   create: async ({
-    name,
-    shortDescription,
-    fullDescription,
-    startDate,
-    endDate,
-    files,
-    type,
-    bank,
-    address,
-    isPrivate,
-    isHidden,
-    requiredAdditionalInfo,
-    location,
-    tickets,
-    coupons,
-    editors,
-  }) => {
+                   name,
+                   shortDescription,
+                   fullDescription,
+                   startDate,
+                   endDate,
+                   files,
+                   type,
+                   bank,
+                   address,
+                   isPrivate,
+                   isHidden,
+                   requiredAdditionalInfo,
+                   location,
+                   tickets,
+                   coupons,
+                   editors
+                 }) => {
     console.log('xdfsfdfs', {
       name,
       shortDescription,
@@ -105,7 +97,7 @@ const event = {
       location,
       tickets,
       coupons,
-      editors,
+      editors
     });
     // console.log('asdasfafdfaad', {
     //   name,
@@ -139,7 +131,7 @@ const event = {
           uri: file.uri,
           type: file.type,
           name: file.name,
-          size: file?.size,
+          size: file?.size
         });
       });
     }
@@ -217,14 +209,14 @@ const event = {
     return await axiosJwt.post('/event', formData, {
       headers: {
         Accept: 'application/json',
-        'Content-Type': 'multipart/form-data',
-      },
+        'Content-Type': 'multipart/form-data'
+      }
     });
-  },
+  }
 };
 
 const staticFile = {
-  getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`,
+  getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`
 };
 
 export { auth, user, guest, ticket, event, profile, bank, staticFile };

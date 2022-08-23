@@ -26,6 +26,7 @@ const SignUpProfileScreen = ({ handleSignUp }) => {
   ];
 
   const signUp = () => {
+    console.log(data);
     handleSignUp(data);
   };
 

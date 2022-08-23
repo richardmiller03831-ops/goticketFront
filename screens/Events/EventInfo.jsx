@@ -10,26 +10,28 @@ import Person from '@Components/Person';
 import { NextButton } from '@Components/NextButton';
 import ManageEvent from '@Components/Event/ManageEvent';
 import Reviews from '@Components/Reviews/Reviews';
-import useQuery from '@Hooks/useQuery';
-import { event } from '@/server';
-import Toast from 'react-native-toast-message';
+import { SvgXml } from 'react-native-svg';
+import locationIcon from '@Assets/locationIcon.svg';
+import timeIcon from '@Assets/time.svg';
+import dayjs from 'dayjs';
+import { staticFile } from '@/server';
 
 const reviewsMocks = [
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
-  },
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
+  }
 ];
 
 const EventInfo = ({ route, ...props }) => {
@@ -37,34 +39,130 @@ const EventInfo = ({ route, ...props }) => {
   const [eventInfo, setEventInfo] = useState(null);
 
   const fetchData = async () => {
-    const { data, ok, message } = await useQuery(
-      event.getList(`?id=${eventId}`)
-    );
-    console.log({ data, ok, message });
+    // const { data, ok, message } = await useQuery(
+    //   event.getList(`?id=${eventId}`)
+    // );
+    // console.log({ data, ok, message });
+    //
+    // if (!ok) {
+    //   Toast.show({
+    //     type: 'error',
+    //     text1: message,
+    //   });
+    //
+    //   return;
+    // }
 
-    if (!ok) {
-      Toast.show({
-        type: 'error',
-        text1: message,
-      });
-
-      return;
-    }
+    const data = {
+      'id': 2,
+      'name': 'Minecon: Nether Update 2023',
+      'startDate': '2022-02-24T02:00:00.777Z',
+      'endDate': '2022-02-27T02:00:00.777Z',
+      'createDate': '2022-08-23T11:34:00.336Z',
+      'shortDescription': 'As you might have heard, we\'re changing things up with MINECON',
+      'fullDescription': 'As you might have heard, we\'re changing things up with MINECON this year to make sure it\'s the most inclusive event yet. You can read all about it here, on our special MINECON page, but the short version is that we\'re creating an amazing 90 minute show, livestreamed to every corner of the globe. Do globes have corners? They do in Minecraft!',
+      'demoLinks': [],
+      'type': [
+        'Festival'
+      ],
+      'location': {
+        'lat': 48.187019,
+        'lon': 23.88558
+      },
+      'address': 'Dubove, Dubove Settlement Hromada, Tiachiv Raion, Zakarpattia Oblast, 90531, Ukraine',
+      'bank': [
+        '111'
+      ],
+      'isPrivate': false,
+      'isHidden': false,
+      'requiredAdditionalInfo': {
+        'isAgeRequired': true,
+        'minRequiredAge': 18,
+        'isSexRequired': false,
+        'isIDCodeRequired': false,
+        'isInstagramRequired': false
+      },
+      'tickets': [
+        {
+          'id': 2,
+          'name': 'Natura 2021 VIP',
+          'price': 3500,
+          'preOrderPrice': 250,
+          'lastChancePrice': 5000,
+          'serviceCharge': 12,
+          'totalCount': 500,
+          'currentCount': 500,
+          'type': 'VIP',
+          'canBeBooked': true
+        }
+      ],
+      'coupons': [
+        'MINE'
+      ],
+      'creator': {
+        'id': 1,
+        'name': 'Kaneki',
+        'surname': 'Ken',
+        'phone': '+380680243127',
+        'email': 'example@gmail.com',
+        'birthdate': '2022-02-24T02:00:00.777Z',
+        'IDcode': null,
+        'address': null,
+        'location': null,
+        'instagram': '@all_die',
+        'aboutMe': null,
+        'sex': 'men',
+        'avatar': "static/user/1/avatar.jpg",
+        'pushNotificationToken': null,
+        'payments': [],
+        'events': [
+          {
+            'id': 1,
+            'name': 'Minecon: Snow Update 2022',
+            'startDate': '2022-02-24T02:00:00.777Z',
+            'endDate': '2022-02-27T02:00:00.777Z',
+            'createDate': '2022-08-23T11:33:29.706Z',
+            'shortDescription': 'Do globes have corners? They do in Minecraft!',
+            'fullDescription': 'As you might have heard, we\'re changing things up with MINECON this year to make sure it\'s the most inclusive event yet. You can read all about it here, on our special MINECON page, but the short version is that we\'re creating an amazing 90 minute show, livestreamed to every corner of the globe. Do globes have corners? They do in Minecraft!',
+            'demoLinks': [],
+            'type': [
+              'Festival'
+            ],
+            'location': {
+              'lat': 48.187019,
+              'lon': 23.88558
+            },
+            'address': 'Dubove, Dubove Settlement Hromada, Tiachiv Raion, Zakarpattia Oblast, 90531, Ukraine',
+            'bank': [
+              '111'
+            ],
+            'isPrivate': false,
+            'isHidden': false,
+            'requiredAdditionalInfo': {
+              'isAgeRequired': true,
+              'minRequiredAge': 18,
+              'isSexRequired': false,
+              'isIDCodeRequired': false,
+              'isInstagramRequired': false
+            },
+            'coupons': [
+              'MINE'
+            ]
+          }
+        ],
+        'guests': []
+      },
+      'guests': []
+    };
 
     setEventInfo({
-      id: data.id,
-      name: data.name,
-      startDate: new Date(data.startDate).toDateString(),
-      endDate: data.endDate,
-      fullDescription: data.fullDescription,
-      address:
-        data.address.length > 20
-          ? data.address.slice(0, 20) + '...'
-          : data.address,
-      price: data.tickets[0].price,
-      tickets: `${data.tickets[0].totalCount}/${data.tickets[0].currentCount}`,
+      ...data,
+      addressShort: data.address.split(',').slice(0, 2).join(' - '),
+      timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
-      finished: Date.now() - new Date(data.endDate) > 0,
+      organizerAvatar: staticFile.getStatic(data.creator.avatar),
+      // finished: Date.now() - new Date(data.endDate) > 0,
+      finished: false,
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
     });
@@ -76,7 +174,7 @@ const EventInfo = ({ route, ...props }) => {
 
   const myEvent = true;
   const img =
-    'https://ondigitalshop.com/wp-content/uploads/2021/07/3852585-3182112-3372146383-minec.jpg';
+    'https://images6.alphacoders.com/108/thumb-1920-1082090.jpg';
 
   if (!eventInfo) {
     return (
@@ -87,70 +185,41 @@ const EventInfo = ({ route, ...props }) => {
   }
 
   return (
-    <SafeAreaView>
-      <ScrollView>
+    <ScrollView>
+      <View style={styles.imageContainer}>
+        {/*<Like />*/}
+        <ContentSlider
+          images={[
+            { id: 1, img },
+            { id: 2, img },
+            { id: 3, img }
+          ]}
+        />
+      </View>
+      <SafeAreaView>
         <Wrapper style={styles.eventInfo}>
-          <View style={styles.imageContainer}>
-            <Like />
-            <ContentSlider
-              images={[
-                { id: 1, img },
-                { id: 2, img },
-                { id: 3, img },
-              ]}
-            />
-          </View>
+          <Person
+            status={'Organizer'}
+            name={eventInfo.organizer}
+            avatar={eventInfo.organizerAvatar}
+          />
           <View style={styles.infoContainer}>
-            <AppText style={styles.boldText}>{eventInfo.name}</AppText>
-            <View
-              style={{
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'flex-end',
-              }}
-            >
-              <View>
-                <AppText style={styles.textInfo}>{eventInfo.startDate}</AppText>
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'flex-end',
-                    paddingVertical: 5,
-                  }}
-                >
-                  <AppText style={styles.textInfo}>{eventInfo.address}</AppText>
-                  {!myEvent && (
-                    <AppText style={{ marginLeft: 10 }} size={14} weight={500}>
-                      ON THE MAP
-                    </AppText>
-                  )}
-                </View>
+            <AppText style={[styles.boldText, { marginBottom: 10 }]} weight={700}>{eventInfo.name}</AppText>
+            <View style={styles.infoItem}>
+              <View style={styles.infoItemIcon}>
+                <SvgXml xml={locationIcon} />
               </View>
-              <View>
-                {!myEvent && (
-                  <AppText
-                    style={[
-                      styles.boldText,
-                      { fontSize: 16, marginLeft: 'auto' },
-                    ]}
-                    weight={700}
-                  >
-                    {eventInfo.price} $
-                  </AppText>
-                )}
-                <AppText style={styles.textInfo}>
-                  Tickets: {eventInfo.tickets}
-                </AppText>
+              <AppText weight={500} size={12}>{eventInfo.addressShort}</AppText>
+            </View>
+            <View style={styles.infoItem}>
+              <View style={styles.infoItemIcon}>
+                <SvgXml xml={timeIcon} />
               </View>
+              <AppText weight={500} size={12}>{eventInfo.timeStart}</AppText>
             </View>
             <View>
-              <Person
-                status={'Organizer'}
-                style={styles.organizerContainer}
-                name={eventInfo.organizer}
-              />
               <AppText
-                style={[styles.textInfo, { fontSize: 14, marginTop: 9 }]}
+                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}
               >
                 {eventInfo.fullDescription}
               </AppText>
@@ -163,22 +232,9 @@ const EventInfo = ({ route, ...props }) => {
               <Reviews reviews={reviewsMocks} />
             )}
           </View>
-          <View>
-            {myEvent ? (
-              eventInfo.finished ? (
-                <></>
-              ) : (
-                <NextButton>QR-Scaner</NextButton>
-              )
-            ) : eventInfo.finished ? (
-              <NextButton>Add a review</NextButton>
-            ) : (
-              <NextButton>Buy tickets</NextButton>
-            )}
-          </View>
         </Wrapper>
-      </ScrollView>
-    </SafeAreaView>
+      </SafeAreaView>
+    </ScrollView>
   );
 };
 
@@ -187,23 +243,35 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     height: '100%',
-    marginTop: 30,
+    marginTop: -60,
+    borderTopRightRadius: 30,
+    borderTopLeftRadius: 30,
+    backgroundColor: '#fff',
+    paddingVertical: 20
   },
   imageContainer: {
-    backgroundColor: '#000',
+    backgroundColor: '#ddd',
     width: '100%',
-    height: 250,
-    marginRight: 13,
+    height: 300,
   },
   infoContainer: {
-    marginVertical: 20,
+    marginVertical: 20
   },
-
+  infoItem: {
+    flexDirection: 'row',
+    marginTop: 5
+  },
+  infoItemIcon: {
+    width: 25,
+    alignItems: 'center',
+    marginLeft: -5,
+    marginRight: 5,
+  },
   boldText: {
     color: '#4F4F4F',
     fontWeight: '500',
     fontSize: 20,
-    lineHeight: 19,
+    lineHeight: 19
   },
 
   textInfo: {
@@ -211,10 +279,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: '#5B5B5B',
-  },
-  organizerContainer: {
-    marginVertical: 10,
   },
 });
 
