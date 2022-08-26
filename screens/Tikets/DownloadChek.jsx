@@ -11,6 +11,7 @@ import {
 } from '@Screens/Tikets/TicketCard';
 import share from '@Assets/svg/share.svg';
 import reload from '@Assets/svg/reload.svg';
+import QRCode from 'react-native-qrcode-svg';
 
 export const DownloadChek = ({
   location = 'location',
@@ -116,6 +117,13 @@ export const DownloadChek = ({
             </View>
           </View>
         </View>
+      </View>
+
+      <View style={{ alignItems: 'center', marginBottom: 37 }}>
+        <QRCode
+          value='https://www.youtube.com/watch?v=JbQ4aak43as&list=PLLIvH7waDctjK-8tj6Gvl426FrHBNACV-&index=6'
+          size={230}
+        />
       </View>
 
       <View>

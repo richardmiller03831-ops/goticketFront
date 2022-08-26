@@ -51,7 +51,10 @@ export const TicketCard = ({ item }) => {
   ).format('MMM D, HH:mm')}`;
 
   return (
-    <View style={styles.container}>
+    <Pressable
+      onPress={() => navigation.navigate('DownloadChek')}
+      style={styles.container}
+    >
       <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
         <AppText size={12}>{dateTime}</AppText>
         <AppText
@@ -107,14 +110,10 @@ export const TicketCard = ({ item }) => {
         <View
           style={{ marginTop: 40, marginLeft: 'auto', marginRight: 'auto' }}
         >
-          <TicketButton
-            title='Share'
-            svg={share}
-            toPress={() => navigation.navigate('DownloadChek')}
-          />
+          <TicketButton title='Share' svg={share} toPress={() => false} />
         </View>
       )}
-    </View>
+    </Pressable>
   );
 };
 
