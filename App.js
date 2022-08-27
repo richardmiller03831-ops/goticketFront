@@ -54,6 +54,7 @@ import Wallet from '@Screens/Profile/Wallet';
 import AddCard from '@Screens/CardPatment/AddCard';
 import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
 import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
+import { DownloadChek } from '@Screens/Tikets/DownloadChek';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
 
@@ -174,6 +175,7 @@ const App = () => {
             <Stack.Screen name='BuyTickets3' component={BuyTickets3} />
             <Stack.Screen name='SuccessBuy' component={SuccessBuy} />
             <Stack.Screen name='SuccessBook' component={SuccessBook} />
+            <Stack.Screen name='DownloadChek' component={DownloadChek} />
 
             <Stack.Group>
               <Stack.Screen name='CreateEvent' component={CreateEvent} />

@@ -2,7 +2,7 @@ import React from 'react';
 import { useEffect } from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '@Screens/HomeScreen';
-import TicketsScreen from '@Screens/TicketsScreen';
+import TicketsScreen from '@Screens/Tikets/TicketsScreen';
 import AppText from '@Components/AppText';
 
 import ProfileContainer from '@Containers/Profile/ProfileContainer';
