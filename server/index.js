@@ -64,6 +64,12 @@ const event = {
   getList: async (query = '') => await axios.get(`/event${query}`),
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post('/event/buy-tickets', data),
+  edit: async (data) => await axiosJwt.put('/event', data, {
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'multipart/form-data'
+    }
+  }),
   create: async ({
                    name,
                    shortDescription,

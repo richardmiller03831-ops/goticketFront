@@ -16,9 +16,14 @@ const setUserLocation = (location) => {
   store.userCurrentLocation = location;
 }
 
+const setUser = (user) => {
+  store.user = user;
+}
+
 export const actions = {
   setAccessToken,
   setAuthorized,
   setFiltersForHome,
-  setUserLocation
+  setUserLocation,
+  setUser
 };

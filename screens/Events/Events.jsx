@@ -64,7 +64,7 @@ const AllEventsTab = () => {
       renderItem={({ item }) => (
         <Pressable
           key={item.id}
-          onPress={() => navigation.navigate('EventInfo', { eventId: 1 })}
+          onPress={() => navigation.navigate('EventInfo', { eventId: item.id })}
         >
           <CardItem
             key={item.id}

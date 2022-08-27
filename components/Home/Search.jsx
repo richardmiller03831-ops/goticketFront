@@ -29,7 +29,7 @@ const renderItem = ({item}) => {
     const formattedDate = dayjs(item.date).format('MMM DD, HH:mm');
 
     return (
-        <View style={{marginBottom: 5}}>
+        <View style={{marginBottom: 10, marginHorizontal: 15}}>
             <EventItem
                 event={
                     {...item, date: formattedDate}
@@ -133,7 +133,7 @@ export const HomeSearch = () => {
                         </Pressable>
                     </View>
                 </Wrapper>
-                <View style={{paddingBottom: 330, marginHorizontal: 15}}>
+                <View style={{paddingBottom: 330 }}>
                     <FlatList
                         data={cards}
                         renderItem={renderItem}

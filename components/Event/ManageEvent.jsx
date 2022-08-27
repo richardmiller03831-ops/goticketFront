@@ -20,9 +20,9 @@ const roleStyle = {
 }
 
 
-const ManageEvent = ({ finished, ...eventInfo }) => {
+const ManageEvent = ({ finished, role, ...eventInfo }) => {
   const navigation = useNavigation();
-  const userRole = 'owner';
+  const userRole = role;
 
   return (
     <View style={styles.container}>
@@ -59,7 +59,7 @@ const ManageEvent = ({ finished, ...eventInfo }) => {
         />
         <Params text='Statistics' isArrow />
         <Params text='Edit event' isArrow />
-        {!finished && <Params text='Add discount coupons' isArrow />}
+        {!finished && <Params text='Promocodes' isArrow />}
         {!finished && (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
             <Button styleContainer={{ width: '70%' }}>Qr-Scaner</Button>

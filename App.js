@@ -56,6 +56,7 @@ import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
 import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
+import useUser from '@Hooks/useUser';
 
 const Stack = createNativeStackNavigator();
 
@@ -91,6 +92,7 @@ async function getPushData(message) {
 const App = () => {
   const { authorized } = useSnapshot(store);
   const [connected, setConnected] = useState(null);
+  const { getUser } = useUser();
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
@@ -102,6 +104,7 @@ const App = () => {
       await requestUserPermission();
       messaging().onMessage(getPushData);
       messaging().setBackgroundMessageHandler(getPushData);
+      getUser();
     })();
   }, []);
 
