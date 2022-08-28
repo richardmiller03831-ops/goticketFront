@@ -34,9 +34,8 @@ const TicketsScreen = () => {
           text1: message,
         });
       }
-      console.log('data', data);
-      setTickets(data);
 
+      setTickets(data);
       setLoading(false);
     })();
   }, []);
@@ -57,6 +56,22 @@ const TicketsScreen = () => {
       </View>
     );
 
+  const formatTickets = (guests) => {
+    return guests.map((guest) => ({
+      id: guest.ticket.id,
+      address: guest.ticket.event.address,
+      endDate: guest.ticket.event.endDate,
+      paymentStatus: guest.paymentStatus,
+      creatorName: `${guest.user.name} ${guest.user.surname}`,
+      phone: guest.user.phone,
+      countTickets: guest.ticket.totalCount,
+      priceBonus: guest.ticket.serviceCharge,
+      name: guest.ticket.event.name,
+      type: guest.ticket.type,
+      price: guest.ticket.price,
+    }));
+  };
+
   return (
     <SafeAreaView>
       <Wrapper style={{ marginTop: 0, paddingVertical: 28 }}>
@@ -64,14 +79,31 @@ const TicketsScreen = () => {
           style={{
             backgroundColor: 'inherit',
             height: 20,
+            marginBottom: 32,
           }}
           title='Tickets'
         />
         {tickets.length ? (
           <FlatList
-            renderItem={({ item }) => <TicketCard item={item} />}
+            renderItem={({ item }) => (
+              <TicketCard
+                item={{
+                  id: item.id,
+                  address: item.address,
+                  endDate: item.endDate,
+                  paymentStatus: item.paymentStatus,
+                  creatorName: item.creatorName,
+                  phone: item.phone,
+                  countTickets: item.countTickets,
+                  priceBonus: item.priceBonus,
+                  name: item.name,
+                  type: item.type,
+                  price: item.price,
+                }}
+              />
+            )}
             keyExtractor={(item) => item.id}
-            data={tickets}
+            data={formatTickets(tickets)}
           />
         ) : (
           <NoTickets />

@@ -5,15 +5,17 @@ import { SvgXml } from 'react-native-svg';
 import closeIcon from '@Assets/closeIcon.svg';
 import AppText from '@Components/AppText';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
-import { QRInfo, StatusColor } from '@Screens/QRScaner/QRInfo';
+import { QRInfo, StatusColor, StatusName } from '@Screens/QRScaner/QRInfo';
 import { BarCodeScanner } from 'expo-barcode-scanner';
 import { NextButton } from '@Components/NextButton';
+import useQuery from '@Hooks/useQuery';
+import { guest as guestRequest } from '@/server';
+import Toast from 'react-native-toast-message';
 
 const QRScaner = () => {
   const navigation = useNavigation();
   const [hasPermission, setPermission] = useState(null);
   const [scanned, setScanned] = useState(false);
-  const [data, setData] = useState('');
 
   const askForCameraPermission = () => {
     (async () => {
@@ -27,18 +29,37 @@ const QRScaner = () => {
   }, []);
 
   const handleBarCodeCamera = ({ type, data }) => {
-    navigation.navigate('QRInfo', {
-      address: 'ssss',
-      endDate: '11.11.2022',
-      paymentStatus: StatusColor.pending,
-      phone: +380962833234,
-      name: 'Dima',
-      type: 'Vip',
-      price: '12',
-    });
+    (async function () {
+      const {
+        data: guest,
+        ok,
+        message,
+        status,
+      } = await useQuery(guestRequest.getById(data));
 
+      if (guest.length || !!guest) {
+        Toast.show({
+          type: 'error',
+          text1: message || 'Error!',
+        });
+        return;
+      }
+
+      navigation.navigate('QRInfo', {
+        id: guest.ticket.id,
+        isTicketUsed: guest.isTicketUsed,
+        address: guest.ticket.event.address,
+        endDate: guest.ticket.event.endDate,
+        paymentStatus: guest.paymentStatus,
+        phone: guest.user.phone,
+        creatorName: `${guest.user.name} ${guest.user.surname}`,
+        name: guest.ticket.event.name,
+        type: guest.ticket.type,
+        price: guest.ticket.price,
+        priceBonus: guest.ticket.serviceCharge,
+      });
+    })();
     setScanned(true);
-    setData(data);
   };
 
   if (hasPermission === null) {

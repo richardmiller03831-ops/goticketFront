@@ -44,15 +44,39 @@ export const TicketButton = ({ toPress, title, svg, color, style }) => (
 
 export const TicketCard = ({ item }) => {
   const navigation = useNavigation();
+  const {
+    id,
+    address,
+    endDate,
+    paymentStatus,
+    creatorName,
+    phone,
+    countTickets,
+    priceBonus,
+    name,
+    type,
+    price,
+  } = item;
 
-  console.log('item', item);
-  const dateTime = `${item.event.creator.address} — ${dayjs(
-    item.endDate
-  ).format('MMM D, HH:mm')}`;
+  const dateTime = `${address} — ${dayjs(endDate).format('MMM D, HH:mm')}`;
 
   return (
     <Pressable
-      onPress={() => navigation.navigate('DownloadChek')}
+      onPress={() =>
+        navigation.navigate('DownloadChek', {
+          id,
+          location: 'location',
+          dateTime,
+          status: type,
+          price,
+          bonus: priceBonus,
+          ticket: countTickets,
+          paymentStatus,
+          phone,
+          nameCreator: creatorName,
+          nameEvent: name,
+        })
+      }
       style={styles.container}
     >
       <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
@@ -62,17 +86,17 @@ export const TicketCard = ({ item }) => {
           weight={700}
           style={{
             textTransform: 'uppercase',
-            color: StatusColor[item.event.guests[0].paymentStatus],
+            color: StatusColor[paymentStatus],
           }}
         >
-          {item.event.guests[0].paymentStatus}
+          {paymentStatus}
         </AppText>
       </View>
       <View style={[styles.spaceBetween, { marginBottom: 38 }]}>
         <AppText size={15} weight={700}>
-          {item.event.name}
+          {name}
         </AppText>
-        <AppText size={12}>{item.type}</AppText>
+        <AppText size={12}>{type}</AppText>
       </View>
       <View
         style={{
@@ -85,27 +109,27 @@ export const TicketCard = ({ item }) => {
           {StatusName.booked ? (
             <View>
               <AppText size={12} weight={500} style={{ marginBottom: 3 }}>
-                {item.event.creator.name}
+                {creatorName}
               </AppText>
               <AppText size={12} weight={500}>
-                {item.event.creator.phone}
+                {phone}
               </AppText>
             </View>
           ) : (
-            <AppText weight={500}>1/2</AppText>
+            <AppText weight={500}>{countTickets}</AppText>
           )}
         </View>
         <View style={styles.flexEnd}>
           <View style={[styles.flexCenter, styles.alignCenter]}>
-            <AppText weight={700}>$ {item.price || 0}</AppText>
+            <AppText weight={700}>$ {price || 0}</AppText>
           </View>
           <View style={[styles.flexCenter, styles.alignCenter]}>
-            <AppText weight={200}> + ${item.price} Free</AppText>
+            <AppText weight={200}> + ${priceBonus || 0} Free</AppText>
           </View>
         </View>
       </View>
       {[StatusName.booked, StatusName.purchased].filter(
-        (status) => status === item.event.guests[0].paymentStatus
+        (status) => status === paymentStatus
       ).length >= 0 && (
         <View
           style={{ marginTop: 40, marginLeft: 'auto', marginRight: 'auto' }}

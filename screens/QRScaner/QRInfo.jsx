@@ -8,6 +8,9 @@ import { SvgXml } from 'react-native-svg';
 import closeIcon from '@Assets/closeIcon.svg';
 import { NextButton } from '@Components/NextButton';
 import { Wrapper } from '@Components/Wrapper';
+import useQuery from '@Hooks/useQuery';
+import Toast from 'react-native-toast-message';
+import { guest } from '@/server';
 
 export const StatusColor = {
   pending: '#BB6BD9',
@@ -24,26 +27,50 @@ export const StatusName = {
 
 export const QRInfo = (props) => {
   const navigation = useNavigation();
-  const [disabled, setDisabled] = useState(true);
+  const [disabled, setDisabled] = useState(false);
 
   if (!props?.route?.params) {
     navigation.navigate('QRScaner');
     return <></>;
   }
 
-  const { address, endDate, paymentStatus, phone, name, type, price } =
+  const { id, address, endDate, paymentStatus, phone, name, type, price } =
     props.route.params;
 
   const dateTime = `${address} — ${dayjs(endDate).format('MMM D, HH:mm')}`;
 
   const statusButton = (status) => {
-    switch (status) {
-      case 'Purchased': {
+    switch (status.toLowerCase()) {
+      case 'purchased': {
+        return 'Ticket done';
+      }
+      case 'booked': {
         return 'Purchased';
       }
       default:
-        return 'Error';
+        return 'Next';
     }
+  };
+
+  const nextButton = (id) => {
+    (async function () {
+      const { data, ok, message, status } = await useQuery(
+        guest.setStatus({ id, status: 'accepted' })
+      );
+
+      if (!ok) {
+        Toast.show({
+          type: 'error',
+          text1: message || message[0] || 'Error!',
+        });
+        return;
+      }
+      Toast.show({
+        type: 'success',
+        text1: 'Success!',
+      });
+      navigation.navigate('QRScaner');
+    })();
   };
 
   return (
@@ -61,7 +88,7 @@ export const QRInfo = (props) => {
         </Pressable>
       </HeaderNavigate>
       <Pressable
-        onPress={() => navigation.navigate('DownloadChek')}
+        onPress={() => navigation.navigate('DownloadChek', { id: 111 })}
         style={styles.container}
       >
         <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
@@ -134,8 +161,8 @@ export const QRInfo = (props) => {
           </AppText>
         )}
 
-        <NextButton onPress={() => false} disabled>
-          {statusButton('Purchased')}
+        <NextButton onPress={() => nextButton(id)} disabled={disabled}>
+          {statusButton(paymentStatus)}
         </NextButton>
       </View>
     </Wrapper>
