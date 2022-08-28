@@ -55,6 +55,8 @@ import AddCard from '@Screens/CardPatment/AddCard';
 import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
 import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
 import { DownloadChek } from '@Screens/Tikets/DownloadChek';
+import QRScaner from '@Screens/QRScaner/QRScaner';
+import { QRInfo } from '@Screens/QRScaner/QRInfo';
 
 const Stack = createNativeStackNavigator();
 
@@ -137,6 +139,11 @@ const App = () => {
             <Stack.Screen name='SuccessBuy' component={SuccessBuy} />
             <Stack.Screen name='SuccessBook' component={SuccessBook} />
             <Stack.Screen name='DownloadChek' component={DownloadChek} />
+
+            <Stack.Group>
+              <Stack.Screen name='QRScaner' component={QRScaner} />
+              <Stack.Screen name='QRInfo' component={QRInfo} />
+            </Stack.Group>
 
             <Stack.Group>
               <Stack.Screen name='CreateEvent' component={CreateEvent} />

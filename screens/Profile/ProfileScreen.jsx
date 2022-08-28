@@ -13,7 +13,7 @@ import {
 } from '@Components/Profile/HeaderNavigate';
 import userIMG from '@Assets/User.png';
 import { useNavigation, useTheme } from '@react-navigation/native';
-import {staticFile} from "@/server";
+import { staticFile } from '@/server';
 
 const ProfileScreen = ({ user, logOut }) => {
   const navigation = useNavigation();
@@ -24,7 +24,6 @@ const ProfileScreen = ({ user, logOut }) => {
         <HeaderNavigate
           style={{
             backgroundColor: theme.colors.primary,
-            paddingHorizontal: 25,
           }}
           notifications
           onNotifications={() => navigation.navigate('NotificationsScene')}
@@ -38,7 +37,9 @@ const ProfileScreen = ({ user, logOut }) => {
               />
               <View style={styles(theme).infoWrap}>
                 <View style={styles(theme).infoContent}>
-                  <Text style={styles(theme).infoCount}>{user?.events?.length || 0}</Text>
+                  <Text style={styles(theme).infoCount}>
+                    {user?.events?.length || 0}
+                  </Text>
                   <Text style={styles(theme).infoName}>Events</Text>
                 </View>
                 <View
@@ -51,7 +52,9 @@ const ProfileScreen = ({ user, logOut }) => {
                     },
                   ]}
                 >
-                  <Text style={styles(theme).infoCount}>{user?.tickets?.length || 0}</Text>
+                  <Text style={styles(theme).infoCount}>
+                    {user?.tickets?.length || 0}
+                  </Text>
                   <Text style={styles(theme).infoName}>Tickets</Text>
                 </View>
                 <View style={styles(theme).infoContent}>
