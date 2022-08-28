@@ -24,7 +24,6 @@ const ProfileScreen = ({ user, logOut }) => {
         <HeaderNavigate
           style={{
             backgroundColor: theme.colors.primary,
-            paddingHorizontal: 25,
           }}
           notifications
           onNotifications={() => navigation.navigate('NotificationsScene')}

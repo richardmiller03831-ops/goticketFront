@@ -2,7 +2,7 @@ import React from 'react';
 import { StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '@react-navigation/native';
 import AppText from '@Components/AppText';
-import {SvgXml} from "react-native-svg";
+import { SvgXml } from 'react-native-svg';
 
 export const NextButton = ({
   children = 'Continue',
@@ -10,16 +10,23 @@ export const NextButton = ({
   style,
   textStyle,
   variant = 'contained',
-  startIcon
+  startIcon,
+  disabled = false,
 }) => {
   const theme = useTheme();
   const isTextVariant = variant === 'text';
   return (
     <TouchableOpacity
-      style={[styles(theme).continueButton, isTextVariant && styles(theme).continueButtonVariantText, style]}
+      disabled={disabled}
+      style={[
+        styles(theme).continueButton,
+        isTextVariant && styles(theme).continueButtonVariantText,
+        disabled && { opacity: 0.5 },
+        style,
+      ]}
       onPress={onPress}
     >
-      {startIcon && <SvgXml style={{ marginRight: 10 }} xml={startIcon}/>}
+      {startIcon && <SvgXml style={{ marginRight: 10 }} xml={startIcon} />}
       <AppText
         style={[
           styles(theme).buttonText,
@@ -51,10 +58,10 @@ const styles = ({ colors }) =>
       borderBottomWidth: 2,
     },
     continueButtonVariantText: {
-        backgroundColor: 'transparent',
-        borderColor: 'transparent'
+      backgroundColor: 'transparent',
+      borderColor: 'transparent',
     },
     continueTextVariantText: {
-        color: colors.primary
-    }
+      color: colors.primary,
+    },
   });

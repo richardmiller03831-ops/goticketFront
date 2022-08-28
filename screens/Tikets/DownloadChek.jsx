@@ -11,21 +11,27 @@ import {
 } from '@Screens/Tikets/TicketCard';
 import share from '@Assets/svg/share.svg';
 import reload from '@Assets/svg/reload.svg';
+import locationIcon from '@Assets/svg/location.svg';
+import clockIcon from '@Assets/svg/clock.svg';
 import QRCode from 'react-native-qrcode-svg';
+import { SvgXml } from 'react-native-svg';
 
-export const DownloadChek = ({
-  location = 'location',
-  dateTime = 'dateTime',
-  status = 'vip',
-  price = '55',
-  bonus = '12',
-  ticket = '1/2',
-  paymentStatus = StatusName.pending,
-  phone = '1235345',
-  nameCreator = 'Dima',
-  nameEvent = 'Name',
-}) => {
+export const DownloadChek = (props) => {
   const navigation = useNavigation();
+  const {
+    id,
+    location,
+    dateTime,
+    status,
+    price,
+    bonus,
+    ticket,
+    paymentStatus,
+    phone,
+    nameCreator,
+    nameEvent,
+  } = props.route.params;
+
   return (
     <Wrapper style={{ marginTop: 0, paddingTop: 40, paddingVertical: 28 }}>
       <HeaderNavigate
@@ -33,6 +39,7 @@ export const DownloadChek = ({
           justifyContent: 'space-between',
           backgroundColor: 'inherit',
           height: 20,
+          marginBottom: 32,
         }}
         arrowBack
         onBack={() => navigation.navigate('Tickets')}
@@ -58,7 +65,13 @@ export const DownloadChek = ({
       </HeaderNavigate>
       <View style={styles.container}>
         <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
-          <AppText size={12}>{location}</AppText>
+          <View style={{ flexDirection: 'row' }}>
+            <SvgXml xml={locationIcon} />
+            <AppText style={{ marginLeft: 10 }} size={12}>
+              {location}
+            </AppText>
+          </View>
+
           <AppText
             size={15}
             weight={700}
@@ -71,9 +84,13 @@ export const DownloadChek = ({
           </AppText>
         </View>
         <View style={styles.spaceBetween}>
-          <AppText size={12} weight={600}>
-            {dateTime}
-          </AppText>
+          <View style={{ flexDirection: 'row' }}>
+            <SvgXml xml={clockIcon} />
+            <AppText style={{ marginLeft: 10 }} size={12} weight={600}>
+              {dateTime}
+            </AppText>
+          </View>
+
           <AppText size={12}>{status}</AppText>
         </View>
         <View
@@ -117,25 +134,31 @@ export const DownloadChek = ({
             </View>
           </View>
         </View>
-      </View>
 
-      <View style={{ alignItems: 'center', marginBottom: 37 }}>
-        <QRCode
-          value='https://www.youtube.com/watch?v=JbQ4aak43as&list=PLLIvH7waDctjK-8tj6Gvl426FrHBNACV-&index=6'
-          size={230}
-        />
-      </View>
+        <View style={{ alignItems: 'center', marginVertical: 30 }}>
+          <QRCode value={id.toString()} size={230} />
+        </View>
 
-      <View>
         <View
           style={{
-            flexDirection: 'row',
-            justifyContent: 'center',
-            marginBottom: 50,
+            paddingVertical: 20,
+            borderTopWidth: 2,
+            borderColor: '#DCDCDC',
           }}
         >
-          <TicketButton title='Share' svg={share} style={{ marginRight: 20 }} />
-          <TicketButton title='Reload' svg={reload} color='#DC0042' />
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'center',
+            }}
+          >
+            <TicketButton
+              title='Share'
+              svg={share}
+              style={{ marginRight: 20 }}
+            />
+            <TicketButton title='Reload' svg={reload} color='#DC0042' />
+          </View>
         </View>
       </View>
 
@@ -162,8 +185,8 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#F0F0F0',
     paddingHorizontal: 22,
-    paddingVertical: 20,
-    marginBottom: 10,
+    paddingTop: 20,
+    marginBottom: 30,
     borderRadius: 15,
   },
   spaceBetween: {
