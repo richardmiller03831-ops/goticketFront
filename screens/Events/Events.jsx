@@ -14,6 +14,7 @@ import { event } from '@/server';
 import dayjs from 'dayjs';
 import edit from '@Assets/edit.svg';
 import { SvgXml } from 'react-native-svg';
+import { NotAuthorized } from '@/components/NotAuthorized';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
@@ -24,11 +25,17 @@ const AllEventsTab = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([]);
+  const [unathorized, setUnathorized] = useState(false);
 
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message } = await useQuery(event.geEvents());
+      const { data, ok, message, status } = await useQuery(event.geEvents());
+
+      if (status === 401) {
+        setUnathorized(true);
+        return;
+      }
 
       if (ok) {
         const newData = data.map((item) => ({
@@ -57,6 +64,20 @@ const AllEventsTab = () => {
       }
     })();
   }, []);
+  
+  if (unathorized)
+    return (
+      <View
+        style={{
+          height: '100%',
+          alignItems: 'center',
+          display: 'flex',
+          justifyContent: 'center',
+        }}
+      >
+        <NotAuthorized />
+      </View>
+    );
 
   return (
     <FlatList
