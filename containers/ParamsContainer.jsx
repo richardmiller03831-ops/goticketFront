@@ -34,19 +34,20 @@ export const ParamsContainer = () => {
   };
 
   const onLanguage = () => {
-    alert('Language');
+    // alert('Language');
   };
 
   const onManageNotifications = () => {
-    alert('Manage notifications');
+    // alert('Manage notifications');
   };
 
   const onSupport = () => {
-    alert('onSupport');
+    // alert('onSupport');
   };
 
   const onAboutApp = () => {
-    navigation.navigate('OrganizerProfile', { defaultIndex: 1 });
+    // navigation.navigate('OrganizerProfile', { defaultIndex: 1 });
+    navigation.navigate('QRScaner');
   };
 
   return (
