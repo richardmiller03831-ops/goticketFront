@@ -57,7 +57,7 @@ const ManageEvent = ({ finished, role, ...eventInfo }) => {
             navigation.navigate('GuestList', { eventId: eventInfo.id })
           }
         />
-        <Params text='Statistics' isArrow />
+        <Params text='Statistics' onPress={() => navigation.navigate('Statistics', { event: eventInfo })} isArrow />
         <Params text='Edit event' isArrow />
         {!finished && <Params text='Promocodes' isArrow />}
         {!finished && (

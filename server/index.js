@@ -1,6 +1,9 @@
 import axios from 'axios';
 
 import axiosJwt from '@Plugins/axios/axiosJwt';
+import { statistics as statisticsMock } from './mockData';
+import useGraphic from '@Hooks/useGraphic';
+import timeOut from '@Helpers/timeOut';
 
 axios.defaults.baseURL = 'https://go-ticket-back.herokuapp.com';
 
@@ -222,7 +225,49 @@ const event = {
 };
 
 const staticFile = {
-  getStatic: (filePath) => `https://go-ticket-back.herokuapp.com/${filePath}`
+  getStatic: (filePath) => filePath ? `https://go-ticket-back.herokuapp.com/${filePath}` : null
 };
 
-export { auth, user, guest, ticket, event, profile, bank, staticFile };
+const statistics = {
+  getGuestsData: async (evenId) => {
+    const { data } =  await timeOut(statisticsMock.getGuestsData);
+    return data;
+  },
+  getTicketsData: async (eventId) => {
+    const { data } =  await timeOut(statisticsMock.getTicketsData);
+    return data;
+  },
+  getTypeOfTickets: async (eventId) => {
+    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/type-of-tickets?id=${eventId}`));
+    const { data } = await timeOut(statisticsMock.getTypeOfTickets);
+    const { graphicData } = useGraphic(data, {
+      getTitle: (value) => `${value.currentCount}/${value.totalCount}`,
+      getData: (value) => value.currentCount
+    })
+    return graphicData;
+  },
+  getGuestVisitors: async (eventId) => {
+    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/guests-visitors?id=${eventId}`));
+    const { data } = await timeOut(statisticsMock.getGuestVisitors);
+    const { graphicData } = useGraphic(data, {
+      getPlacement: (value) => {
+        const resultPlacement = value.replace(/([A-Z])/g,' $1');
+        return resultPlacement.charAt(0).toUpperCase()+resultPlacement.slice(1);
+      }
+    });
+    return graphicData;
+  },
+  getGuestSex: async (eventId) => {
+    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/guests-sex?id=${eventId}`));
+    const { data } = await timeOut(statisticsMock.getGuestSex);
+    const { graphicData } = useGraphic(data, {
+      getPlacement: (value) => {
+        const resultPlacement = value.replace(/([A-Z])/g,' $1');
+        return resultPlacement.charAt(0).toUpperCase()+resultPlacement.slice(1);
+      }
+    });
+    return graphicData;
+  }
+}
+
+export { auth, user, guest, ticket, event, profile, bank, staticFile, statistics };
