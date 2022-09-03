@@ -58,6 +58,7 @@ import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
 import useUser from '@Hooks/useUser';
 import Statistics from '@Screens/Statistics/Statistics';
+import StatisticsFilter from '@Screens/Statistics/StatisticsFilter';
 
 const Stack = createNativeStackNavigator();
 
@@ -205,6 +206,7 @@ const App = () => {
               <Stack.Screen name='EventInfo' component={EventInfo} />
               <Stack.Screen name='GuestList' component={GuestList} />
               <Stack.Screen name='Statistics' component={Statistics} />
+              <Stack.Screen name='StatisticsFilter' component={StatisticsFilter} />
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />

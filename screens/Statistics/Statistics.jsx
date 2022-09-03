@@ -13,6 +13,7 @@ import ArrowRight from '@Assets/svg/ArrowRight.svg';
 import ArrowLeft from '@Assets/svg/ArrowLeft.svg';
 import Graphic from '@Components/Statistics/Graphic';
 import { statistics } from '@/server';
+import calendarIcon from '@Assets/svg/navigation/events.svg';
 
 const statisticsData = [
   {
@@ -102,6 +103,12 @@ const Statistics = () => {
             >
               Statistics
             </AppText>
+            <Pressable
+              style={{ height: 18 }}
+              onPress={() => navigation.navigate('StatisticsFilter')}
+            >
+              <SvgXml xml={calendarIcon} />
+            </Pressable>
           </HeaderNavigate>
         </View>
         <Card style={{ marginTop: 30, padding: 20 }}>
