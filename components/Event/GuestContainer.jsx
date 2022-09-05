@@ -1,15 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import Selector from '@Components/UI/Selector';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import GuestItem from '@Components/Event/GuestItem';
 import { Wrapper } from '@Components/Wrapper';
 import useQuery from '@Hooks/useQuery';
-import { guest } from '@/server';
+import { guest, staticFile } from '@/server';
 import Toast from 'react-native-toast-message';
+import GlobalLoader from '@Components/GlobalLoader';
 
 const GuestContainer = ({ onSelectGuest, eventId }) => {
   const [guestList, setGuestList] = useState([]);
   const [selectedFilter, setSelectedFilter] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const filters = useMemo(() => {
     return guestList.reduce(
@@ -38,12 +40,13 @@ const GuestContainer = ({ onSelectGuest, eventId }) => {
   }, [guestList, selectedFilter]);
 
   const fetchData = async () => {
+    setLoading(true);
     const { data, message, ok } = await useQuery(guest.getList(eventId));
 
     if (!ok) {
       Toast.show({
         type: 'error',
-        text1: message,
+        text1: message
       });
     }
 
@@ -53,10 +56,11 @@ const GuestContainer = ({ onSelectGuest, eventId }) => {
       name: `${item.user.name} ${item.user.surname}`,
       ticketName: item.ticket.name,
       ticketsNum: item.ticket.totalCount,
-      createDate: '05/07/2022',
+      userAvatar: staticFile.getStatic(item.user.avatar),
     }));
 
     setGuestList(mapData);
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -69,32 +73,37 @@ const GuestContainer = ({ onSelectGuest, eventId }) => {
 
   return (
     <Wrapper style={{ marginTop: 70 }}>
-      <Selector
-        selectValue={selectedFilter}
-        selectors={filters}
-        onChange={setSelectedFilter}
-        getLabel={(item) =>
-          `${item.name.charAt(0).toUpperCase() + item.name.slice(1)} (${
-            item.count
-          })`
-        }
-      />
-      <FlatList
+      <View
+        style={{
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between'
+        }}
+      >
+        <Selector
+          selectValue={selectedFilter}
+          selectors={filters}
+          onChange={setSelectedFilter}
+          styleButton={{ paddingHorizontal: 20 }}
+          styleContainer={{ flexDirection: 'row', justifyContent: 'space-between', width: '100%' }}
+          getLabel={(item) =>
+            `${item.name.charAt(0).toUpperCase() + item.name.slice(1)} (${
+              item.count
+            })`
+          }
+        />
+      </View>
+      { loading ? <GlobalLoader /> : (<FlatList
         data={filteredGuestList}
         renderItem={({ item }) => (
           <GuestItem
+            {...item}
             key={item.id}
-            id={item.id}
-            name={item.name}
-            ticketsNum={item.ticketsNum}
-            ticketName={item.ticketName}
-            createDate={item.createDate}
-            status={item.status}
             onSelectGuest={onSelectGuest}
             onChangeGuest={onChangeGuest}
           />
         )}
-      />
+      />)}
     </Wrapper>
   );
 };

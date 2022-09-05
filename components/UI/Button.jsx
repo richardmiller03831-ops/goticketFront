@@ -19,6 +19,7 @@ const Button = ({
     const sizeStyleContainer = styles[`${size}SizeContainer`];
 
     const variantStyleText = styles[`${variant}VariantText`]
+    const sizeStyleText = styles[`${size}SizeText`]
 
     return (
         <TouchableOpacity
@@ -30,6 +31,7 @@ const Button = ({
                 style={[
                     styles.buttonText,
                     variantStyleText,
+                    sizeStyleText,
                     styleText
                 ]}
             >
@@ -74,7 +76,12 @@ const styles = stylization(({colors}) => ({
         height: 50,
     },
     smallSizeContainer: {
-        height: 32,
+        height: 34,
+      borderRadius: 10
+    },
+    smallSizeText: {
+      fontSize: 12,
+      fontWeight: '700'
     }
 }))
 

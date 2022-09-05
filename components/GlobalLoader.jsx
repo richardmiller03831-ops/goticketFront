@@ -1,8 +1,8 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-const GlobalLoader = () => (
-  <View style={styles.container}>
+const GlobalLoader = ({ style }) => (
+  <View style={[styles.container, style]}>
     <ActivityIndicator color='#636366' />
   </View>
 );

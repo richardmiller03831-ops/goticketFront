@@ -4,7 +4,7 @@ import { user as userService } from '@/server';
 import { actions } from '@/actions';
 import { useEffect } from 'react';
 
-const getUser = () => {
+export const getUser = (newUser = false) => {
   const snapshot = useSnapshot(store);
 
   const fetchData = async () => {
@@ -17,7 +17,7 @@ const getUser = () => {
   };
 
   useEffect(() => {
-    if (!snapshot.user) {
+    if (!snapshot.user || newUser) {
       fetchData();
     }
   }, []);
@@ -25,6 +25,15 @@ const getUser = () => {
 
   return snapshot.user;
 };
+
+const setUser = async () => {
+  const { ok, data, message } = await useQuery(userService.getUserProfile());
+  if (!ok) {
+    return;
+  }
+  actions.setUser(data);
+  return data;
+}
 
 const useUser = () => {
   const user = getUser();
@@ -35,7 +44,8 @@ const useUser = () => {
 
   return {
     isMe,
-    getUser
+    getUser,
+    setUser
   };
 };
 

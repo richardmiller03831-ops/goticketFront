@@ -8,9 +8,11 @@ import SignInConfirmScreen from '@Screens/SignInConfirmScreen';
 import { auth } from '@/server';
 import { actions } from '@/actions';
 import messaging from '@react-native-firebase/messaging';
+import useUser from '@Hooks/useUser';
 
 const SignInConfirmContainer = ({ route }) => {
   const phoneNumber = route.params?.phoneNumber;
+  const { setUser } = useUser();
 
   const navigation = useNavigation();
 
@@ -40,6 +42,7 @@ const SignInConfirmContainer = ({ route }) => {
       );
       actions.setAccessToken(data.token);
       actions.setAuthorized(true);
+      await setUser();
       navigation.navigate('TabNavigation');
       return;
     }

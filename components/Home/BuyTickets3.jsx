@@ -12,6 +12,8 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { event as eventServer } from '@/server';
 import SelectPaymentMethodBackdrop from "@Components/Home/SelectPaymentMethodBackdrop";
 import TicketInfoBottomBlock from "@Components/Home/TicketInfoBottomBlock";
+import useQuery from '@Hooks/useQuery';
+import Toast from 'react-native-toast-message';
 
 export const BuyTickets3 = () => {
   const [showPayments, setShowPayments] = useState(false);
@@ -30,10 +32,18 @@ export const BuyTickets3 = () => {
   };
 
   const handleSelectCard = async (cardID) => {
-    await eventServer.buyTickets({
+    const { data, message, ok } = await useQuery(eventServer.buyTickets({
       id: event.id,
       tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: showPayments?.book })),
-    })
+    }));
+
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      })
+      return;
+    }
 
     setShowPayments(false);
 
