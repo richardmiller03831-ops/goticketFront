@@ -96,14 +96,16 @@ const Line = ({ style }) => (
 );
 
 const CreateEvent = () => {
-  const [name, setName] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [name, setName] = useState('Name');
+  const [startDate, setStartDate] = useState('03/07/2022');
+  const [endDate, setEndDate] = useState('06/07/2022');
   const [address, setAddress] = useState('');
-  const [description, setDescription] = useState('');
-  const [minAge, setMinAge] = useState('');
+  const [description, setDescription] = useState('Description');
+  const [minAge, setMinAge] = useState('16');
   const [isPrivate, setIsPrivate] = useState(false);
-  const [bankAccounts, setBankAccounts] = useState([]);
+  const [bankAccounts, setBankAccounts] = useState([
+    { id: 1, value: '123123' },
+  ]);
   const [ticketTypes, setTicketTypes] = useState([
     {
       id: 1,
@@ -113,8 +115,18 @@ const CreateEvent = () => {
       earlyQuantity: '',
       regularPrice: '',
       regularQuantity: '',
+      regularEndDate: '',
       lastPrice: '',
       lastQuantity: '',
+    },
+  ]);
+  const [editors, setEditors] = useState([
+    {
+      phone: '+123321123',
+      qrScanner: false,
+      guestConfirmation: false,
+      editEvent: false,
+      editAccesses: false,
     },
   ]);
   const [showAccessToEvent, setShowAccessToEvent] = useState(false);
@@ -147,6 +159,7 @@ const CreateEvent = () => {
         earlyQuantity: '',
         regularPrice: '',
         regularQuantity: '',
+        regularEndDate: '',
         lastPrice: '',
         lastQuantity: '',
       },
@@ -214,29 +227,28 @@ const CreateEvent = () => {
       name: ticket.name,
       price: ticket.regularPrice,
       preOrderPrice: ticket.earlyPrice,
-      lastChancePrice: ticket.lastPrice,
-      // preOrderCount: ticket.earlyQuantity,
-      // regularCount: ticket.regularQuantity,
-      totalCount: ticket.regularQuantity,
-      // lastChanceQuantity: ticket.lastQuantity,
+      lastChancePrice: ticket.lastChancePrice,
+      preOrderCount: ticket.earlyQuantity,
+      regularCount: ticket.regularQuantity,
+      lastChanceQuantity: ticket.lastQuantity,
     }));
 
-    const coupons = [];
+    const coupons = ['ZPFK'];
     const editors = [];
 
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
 
     const res = useQuery(
-      event.create({
+      event.create(
         name,
         description,
         description,
-        startDate: parsedStartDate,
-        endDate: parsedEndDate,
+        parsedStartDate,
+        parsedEndDate,
         filesToUpload,
-        type: eventType,
-        bank: bankAccounts, // todo change that code to bankAccounts
+        eventType,
+        bankAccounts, // todo change that code to bankAccounts
         address,
         isPrivate,
         undefined,
@@ -245,7 +257,7 @@ const CreateEvent = () => {
         tickets,
         coupons,
         editors
-  })
+      )
     );
   };
 
@@ -253,7 +265,7 @@ const CreateEvent = () => {
     {
       id: 1,
       value: 'Music',
-      active: false,
+      active: true,
     },
     {
       id: 2,
@@ -292,7 +304,7 @@ const CreateEvent = () => {
     },
     {
       id: 9,
-      value: 'Art',
+      value: 'Аrt',
       active: false,
     },
     {
@@ -600,6 +612,13 @@ const CreateEvent = () => {
                   }
                   value={type.regularQuantity}
                 />
+                <EventInput
+                  label='End date'
+                  onChangeText={(text) =>
+                    changeTicketType(type.id, 'regularEndDate', text)
+                  }
+                  value={type.regularEndDate}
+                />
               </View>
               <View style={{ marginBottom: 10 }}>
                 <TicketsSubtitle>Last Chance</TicketsSubtitle>
@@ -729,3 +748,4 @@ const styles = StyleSheet.create({
 });
 
 export default CreateEvent;
+
