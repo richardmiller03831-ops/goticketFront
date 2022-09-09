@@ -64,7 +64,7 @@ export const HomeContainer = () => {
           totalTicketsCount: currTicket.totalCount,
           currentTicketsCount: currTicket.currentCount,
           textInfo: item?.shortDescription,
-          price: `$ ${currTicket.price}`,
+          price: `$ ${currTicket.currentPrice}`,
           event: item,
           imgs: item?.demoLinks || [],
           taxes: currTicket.serviceCharge
