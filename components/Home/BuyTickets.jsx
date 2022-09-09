@@ -86,7 +86,7 @@ export const BuyTickets = () => {
                   <AppText style={styles.bold}>{ticket.name}</AppText>
                   <AppText style={styles.textLight}>Tikcets: {ticket.currentCount}/{ticket.totalCount}</AppText>
                   <View style={styles.inlineText}>
-                    <AppText style={styles.bold}>$ {ticket.price}</AppText>
+                    <AppText style={styles.bold}>$ {ticket.currentPrice}</AppText>
                     <AppText style={styles.default}>
                       {' '}
                       + ${ticket.serviceCharge} Fee

@@ -20,7 +20,7 @@ const BuyTicket = ({ ...props }) => {
             </View>
             <View>
               <View style={styles.inlineText}>
-                <AppText style={styles.bold}>$ {ticket.price}</AppText>
+                <AppText style={styles.bold}>$ {ticket.currentPrice}</AppText>
                 <AppText style={styles.default}>
                   {' '}
                   + ${ticket.serviceCharge} Fee

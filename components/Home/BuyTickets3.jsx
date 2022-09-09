@@ -79,9 +79,9 @@ export const BuyTickets3 = () => {
               <View>
                 <AppText style={styles.priceText} weight={700}>Price</AppText>
                 <View style={styles.inlineText}>
-                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].currentPrice}</AppText>
                   <AppText style={styles.default}>
-                    + $ {tickets[0].servicePrice || 0} Fee
+                    + $ {tickets[0].serviceCharge || 0} Fee
                   </AppText>
                 </View>
               </View>
@@ -98,9 +98,9 @@ export const BuyTickets3 = () => {
               <View>
                 <AppText style={styles.priceText} weight={700}>Price</AppText>
                 <View style={styles.inlineText}>
-                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].currentPrice}</AppText>
                   <AppText style={styles.default}>
-                    + $ {tickets[0].servicePrice || 0} Fee
+                    + $ {tickets[0].serviceCharge || 0} Fee
                   </AppText>
                 </View>
               </View>
