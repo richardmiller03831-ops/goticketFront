@@ -11,17 +11,7 @@ import objectToQuery from '@Helpers/objectToQuery';
 
 const renderItem = ({ item }) => (
   <Wrapper key={item.id} style={{ marginTop: 0 }}>
-    <HomeCard
-      name={item.name}
-      date={item.date}
-      location={item.location}
-      totalTicketsCount={item.totalTicketsCount}
-      currentTicketsCount={item.currentTicketsCount}
-      textInfo={item.textInfo}
-      price={item.price}
-      event={item.event}
-      imgs={item.demoLinks}
-    />
+    <HomeCard {...item} />
   </Wrapper>
 );
 
@@ -76,7 +66,8 @@ export const HomeContainer = () => {
           textInfo: item?.shortDescription,
           price: `$ ${currTicket.price}`,
           event: item,
-          demoLinks: item?.demoLinks || [],
+          imgs: item?.demoLinks || [],
+          taxes: currTicket.serviceCharge
         };
       });
       setData(mappedData);

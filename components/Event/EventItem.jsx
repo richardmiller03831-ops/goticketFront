@@ -6,12 +6,13 @@ import {SvgXml} from "react-native-svg";
 import searchCrash from "@Assets/searchCrash.svg";
 import stylization from "@Helpers/stylization";
 import {useTheme} from "@react-navigation/native";
+import Card from '@Components/UI/Card';
 
 const EventItem = ({ event }) => {
     const { colors } = useTheme();
     const locationAndTime = `${event.location.split(', ')[0]}... - ${event.date}`;
     return (
-        <View style={styles.container}>
+        <Card style={styles.container}>
             <View style={styles.imageContainer}>
                 {event.img ? (
                     <Image borderRadius={15} source={event.img}/>
@@ -33,7 +34,7 @@ const EventItem = ({ event }) => {
                     <Like style={{ paddingTop: 5, right: 5 }}/>
                 </View>
             </View>
-        </View>
+        </Card>
     );
 };
 
@@ -41,11 +42,6 @@ const styles = stylization((theme) => ({
     container: {
         flexDirection: 'row',
         padding: 8,
-        borderWidth: 0.1,
-        borderBottomWidth: 2,
-        borderColor: '#00000011',
-        backgroundColor: '#FFFFFF',
-        borderRadius: 15
     },
     info: {
         justifyContent: 'space-between',

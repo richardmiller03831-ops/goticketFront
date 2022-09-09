@@ -2,32 +2,34 @@ import React from 'react';
 import { View, StyleSheet, Pressable } from 'react-native';
 import AppText from '@Components/AppText';
 import userIMG from '@Assets/User.png';
-import GrayRounded from '@Components/AppButtons/GrayRounded';
 import { Avatar } from '@Components/Profile/Avatar';
 import useQuery from '@Hooks/useQuery';
 import { guest } from '@/server';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import { Button } from '@Components/UI';
+
+const statusColor = {
+  'accepted': '#27AE60',
+  'denied': '#DC0042'
+}
 
 const GuestItem = (props) => {
   const {
     id = null,
     name = '',
     ticketsNum = 0,
-    ticketName = '',
-    createDate = '',
     status = null,
+    userAvatar,
     onSelectGuest,
-    onChangeGuest,
+    onChangeGuest
   } = props;
 
   const isRequestStatus = status === 'request';
   const isDenied = status === 'denied';
 
   dayjs.extend(relativeTime);
-  const time = createDate ? dayjs(createDate).fromNow(true) : '';
-
   const handleOnAccept = async () => {
     const { data, message, ok } = await useQuery(
       guest.setStatus({ id, status: 'accepted' })
@@ -36,7 +38,7 @@ const GuestItem = (props) => {
     if (!ok) {
       Toast.show({
         type: 'error',
-        text1: message,
+        text1: message
       });
       return;
     }
@@ -52,7 +54,7 @@ const GuestItem = (props) => {
     if (!ok) {
       Toast.show({
         type: 'error',
-        text1: message,
+        text1: message
       });
       return;
     }
@@ -65,7 +67,7 @@ const GuestItem = (props) => {
       <View style={style.avatarContainer}>
         <Pressable onPress={() => onSelectGuest(id)}>
           <Avatar
-            img={userIMG}
+            img={userAvatar || userIMG}
             styleImageWrap={style.avatar}
             styleWrap={style.avatar}
           />
@@ -77,29 +79,22 @@ const GuestItem = (props) => {
             <AppText style={style.textCommon} weight={700}>
               {name}
             </AppText>
-            {!isRequestStatus ? (
-              <AppText style={style.textCommon}>{ticketsNum} tickets</AppText>
-            ) : (
-              <>
-                <AppText style={style.textCommon}>{ticketName}</AppText>
-                <AppText style={style.textCommon} size={12} weight={300}>
-                  {time}
-                </AppText>
-              </>
-            )}
+            <AppText style={style.textCommon}>{ticketsNum} tickets</AppText>
           </View>
         </Pressable>
         <View>
           {!isRequestStatus ? (
-            <AppText style={style.textCommon}>{status}</AppText>
+            <AppText weight={700} style={[style.textCommon, { textTransform: 'uppercase', color: statusColor[status] }]}>{status}</AppText>
           ) : (
             <View style={style.buttons}>
-              <GrayRounded onClick={handleOnAccept} style={{ marginRight: 5 }}>
+              <Button size={'small'} onPress={handleOnAccept}
+                      styleContainer={{ paddingHorizontal: 10, borderRadius: 10, marginRight: 5 }}>
                 Accept
-              </GrayRounded>
-              <GrayRounded onClick={handleOnDeny} variant='outlined'>
+              </Button>
+              <Button color={'white'} size={'small'} onPress={handleOnDeny}
+                      styleContainer={{ paddingHorizontal: 10, borderRadius: 10 }}>
                 Deny
-              </GrayRounded>
+              </Button>
             </View>
           )}
         </View>
@@ -113,33 +108,33 @@ const style = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     paddingVertical: 8,
-    width: '100%',
+    width: '100%'
   },
   guestDisable: {
-    opacity: 0.5,
+    opacity: 0.5
   },
   container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    width: '83%',
+    width: '83%'
   },
   info: {
-    flexDirection: 'column',
+    flexDirection: 'column'
   },
   buttons: {
-    flexDirection: 'row',
+    flexDirection: 'row'
   },
   textCommon: {
-    color: '#5B5B5B',
+    color: '#5B5B5B'
   },
   avatar: {
     width: 50,
-    height: 50,
+    height: 50
   },
   avatarContainer: {
-    width: '17%',
-  },
+    width: '17%'
+  }
 });
 
 export default GuestItem;

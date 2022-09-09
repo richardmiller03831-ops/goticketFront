@@ -42,7 +42,9 @@ const Calendar = ({minDate, currentDate, selectedDate, setSelectedDate, onDayPre
                     setSelectedDate({start: day.dateString});
                 }
 
-                onDayPress();
+                if (onDayPress) {
+                  onDayPress();
+                }
             }}
             onDayLongPress={(day) => {
                 setSelectedDate({start: day.dateString, onHold: true})

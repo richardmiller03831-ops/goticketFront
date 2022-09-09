@@ -59,6 +59,9 @@ import QRScaner from '@Screens/QRScaner/QRScaner';
 import { QRInfo } from '@Screens/QRScaner/QRInfo';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
+import useUser from '@Hooks/useUser';
+import Statistics from '@Screens/Statistics/Statistics';
+import StatisticsFilter from '@Screens/Statistics/StatisticsFilter';
 
 const Stack = createNativeStackNavigator();
 
@@ -94,6 +97,7 @@ async function getPushData(message) {
 const App = () => {
   const { authorized } = useSnapshot(store);
   const [connected, setConnected] = useState(null);
+  const { getUser } = useUser();
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
@@ -105,6 +109,7 @@ const App = () => {
       await requestUserPermission();
       messaging().onMessage(getPushData);
       messaging().setBackgroundMessageHandler(getPushData);
+      getUser();
     })();
   }, []);
 
@@ -209,6 +214,8 @@ const App = () => {
               <Stack.Screen name='SelectedEvents' component={SelectedEvents} />
               <Stack.Screen name='EventInfo' component={EventInfo} />
               <Stack.Screen name='GuestList' component={GuestList} />
+              <Stack.Screen name='Statistics' component={Statistics} />
+              <Stack.Screen name='StatisticsFilter' component={StatisticsFilter} />
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />

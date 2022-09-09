@@ -5,6 +5,7 @@ export const store = proxy({
   authorized: null,
   accessToken: null,
   filters: null,
+  user: null
 });
 
 export const useSnapshot = valtioUseSnapshot;

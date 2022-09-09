@@ -1,14 +1,14 @@
 import React from 'react';
 import { Avatar } from '@Components/Profile/Avatar';
-import userIMG from '@Assets/User.png';
 import AppText from '@Components/AppText';
 import { StyleSheet, View } from 'react-native';
+import userIMG from '@Assets/User.png';
 
 const Person = ({ name, style, status, avatar = userIMG }) => {
   return (
     <View style={[styles.container, style]}>
       <Avatar
-        img={avatar}
+        img={avatar || userIMG}
         styleWrap={styles.avatarImage}
         styleImageWrap={styles.avatarImage}
       />

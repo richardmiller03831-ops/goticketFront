@@ -7,6 +7,7 @@ import { Like } from '@Components/Like';
 import crash from '@Assets/crashIMG.png';
 import { ContentSlider } from './ContentSlider';
 import {staticFile} from "@/server";
+import Card from '@Components/UI/Card';
 
 export const HomeCard = (props) => {
   const {
@@ -19,6 +20,7 @@ export const HomeCard = (props) => {
     textInfo = '',
     imgs = [crash],
     event,
+    taxes
   } = props;
 
   const navigation = useNavigation();
@@ -33,7 +35,7 @@ export const HomeCard = (props) => {
     console.log(source)
 
   return (
-    <View style={styles.container}>
+    <Card style={styles.container}>
       <View style={styles.containerImg}>
         <View>
           <Like />
@@ -55,7 +57,7 @@ export const HomeCard = (props) => {
               <View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <AppText size={20} weight={700}>{price}</AppText>
-                    <AppText style={{ marginLeft: 10 }} weight={500}>+Taxes</AppText>
+                    <AppText style={{ marginLeft: 10 }} weight={500}>{taxes && '+Taxes'}</AppText>
                 </View>
                   <AppText style={{ color: '#999999' }}>Tickets: {totalTicketsCount + '/' + currentTicketsCount}</AppText>
               </View>
@@ -67,7 +69,7 @@ export const HomeCard = (props) => {
               </NextButton>
           </View>
       </View>
-    </View>
+    </Card>
   );
 };
 
@@ -135,10 +137,7 @@ export const HomeCardSkeleton = () => {
 const styles = StyleSheet.create({
   container: {
     marginVertical: 10,
-    justifyContent: 'space-between',
-    borderRadius: 15,
-    borderWidth: 1,
-    borderColor: '#D8D8D8',
+    justifyContent: 'space-between'
   },
 
   containerImg: {
