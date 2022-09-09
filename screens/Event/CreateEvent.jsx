@@ -10,7 +10,7 @@ import { SwitchButton } from '@Components/NewSwitchButton';
 import redCircleCloseIcon from '@/assets/svg/redCircleCloseIcon.svg';
 import * as DocumentPicker from 'expo-document-picker';
 import toast from 'react-native-toast-message';
-
+import GoogleInput  from '@Components/Map/GoogleInput'
 import CheckBox from 'react-native-check-box';
 import { HeaderNavigate } from '@/components/Profile/HeaderNavigate';
 import { AppIconInput } from '@/components/NewAppIconInput';
@@ -20,6 +20,7 @@ import { NextButton } from '@/components/NextButton';
 import useQuery from '@/hooks/useQuery';
 import { event } from '@/server';
 import AccessToEvent from './AccessToEvent';
+import DatePicker from 'react-native-date-picker';
 
 const AddButton = ({ text, onPress, style }) => (
   <Pressable
@@ -97,8 +98,12 @@ const Line = ({ style }) => (
 
 const CreateEvent = () => {
   const [name, setName] = useState('');
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDateOpen, setStartDateOpen] = useState(false);
+  const [endDateOpen, setEndDateOpen] = useState(false);
+  const [startDate, setStartDate] = useState(new Date());
+  const [endDate, setEndDate] = useState(new Date());
+  const [startDateString, setStartDateString] = useState('');
+  const [endDateString, setEndDateString] = useState('');
   const [address, setAddress] = useState('');
   const [description, setDescription] = useState('');
   const [minAge, setMinAge] = useState('');
@@ -109,26 +114,30 @@ const CreateEvent = () => {
       id: 1,
       type: '',
       name: '',
-      earlyPrice: '',
-      earlyQuantity: '',
+      earlyPrice: '0',
+      earlyQuantity: '0',
       regularPrice: '',
       regularQuantity: '',
-      lastPrice: '',
-      lastQuantity: '',
+      lastPrice: '0',
+      lastQuantity: '0',
     },
   ]);
+  const [location, setLocation] = useState({
+    lat: 48.187019,
+    lon: 23.88558,
+  });
   const [showAccessToEvent, setShowAccessToEvent] = useState(false);
   const [filesToUpload, setFilesToUpload] = useState([]);
 
   useEffect(() => {
     if (minAge) {
-      setRequiredOptionsCheckBoxes((prev) =>
+      setrequiredAdditionalInfoCheckBoxes((prev) =>
         prev.map((element) =>
           element.value === 'Age' ? { ...element, active: true } : element
         )
       );
     } else {
-      setRequiredOptionsCheckBoxes((prev) =>
+      setrequiredAdditionalInfoCheckBoxes((prev) =>
         prev.map((element) =>
           element.value === 'Age' ? { ...element, active: false } : element
         )
@@ -159,7 +168,7 @@ const CreateEvent = () => {
       copyToCacheDirectory: true,
     });
 
-    if (result.size > 100000) {
+    if (result.size > 100000000000000000) {
       return toast.show({ type: 'error', text1: 'Very big size of file' });
     }
 
@@ -199,16 +208,13 @@ const CreateEvent = () => {
 
   const create = () => {
     const eventType = getActiveTypes();
-    const requiredOptions = getActiveRequiredOptions();
+    const requiredAdditionalInfo = getActiverequiredAdditionalInfo();
 
-    requiredOptions.minRequiredAge = minAge;
+    requiredAdditionalInfo.minRequiredAge = minAge;
 
     // todo change hardcode
 
-    const location = {
-      lat: 48.187019,
-      lon: 23.88558,
-    };
+
     const tickets = ticketTypes.map((ticket) => ({
       type: ticket.type,
       name: ticket.name,
@@ -224,23 +230,20 @@ const CreateEvent = () => {
     const coupons = [];
     const editors = [];
 
-    const parsedStartDate = new Date(startDate).toISOString();
-    const parsedEndDate = new Date(endDate).toISOString();
-
     const res = useQuery(
       event.create({
         name,
         description,
         description,
-        startDate: parsedStartDate,
-        endDate: parsedEndDate,
+        startDate,
+        endDate,
         filesToUpload,
         type: eventType,
         bank: bankAccounts.map(account => account.value), // todo change that code to bankAccounts
         address,
         isPrivate,
         undefined,
-        requiredOptions,
+        requiredAdditionalInfo,
         location, // todo change hardcode
         tickets,
         coupons,
@@ -323,7 +326,7 @@ const CreateEvent = () => {
   const getActiveTypes = () =>
     typeCheckBoxes.filter((item) => item.active).map((item) => item.value);
 
-  const [requiredOptionsCheckBoxes, setRequiredOptionsCheckBoxes] = useState([
+  const [requiredAdditionalInfoCheckBoxes, setrequiredAdditionalInfoCheckBoxes] = useState([
     {
       id: 1,
       value: 'Age',
@@ -357,15 +360,15 @@ const CreateEvent = () => {
   ]);
 
   const setActiveRequiredOption = (id) => {
-    setRequiredOptionsCheckBoxes((prev) =>
+    setrequiredAdditionalInfoCheckBoxes((prev) =>
       prev.map((element) =>
         element.id === id ? { ...element, active: !element.active } : element
       )
     );
   };
 
-  const getActiveRequiredOptions = () =>
-    requiredOptionsCheckBoxes.reduce((acc, item) => {
+  const getActiverequiredAdditionalInfo = () =>
+    requiredAdditionalInfoCheckBoxes.reduce((acc, item) => {
       acc[item.nameForBack] = item.active;
       return acc;
     }, {});
@@ -404,27 +407,57 @@ const CreateEvent = () => {
                 flexDirection: 'row',
               }}
             >
-              <EventInput
+               <EventInput
                 styleInput={{ width: '49%' }}
                 label='Start*'
-                onChangeText={setStartDate}
-                value={startDate}
+                onChangeText={() => setStartDateOpen(true)}
+                value={startDateString}
+              />
+              <DatePicker
+                modal
+                open={startDateOpen}
+                date={startDate}
+                minimumDate={new Date(Date.now())}
+                mode='datetime'
+                locale='fr'
+                is24hourSource="locale"
+                onConfirm={(dates) => {
+                  setStartDateOpen(false);
+                  setStartDate(dates);
+                  //  var string = dates.split(".").reverse().join("-");
+                  setStartDateString(dates.toLocaleString('en-US'));
+                }}
+                onCancel={() => {
+                  setStartDateOpen(false);
+                }}
               />
               <EventInput
                 styleInput={{ width: '49%' }}
                 label='End*'
-                onChangeText={setEndDate}
-                value={endDate}
+                onChangeText={() => setEndDateOpen(true)}
+                value={endDateString}
+              />
+               <DatePicker
+                modal
+                open={endDateOpen}
+                date={endDate}
+                minimumDate={new Date(Date.now())}
+                mode='datetime'
+                locale='fr'
+                is24hourSource="locale"
+                onConfirm={(dates) => {
+                  setEndDateOpen(false);
+                  setEndDate(dates);
+                  //  var string = dates.split(".").reverse().join("-");
+                  setEndDateString(dates.toLocaleString('en-US'));
+                  console.log(endDateString);
+                }}
+                onCancel={() => {
+                   setEndDateOpen(false);
+                }}
               />
             </View>
-            <AppIconInput
-              placeholder='Address'
-              onChangeText={setAddress}
-              value={address}
-              style={{ marginBottom: 8 }}
-              iconPosition='right'
-              icon={orangeLocationIcon}
-            />
+            <GoogleInput placeholder='Address'/>
             <EventInput
               styleInput={{
                 paddingVertical: 24,
@@ -443,6 +476,7 @@ const CreateEvent = () => {
               onChangeText={setMinAge}
               value={minAge}
             />
+            
           </View>
           <Line style={{ marginBottom: 32 }} />
           <View style={{ marginBottom: 26 }}>
@@ -638,7 +672,7 @@ const CreateEvent = () => {
               To require user input at the purchase stage
             </AppText>
             <View>
-              {requiredOptionsCheckBoxes.map((item) => (
+              {requiredAdditionalInfoCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
                     checkBoxColor='#FFDBAA'

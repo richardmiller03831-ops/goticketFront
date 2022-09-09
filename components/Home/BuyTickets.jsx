@@ -53,7 +53,7 @@ export const BuyTickets = () => {
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate} arrowBack >
+        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.goBack()} arrowBack >
           <AppText
             style={{
               color: '#000000',

@@ -3,6 +3,7 @@ import { View, Text, TextInput, StyleSheet, Image } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 const AppInput = ({
+  onTouchStart,
   label,
   value,
   icon,
@@ -36,6 +37,7 @@ const AppInput = ({
         </Text>
       )}
       <TextInput
+        onTouchStart={onTouchStart}
         onFocus={() => {
           setFocused(true);
         }}
