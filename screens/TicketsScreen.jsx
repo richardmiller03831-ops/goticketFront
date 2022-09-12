@@ -9,6 +9,8 @@ import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
 import GlobalLoader from '@/components/GlobalLoader';
 import { NotAuthorized } from '@/components/NotAuthorized';
+import { useSnapshot } from 'valtio';
+import { store } from '@/globalState';
 
 const NoTickets = () => (
   <View style={{ display: 'flex', alignContent: 'center', marginTop: 40 }}>
@@ -82,7 +84,7 @@ const TicketCard = ({ item }) => {
 const TicketsScreen = () => {
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [unathorized, setUnathorized] = useState(false);
+  const { authorized } = useSnapshot(store);
 
   useEffect(() => {
     (async () => {
@@ -110,7 +112,7 @@ const TicketsScreen = () => {
 
   if (loading) return <GlobalLoader />;
 
-  if (unathorized)
+  if (!authorized)
     return (
       <View
         style={{

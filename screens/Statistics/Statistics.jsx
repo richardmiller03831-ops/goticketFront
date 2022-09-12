@@ -6,7 +6,7 @@ import AppText from '@Components/AppText';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import stylization from '@Helpers/stylization';
-import Card from '@Components/UI/Card';
+import Card from '@Components/UI/Card/Card';
 import Swiper from 'react-native-swiper';
 import { SvgXml } from 'react-native-svg';
 import ArrowRight from '@Assets/svg/ArrowRight.svg';

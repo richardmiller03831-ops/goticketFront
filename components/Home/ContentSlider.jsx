@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React from 'react';
 import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
@@ -49,7 +49,7 @@ const styles = {
   },
 };
 
-export const ContentSlider = ({ images = [crash] }) => {
+export const ContentSlider = ({ images = [crash], dotStyle }) => {
   const renderImages = images?.length
     ? images
     : [
@@ -74,7 +74,8 @@ export const ContentSlider = ({ images = [crash] }) => {
               height: 5,
               borderRadius: 50,
               marginLeft: 5,
-              marginBottom: 10
+              marginBottom: 10,
+              ...dotStyle
             }}
           />
         }
@@ -86,7 +87,8 @@ export const ContentSlider = ({ images = [crash] }) => {
               height: 5,
               borderRadius: 50,
               marginLeft: 5,
-              marginBottom: 10
+              marginBottom: 10,
+              ...dotStyle
             }}
           />
         }

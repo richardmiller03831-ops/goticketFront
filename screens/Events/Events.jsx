@@ -1,66 +1,71 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { TabsCustom } from '@Components/Tabs';
 import { useNavigation } from '@react-navigation/native';
 import CardItem from '@Components/Profile/CardItem';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import { Like } from '@Components/Like';
 import useQuery from '@Hooks/useQuery';
 import Toast from 'react-native-toast-message';
 import { NextButton } from '@Components/NextButton';
 import { SearchBackdrop } from '@Components/Home/SearchBackdrop';
-import { event } from '@/server';
+import { event, ticket } from '@/server';
 import dayjs from 'dayjs';
-import edit from '@Assets/edit.svg';
-import { SvgXml } from 'react-native-svg';
+import useUser from '@Hooks/useUser';
+import { useSnapshot } from 'valtio';
+import { store } from '@/globalState';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
-  CreateEvents: 'createEvents',
+  CreateEvents: 'createEvents'
 };
 
 const AllEventsTab = () => {
   const navigation = useNavigation();
+  const { authorized } = useSnapshot(store);
   const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([]);
+  const { isMe } = useUser();
+
+  const fetchData = async () => {
+    setLoading(true);
+    // const { data, ok, message } = await useQuery(event.geEvents());
+    const { data, ok, message } = await useQuery(ticket.getMyTickets());
+
+    console.log('this data', data);
+
+    if (ok) {
+      const newData = data.map(({ event: item, ...ticket }) => ({
+        id: item.id,
+        event: item,
+        name: item.name,
+        date: dayjs(item.createDate).format('MMM D, HH:mm'),
+        location: item.address.split(', ')[0],
+        role: isMe(item.creator?.id) ? 'owner' : '',
+        finished: dayjs().isAfter(item.endDate),
+        ticket: ticket,
+        requests: item.guests?.reduce((acc, next) => next.status = 'request' ? acc + 1 : acc, 0)
+      }));
+      setCards(newData);
+      setLoading(false);
+    } else {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+      setLoading(false);
+      navigation.navigate('TabNavigation');
+    }
+  }
 
   useEffect(() => {
-    (async () => {
-      setLoading(true);
-      const { data, ok, message } = await useQuery(event.geEvents());
-
-      if (ok) {
-        const newData = data.map((item) => ({
-          id: item.id,
-          name: item.name,
-          date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
-          location: item.address,
-          reviews: '0',
-          isActiveLike: false,
-          //доделать как будет готов бек
-          demoLinks: item.demoLinks.map((item, index) => ({
-            id: index,
-            img: item,
-            link: 'item',
-          })),
-        }));
-        setCards(newData);
-        setLoading(false);
-      } else {
-        Toast.show({
-          type: 'error',
-          text1: message,
-        });
-        setLoading(false);
-        navigation.navigate('TabNavigation');
-      }
-    })();
-  }, []);
+    fetchData();
+  }, [authorized]);
 
   return (
     <FlatList
       data={cards}
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
       renderItem={({ item }) => (
         <Pressable
           key={item.id}
@@ -68,21 +73,8 @@ const AllEventsTab = () => {
         >
           <CardItem
             key={item.id}
-            name={item.name}
-            date={item.date}
-            location={item.location}
-            images={item.demoLinks}
-          >
-            <View style={{ marginTop: 5 }}>
-              <Pressable onPress={() => alert('view reviews')}>
-                <AppText style={styles.viewReviews}>view reviews</AppText>
-              </Pressable>
-              <Like
-                style={{ paddingTop: 0, marginTop: -5, right: 0 }}
-                onPress={() => alert('like')}
-              />
-            </View>
-          </CardItem>
+            {...item}
+          />
         </Pressable>
       )}
     />
@@ -92,71 +84,57 @@ const AllEventsTab = () => {
 const MyEventsTab = () => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
+  const { authorized } = useSnapshot(store);
   const [cards, setCards] = useState([]);
+  const { isMe } = useUser();
+
+  const fetchData = async () => {
+    setLoading(true);
+    const { data, ok, message } = await useQuery(event.getMeEvents());
+
+    if (ok) {
+      const newData = data.map((item) => ({
+        id: item.id,
+        event: item,
+        name: item.name,
+        date: dayjs(item.createDate).format('MMM D, HH:mm'),
+        location: item.address.split(', ')[0],
+        role: isMe(item.creator.id) ? 'owner' : '',
+        finished: dayjs().isAfter(item.endDate),
+        ticket: item.tickets[0],
+        requests: item.guests.reduce((acc, next) => next.status = 'request' ? acc + 1 : acc, 0)
+      }));
+      setCards(newData);
+      setLoading(false);
+    } else {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+      setLoading(false);
+      navigation.navigate('TabNavigation');
+    }
+  }
 
   useEffect(() => {
-    (async () => {
-      setLoading(true);
-      const { data, ok, message } = await useQuery(event.geEvents());
-
-      if (ok) {
-        const newData = data.map((item) => ({
-          id: item.id,
-          name: item.name,
-          date: dayjs(item.createDate).format('MMM Do YYYY HH:mm'),
-          location: item.address,
-          reviews: '0',
-          isActiveLike: false,
-          bonus: '+200$',
-          //доделать как будет готов бек
-          demoLinks: item.demoLinks.map((item, index) => ({
-            id: index,
-            img: item,
-            link: 'item',
-          })),
-        }));
-        setCards(newData);
-        setLoading(false);
-      } else {
-        Toast.show({
-          type: 'error',
-          text1: message,
-        });
-        setLoading(false);
-        navigation.navigate('TabNavigation');
-      }
-    })();
-  }, []);
+    fetchData();
+  }, [authorized]);
 
   return (
     <View>
       <FlatList
         data={cards}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
         renderItem={({ item }) => (
-          <CardItem
+          <Pressable
             key={item.id}
-            name={item.name}
-            date={item.date}
-            location={item.location}
-            values={{ name: 'Reviews', value: item.reviews }}
-            images={item.demoLinks}
-            editComponents={
-              <View
-                style={{
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-end',
-                }}
-              >
-                <Pressable
-                  style={{ width: 22, height: 20 }}
-                  onPress={() => false}
-                >
-                  <SvgXml xml={edit} />
-                </Pressable>
-                <AppText>{item.bonus}</AppText>
-              </View>
-            }
-          />
+            onPress={() => navigation.navigate('EventInfo', { eventId: item.id })}
+          >
+            <CardItem
+              key={item.id}
+              {...item}
+            />
+          </Pressable>
         )}
       />
     </View>
@@ -168,7 +146,7 @@ const containerStyle = {
   flexDirection: 'row-reverse',
   justifyContent: 'space-between',
   width: '100%',
-  marginBottom: '7%',
+  marginBottom: '7%'
 };
 
 const Events = () => {
@@ -176,7 +154,7 @@ const Events = () => {
   const [showBackdrop, setShowBackdrop] = useState(false);
   const [selectedSort, setSelectedSort] = useState({
     label: 'All',
-    value: 'all',
+    value: 'all'
   });
 
   const [radioButtons] = useState([
@@ -185,35 +163,35 @@ const Events = () => {
       label: 'All',
       value: 'all',
       containerStyle,
-      selected: true,
+      selected: true
     },
     {
       id: '2',
       label: 'Favourites',
       value: 'favourites',
-      containerStyle,
+      containerStyle
     },
     {
       id: '3',
       label: 'Past',
       value: 'past',
-      containerStyle,
+      containerStyle
     },
     {
       id: '4',
       label: 'Future',
       value: 'future',
-      containerStyle,
-    },
+      containerStyle
+    }
   ]);
 
   const [activeTab, setActiveTab] = useState({
     key: EnumEvents.DiscoverEvents,
-    value: 'Go discover events',
+    value: 'Go discover events'
   });
   const [routes] = React.useState([
     { key: 'allEvents', title: 'All events' },
-    { key: 'myEvents', title: 'My events' },
+    { key: 'myEvents', title: 'My events' }
   ]);
 
   const renderScene = ({ route }) => {
@@ -248,7 +226,7 @@ const Events = () => {
             marginBottom: 20,
             flexDirection: 'row',
             alignItems: 'center',
-            justifyContent: 'space-between',
+            justifyContent: 'space-between'
           }}
         >
           <AppText
@@ -256,7 +234,7 @@ const Events = () => {
               color: '#000000',
               fontSize: 24,
               lineHeight: 28,
-              fontWeight: '700',
+              fontWeight: '700'
             }}
           >
             Events
@@ -267,7 +245,7 @@ const Events = () => {
               <AppText
                 style={{
                   fontWeight: '600',
-                  textTransform: 'uppercase',
+                  textTransform: 'uppercase'
                 }}
               >
                 Sort by: {selectedSort.label}
@@ -284,13 +262,13 @@ const Events = () => {
               setActiveTab((prev) =>
                 index === 0
                   ? {
-                      key: EnumEvents.DiscoverEvents,
-                      value: 'Go discover events',
-                    }
+                    key: EnumEvents.DiscoverEvents,
+                    value: 'Go discover events'
+                  }
                   : {
-                      key: EnumEvents.CreateEvents,
-                      value: 'Create event',
-                    }
+                    key: EnumEvents.CreateEvents,
+                    value: 'Create event'
+                  }
               )
             }
           />
@@ -319,8 +297,8 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     letterSpacing: 0.183471,
     textTransform: 'uppercase',
-    color: '#4F4F4F',
-  },
+    color: '#4F4F4F'
+  }
 });
 
 export default Events;

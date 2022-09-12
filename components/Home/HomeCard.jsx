@@ -1,13 +1,13 @@
 import React from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import AppText from '@Components/AppText';
 import { NextButton } from '@Components/NextButton';
 import { Like } from '@Components/Like';
 import crash from '@Assets/crashIMG.png';
 import { ContentSlider } from './ContentSlider';
 import {staticFile} from "@/server";
-import Card from '@Components/UI/Card';
+import Card from '@Components/UI/Card/Card';
 
 export const HomeCard = (props) => {
   const {

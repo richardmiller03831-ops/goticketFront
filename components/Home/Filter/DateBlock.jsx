@@ -33,7 +33,7 @@ export const DateBlock = ({value: {dateType, date}, onChangeDateType, onChangeDa
     }, [selectedDate]);
 
     useEffect(() => {
-        onChangeDateType(isOfTheEvent ? 'start, ' : '' + isOfAdding ? 'creation' : '')
+        onChangeDateType([isOfTheEvent && 'start', isOfAdding && 'creation'].filter(data => data).join(','))
     }, [isOfTheEvent, isOfAdding]);
 
     const setSelectorDate = (value) => {

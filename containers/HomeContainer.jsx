@@ -37,7 +37,8 @@ export const HomeContainer = () => {
             onlyInStock: filters.onlyInStock,
             eventType: filters.eventType,
             dateType: filters.dateType,
-            date: filters.date,
+            dateFrom: filters.dateFrom,
+            dateTo: filters.dateTo,
             ...(userCurrentLocation && ACTIVE_PLACE
               ? {
                   placeNearInMeters: filters.place,

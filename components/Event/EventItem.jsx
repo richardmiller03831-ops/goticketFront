@@ -6,7 +6,7 @@ import {SvgXml} from "react-native-svg";
 import searchCrash from "@Assets/searchCrash.svg";
 import stylization from "@Helpers/stylization";
 import {useTheme} from "@react-navigation/native";
-import Card from '@Components/UI/Card';
+import Card from '@Components/UI/Card/Card';
 
 const EventItem = ({ event }) => {
     const { colors } = useTheme();
