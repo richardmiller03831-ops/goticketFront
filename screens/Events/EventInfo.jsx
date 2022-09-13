@@ -114,8 +114,7 @@ const EventInfo = ({ route, ...props }) => {
             </View>
             <View>
               <AppText
-                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}
-              >
+                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}>
                 {eventInfo.fullDescription}
               </AppText>
             </View>

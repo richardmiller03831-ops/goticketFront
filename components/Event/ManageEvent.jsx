@@ -58,7 +58,7 @@ const ManageEvent = ({ finished, role, ...eventInfo }) => {
           }
         />
         <Params text='Statistics' onPress={() => navigation.navigate('Statistics', { event: eventInfo })} isArrow />
-        <Params text='Edit event' isArrow />
+        <Params text='Edit event' onPress={() => navigation.navigate('EditEvent', { eventId: eventInfo.id })}/>
         {!finished && <Params text='Promocodes' isArrow />}
         {!finished && (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>

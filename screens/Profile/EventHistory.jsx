@@ -160,7 +160,7 @@ const MyEventsTab = () => {
               <View style={{ marginTop: 5, zIndex: 3 }}>
                 <Pressable onPress={() => alert('view reviews')}>
                   <AppText>
-                    Requests: 100
+                    Requests: 0
                     <AppText style={{ color: '#FF9100' }}>{'   '}+200</AppText>
                   </AppText>
                 </Pressable>
