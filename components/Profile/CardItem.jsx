@@ -9,10 +9,11 @@ import ButtonLink from '@Components/UI/ButtonLink';
 import CardAction from '@Components/UI/Card/CardAction';
 import CardStatus from '@Components/UI/Card/CardStatus';
 import { useNavigation } from '@react-navigation/native';
+import useFavorites from '@Hooks/useFavorites';
 
 const CardItem = (props) => {
   const {
-    id = 0,
+    id,
     event = {},
     name = '',
     date = '',
@@ -24,10 +25,12 @@ const CardItem = (props) => {
   } = props;
 
   const navigation = useNavigation();
+  const { toggleLike, getLike } = useFavorites(id);
   const isMy = role !== '';
 
   return (
-    <Card style={styles.container} disable={finished}>
+    <Card style={styles.container} disable={finished}
+          onPress={() => navigation.navigate('EventInfo', { eventId: id })}>
       <CardMedia images={[null, null]} style={styles.containerImg} dotStyle={{ marginBottom: -20 }} />
       <CardInfo style={styles.info}>
         <AppText weight={500} size={12}>{location} - {date}</AppText>
@@ -42,12 +45,13 @@ const CardItem = (props) => {
             finished ? (
               <ButtonLink style={{ paddingVertical: 3, color: '#000' }}>View reviews</ButtonLink>
             ) : (
-              <ButtonLink style={{ paddingVertical: 3 }} onPress={() => navigation.navigate("BuyTickets", { event: event })}>Buy ticket</ButtonLink>
+              <ButtonLink style={{ paddingVertical: 3 }}
+                          onPress={() => navigation.navigate('BuyTickets', { event: event })}>Buy ticket</ButtonLink>
             )
           )}
         </View>
       </CardInfo>
-      <CardAction onLike={() => null} actions={{ like: !isMy, edit: isMy }} />
+      <CardAction liked={getLike()} onLike={toggleLike} actions={{ like: !isMy, edit: isMy }} />
       <CardStatus role={role} />
     </Card>
   );

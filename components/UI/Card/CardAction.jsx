@@ -5,10 +5,10 @@ import { Like } from '@Components/Like';
 import { SvgXml } from 'react-native-svg';
 import editIcon from '@Assets/edit.svg';
 
-const CardAction = ({ onLike, onEdit, actions: { like = false, edit = false } = {} }) => {
+const CardAction = ({ onLike, onEdit, actions: { like = false, edit = false } = {}, liked }) => {
  return (
   <View style={styles.actions}>
-    {like ? <Like onPress={onLike} /> : null}
+    {like ? <Like isActive={liked} onPress={onLike} /> : null}
     {edit ? (
       <Pressable
         onPress={onEdit}

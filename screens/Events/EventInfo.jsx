@@ -17,6 +17,7 @@ import useUser from '@Hooks/useUser';
 import crash from '@Assets/crashIMG.png';
 import { Like } from '@Components/Like';
 import useQuery from '@Hooks/useQuery';
+import useFavorites from '@Hooks/useFavorites';
 
 const reviewsMocks = [
   {
@@ -76,6 +77,7 @@ const EventInfo = ({ route, ...props }) => {
   }, []);
 
   const myEvent = eventInfo?.role !== '';
+  const { getLike, toggleLike } = useFavorites(eventId);
 
   if (!eventInfo) {
     return (
@@ -86,7 +88,7 @@ const EventInfo = ({ route, ...props }) => {
   return (
     <ScrollView>
       <View style={styles.imageContainer}>
-        <Like style={{ marginTop: 20 }} />
+        <Like isActive={getLike()} onPress={toggleLike} style={{ marginTop: 20 }} />
         <ContentSlider
           images={eventInfo.demoLinks || []}
         />

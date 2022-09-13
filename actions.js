@@ -20,10 +20,15 @@ const setUser = (user) => {
   store.user = user;
 }
 
+const setFavorites = (favorites) => {
+  store.favorites = favorites;
+}
+
 export const actions = {
   setAccessToken,
   setAuthorized,
   setFiltersForHome,
   setUserLocation,
-  setUser
+  setUser,
+  setFavorites
 };

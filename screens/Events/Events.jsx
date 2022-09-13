@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { TabsCustom } from '@Components/Tabs';
 import { useNavigation } from '@react-navigation/native';
@@ -14,28 +14,56 @@ import dayjs from 'dayjs';
 import useUser from '@Hooks/useUser';
 import { useSnapshot } from 'valtio';
 import { store } from '@/globalState';
+import useFavorites from '@Hooks/useFavorites';
+import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
+import { SvgXml } from 'react-native-svg';
+import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
   CreateEvents: 'createEvents'
 };
 
-const AllEventsTab = () => {
+const AllEventsTab = ({ sort }) => {
   const navigation = useNavigation();
-  const { authorized } = useSnapshot(store);
+  const { authorized, user } = useSnapshot(store);
   const [loading, setLoading] = useState(false);
   const [cards, setCards] = useState([]);
+  const { favorites, getLike } = useFavorites();
   const { isMe } = useUser();
+
+  const sortedCards = useMemo(() => {
+    console.log('sort', sort);
+    switch (sort.value) {
+      case 'favorites': {
+        return cards.filter((card) => getLike(card.id));
+        break;
+      }
+      case 'past': {
+        return cards.filter((card) => card.finished)
+        break;
+      }
+      case 'future': {
+        return cards.filter((card) => !card.finished)
+        break;
+      }
+      default: {
+        return cards;
+        break;
+      }
+    }
+  }, [cards, sort]);
 
   const fetchData = async () => {
     setLoading(true);
-    // const { data, ok, message } = await useQuery(event.geEvents());
     const { data, ok, message } = await useQuery(ticket.getMyTickets());
-
-    console.log('this data', data);
+    const eventInTickets = data.map(item => item.event.id);
+    const uniqueEvent = [...new Set(favorites.concat(eventInTickets))];
+    const favoritesData = await Promise.all(uniqueEvent.map(item => useQuery(event.getList(`?id=${item}`))));
+    const favoritesDataMap = favoritesData.map(item => item.data);
 
     if (ok) {
-      const newData = data.map(({ event: item, ...ticket }) => ({
+      const newData = favoritesDataMap.map((item) => ({
         id: item.id,
         event: item,
         name: item.name,
@@ -43,7 +71,7 @@ const AllEventsTab = () => {
         location: item.address.split(', ')[0],
         role: isMe(item.creator?.id) ? 'owner' : '',
         finished: dayjs().isAfter(item.endDate),
-        ticket: ticket,
+        ticket: item.tickets[0],
         requests: item.guests?.reduce((acc, next) => next.status = 'request' ? acc + 1 : acc, 0)
       }));
       setCards(newData);
@@ -56,37 +84,55 @@ const AllEventsTab = () => {
       setLoading(false);
       navigation.navigate('TabNavigation');
     }
-  }
+  };
 
   useEffect(() => {
     fetchData();
-  }, [authorized]);
+  }, [authorized, user]);
 
   return (
     <FlatList
-      data={cards}
+      data={sortedCards}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
       renderItem={({ item }) => (
-        <Pressable
+        <CardItem
           key={item.id}
-          onPress={() => navigation.navigate('EventInfo', { eventId: item.id })}
-        >
-          <CardItem
-            key={item.id}
-            {...item}
-          />
-        </Pressable>
+          {...item}
+        />
       )}
     />
   );
 };
 
-const MyEventsTab = () => {
+const MyEventsTab = ({ sort }) => {
   const navigation = useNavigation();
   const [loading, setLoading] = useState(false);
-  const { authorized } = useSnapshot(store);
+  const { authorized, user } = useSnapshot(store);
   const [cards, setCards] = useState([]);
+  const { getLike } = useFavorites();
   const { isMe } = useUser();
+
+  const sortedCards = useMemo(() => {
+    console.log('sort', sort);
+    switch (sort.value) {
+      case 'favorites': {
+        return cards.filter((card) => getLike(card.id));
+        break;
+      }
+      case 'past': {
+        return cards.filter((card) => card.finished)
+        break;
+      }
+      case 'future': {
+        return cards.filter((card) => !card.finished)
+        break;
+      }
+      default: {
+        return cards;
+        break;
+      }
+    }
+  }, [cards, sort]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -114,27 +160,22 @@ const MyEventsTab = () => {
       setLoading(false);
       navigation.navigate('TabNavigation');
     }
-  }
+  };
 
   useEffect(() => {
     fetchData();
-  }, [authorized]);
+  }, [authorized, user]);
 
   return (
     <View>
       <FlatList
-        data={cards}
+        data={sortedCards}
         refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
         renderItem={({ item }) => (
-          <Pressable
+          <CardItem
             key={item.id}
-            onPress={() => navigation.navigate('EventInfo', { eventId: item.id })}
-          >
-            <CardItem
-              key={item.id}
-              {...item}
-            />
-          </Pressable>
+            {...item}
+          />
         )}
       />
     </View>
@@ -167,8 +208,8 @@ const Events = () => {
     },
     {
       id: '2',
-      label: 'Favourites',
-      value: 'favourites',
+      label: 'Favorites',
+      value: 'favorites',
       containerStyle
     },
     {
@@ -197,9 +238,9 @@ const Events = () => {
   const renderScene = ({ route }) => {
     switch (route.key) {
       case 'allEvents':
-        return <AllEventsTab />;
+        return <AllEventsTab sort={selectedSort} />;
       case 'myEvents':
-        return <MyEventsTab />;
+        return <MyEventsTab sort={selectedSort} />;
       default:
         return null;
     }
@@ -220,69 +261,65 @@ const Events = () => {
 
   try {
     return (
-      <Wrapper style={{ height: '90%' }}>
-        <View
-          style={{
-            marginBottom: 20,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between'
-          }}
-        >
-          <AppText
-            style={{
-              color: '#000000',
-              fontSize: 24,
-              lineHeight: 28,
-              fontWeight: '700'
-            }}
-          >
-            Events
-          </AppText>
+      <>
+        <Wrapper style={{ height: '90%' }}>
+          <View>
+            <HeaderNavigate
+              style={{
+                backgroundColor: '#FFF',
+                height: 20,
+                marginBottom: 20,
+                justifyContent: 'center'
+              }}
+            >
+              <Pressable style={{ flexDirection: 'row', alignItems: 'flex-end' }} onPress={() => setShowBackdrop(true)}>
+                <AppText
+                  style={{
+                    color: '#000000',
+                    fontSize: 18,
+                    fontWeight: '700',
+                    marginLeft: 'auto',
+                    marginRight: 'auto'
+                  }}
+                >
+                  Events
+                </AppText>
+                <SvgXml width='15' height='15' xml={bottomArrowIcon} />
+              </Pressable>
+            </HeaderNavigate>
+          </View>
 
-          {activeTab.key === EnumEvents.DiscoverEvents && (
-            <Pressable onPress={() => setShowBackdrop(false)}>
-              <AppText
-                style={{
-                  fontWeight: '600',
-                  textTransform: 'uppercase'
-                }}
-              >
-                Sort by: {selectedSort.label}
-              </AppText>
-            </Pressable>
-          )}
-        </View>
+          <View style={{ marginBottom: 'auto', paddingBottom: 110 }}>
+            <TabsCustom
+              renderScene={renderScene}
+              routes={routes}
+              onSelect={(index) =>
+                setActiveTab((prev) =>
+                  index === 0
+                    ? {
+                      key: EnumEvents.DiscoverEvents,
+                      value: 'Go discover events'
+                    }
+                    : {
+                      key: EnumEvents.CreateEvents,
+                      value: 'Create event'
+                    }
+                )
+              }
+            />
+          </View>
+          <NextButton onPress={() => onClick(activeTab.key)}>
+            {activeTab.value}
+          </NextButton>
+        </Wrapper>
 
-        <View style={{ marginBottom: 'auto', paddingBottom: 110 }}>
-          <TabsCustom
-            renderScene={renderScene}
-            routes={routes}
-            onSelect={(index) =>
-              setActiveTab((prev) =>
-                index === 0
-                  ? {
-                    key: EnumEvents.DiscoverEvents,
-                    value: 'Go discover events'
-                  }
-                  : {
-                    key: EnumEvents.CreateEvents,
-                    value: 'Create event'
-                  }
-              )
-            }
-          />
-        </View>
-        <NextButton onPress={() => onClick(activeTab.key)}>
-          {activeTab.value}
-        </NextButton>
         <SearchBackdrop
           setShowBackdrop={setShowBackdrop}
           showBackdrop={showBackdrop}
           setSelectedSort={setSelectedSort}
           values={radioButtons}
         />
-      </Wrapper>
+      </>
     );
   } catch (error) {
     console.log('ERROR', error);
