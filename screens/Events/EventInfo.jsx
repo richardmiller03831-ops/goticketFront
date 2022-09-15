@@ -59,13 +59,12 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
-      demoLinks: (data.demoLinks || [crash]).map((element, index) => ({ id: index, img: element })),
+      demoLinks: data.demoLinks.map((element, index) => ({ id: index, img: staticFile.getStatic(element) })),
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
       organizerAvatar: staticFile.getStatic(data.creator.avatar),
-      // finished: Date.now() - new Date(data.endDate) > 0,
-      finished: false,
+      finished: dayjs().isAfter(item.endDate),
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
       role: isMe(data.creator.id) ? 'owner' : ''

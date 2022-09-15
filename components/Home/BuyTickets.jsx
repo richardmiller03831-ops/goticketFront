@@ -14,6 +14,7 @@ import GlobalLoader from '../GlobalLoader';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
 import RadioButton from "react-native-radio-buttons-group/lib/RadioButton";
+import Card from '@Components/UI/Card/Card';
 
 export const BuyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -79,7 +80,7 @@ export const BuyTickets = () => {
               <AppText>Sales end {salesEnd}</AppText>
             </View>
           </View>
-          <View style={styles.ticketList}>
+          <Card style={styles.ticketList}>
             {tickets.map((ticket) => (
               <View style={styles.ticket}>
                 <View>
@@ -98,12 +99,12 @@ export const BuyTickets = () => {
                 </View>
               </View>
             ))}
-          </View>
+          </Card>
         </Wrapper>
         <NextButton
           style={styles.button}
           onPress={() =>
-            navigation.navigate(Object.keys(params.event?.requiredAdditionalInfo || {}).some(key => Boolean(params.event.requiredAdditionalInfo[key])) ? 'BuyTickets2' : 'BuyTickets3', { event: params.event, tickets: [selectTicket] })
+            navigation.navigate('BuyTickets2', { event: params.event, tickets: [selectTicket] })
           }
         >
           Next
@@ -150,8 +151,6 @@ const styles = StyleSheet.create({
   },
   ticketList: {
     backgroundColor: '#fff',
-    shadowOffset: 2,
-    shadowColor: '#00000011',
     paddingHorizontal: 15,
     marginVertical: 15,
     borderRadius: 15

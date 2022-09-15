@@ -18,6 +18,9 @@ import useFavorites from '@Hooks/useFavorites';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { SvgXml } from 'react-native-svg';
 import bottomArrowIcon from '@Assets/bottomArrowIcon.svg';
+import InfoContainer from '@Containers/InfoContainer';
+import emptyIcon from '@Assets/Empty.svg';
+import unauthIcon from '@Assets/Unauth.svg';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
@@ -40,11 +43,11 @@ const AllEventsTab = ({ sort }) => {
         break;
       }
       case 'past': {
-        return cards.filter((card) => card.finished)
+        return cards.filter((card) => card.finished);
         break;
       }
       case 'future': {
-        return cards.filter((card) => !card.finished)
+        return cards.filter((card) => !card.finished);
         break;
       }
       default: {
@@ -66,6 +69,7 @@ const AllEventsTab = ({ sort }) => {
       const newData = favoritesDataMap.map((item) => ({
         id: item.id,
         event: item,
+        images: item.demoLinks,
         name: item.name,
         date: dayjs(item.createDate).format('MMM D, HH:mm'),
         location: item.address.split(', ')[0],
@@ -90,9 +94,19 @@ const AllEventsTab = ({ sort }) => {
     fetchData();
   }, [authorized, user]);
 
+  if (!authorized) {
+    return (
+      <InfoContainer imageType={'svg'} image={unauthIcon} title={'You need to sign in'}
+                     body={'To save events, buy tickets and leave reviews you need to sign in'} />
+    )
+  }
+
   return (
     <FlatList
       data={sortedCards}
+      contentContainerStyle={{ minHeight: '100%' }}
+      ListEmptyComponent={<InfoContainer imageType={'svg'} image={emptyIcon} title={'You don’t have any events yet'}
+                                         body={'Вuy tickets and save events. Then you can find them here'} />}
       refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
       renderItem={({ item }) => (
         <CardItem
@@ -120,11 +134,11 @@ const MyEventsTab = ({ sort }) => {
         break;
       }
       case 'past': {
-        return cards.filter((card) => card.finished)
+        return cards.filter((card) => card.finished);
         break;
       }
       case 'future': {
-        return cards.filter((card) => !card.finished)
+        return cards.filter((card) => !card.finished);
         break;
       }
       default: {
@@ -143,6 +157,7 @@ const MyEventsTab = ({ sort }) => {
         id: item.id,
         event: item,
         name: item.name,
+        images: item.demoLinks,
         date: dayjs(item.createDate).format('MMM D, HH:mm'),
         location: item.address.split(', ')[0],
         role: isMe(item.creator.id) ? 'owner' : '',
@@ -167,18 +182,19 @@ const MyEventsTab = ({ sort }) => {
   }, [authorized, user]);
 
   return (
-    <View>
-      <FlatList
-        data={sortedCards}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
-        renderItem={({ item }) => (
-          <CardItem
-            key={item.id}
-            {...item}
-          />
-        )}
-      />
-    </View>
+    <FlatList
+      data={sortedCards}
+      contentContainerStyle={{ minHeight: '100%' }}
+      ListEmptyComponent={<InfoContainer imageType={'svg'} image={emptyIcon} title={'You don’t have any events yet'}
+                                         body={'Create event and then you can find it here'} />}
+      refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
+      renderItem={({ item }) => (
+        <CardItem
+          key={item.id}
+          {...item}
+        />
+      )}
+    />
   );
 };
 
@@ -192,6 +208,7 @@ const containerStyle = {
 
 const Events = () => {
   const navigation = useNavigation();
+  const { authorized } = useSnapshot(store);
   const [showBackdrop, setShowBackdrop] = useState(false);
   const [selectedSort, setSelectedSort] = useState({
     label: 'All',
@@ -308,9 +325,9 @@ const Events = () => {
               }
             />
           </View>
-          <NextButton onPress={() => onClick(activeTab.key)}>
+          {authorized && <NextButton onPress={() => onClick(activeTab.key)}>
             {activeTab.value}
-          </NextButton>
+          </NextButton>}
         </Wrapper>
 
         <SearchBackdrop

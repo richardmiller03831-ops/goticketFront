@@ -49,13 +49,13 @@ const styles = {
   },
 };
 
-export const ContentSlider = ({ images = [crash], dotStyle }) => {
+export const ContentSlider = ({ images = [], dotStyle }) => {
   const renderImages = images?.length
     ? images
     : [
         {
           id: 1,
-          img: images[0],
+          img: null,
         },
       ];
 

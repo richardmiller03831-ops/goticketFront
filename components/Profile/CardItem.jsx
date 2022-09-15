@@ -19,6 +19,7 @@ const CardItem = (props) => {
     date = '',
     location = '',
     role = '',
+    images = [],
     finished = false,
     ticket = {},
     requests = 0
@@ -31,7 +32,7 @@ const CardItem = (props) => {
   return (
     <Card style={styles.container} disable={finished}
           onPress={() => navigation.navigate('EventInfo', { eventId: id })}>
-      <CardMedia images={[null, null]} style={styles.containerImg} dotStyle={{ marginBottom: -20 }} />
+      <CardMedia images={images} style={styles.containerImg} dotStyle={{ marginBottom: -20 }} />
       <CardInfo style={styles.info}>
         <AppText weight={500} size={12}>{location} - {date}</AppText>
         <AppText weight={700} size={14}>{name}</AppText>

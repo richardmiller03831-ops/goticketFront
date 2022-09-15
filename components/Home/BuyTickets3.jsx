@@ -28,13 +28,13 @@ export const BuyTickets3 = () => {
   };
 
   const bookTickets = async () => {
-    setShowPayments({ book: true })
+    await handleSelectCard();
   };
 
   const handleSelectCard = async (cardID) => {
     const { data, message, ok } = await useQuery(eventServer.buyTickets({
       id: event.id,
-      tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: showPayments?.book })),
+      tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: !showPayments?.buy })),
     }));
 
     if (!ok) {
