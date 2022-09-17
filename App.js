@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -59,7 +60,7 @@ import QRScaner from '@Screens/QRScaner/QRScaner';
 import { QRInfo } from '@Screens/QRScaner/QRInfo';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
-import useUser from '@Hooks/useUser';
+import { getAndSetUser } from '@Hooks/useUser';
 import Statistics from '@Screens/Statistics/Statistics';
 import StatisticsFilter from '@Screens/Statistics/StatisticsFilter';
 
@@ -95,9 +96,8 @@ async function getPushData(message) {
 }
 
 const App = () => {
-  const { authorized } = useSnapshot(store);
+  const { authorized, accessToken } = useSnapshot(store);
   const [connected, setConnected] = useState(null);
-  const { getUser } = useUser();
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
@@ -109,9 +109,12 @@ const App = () => {
       await requestUserPermission();
       messaging().onMessage(getPushData);
       messaging().setBackgroundMessageHandler(getPushData);
-      getUser();
     })();
   }, []);
+
+  useEffect(() => {
+    if (accessToken) getAndSetUser();
+  }, [accessToken]);
 
   useEffect(() => {
     (async () => {
@@ -135,9 +138,9 @@ const App = () => {
     (async () => {
       const { token } = await initApp();
       if (token) {
-        actions.setAuthorized(true);
         actions.setAccessToken(token);
         setToken(token);
+        actions.setAuthorized(true);
         return;
       }
       actions.setAccessToken(null);
@@ -150,9 +153,7 @@ const App = () => {
       setConnected(state.isConnected);
     });
 
-    return () => {
-      unsubscribe();
-    };
+    return () => unsubscribe();
   }, []);
 
   if (connected === null || !fontsLoaded || authorized === null) {
@@ -215,7 +216,10 @@ const App = () => {
               <Stack.Screen name='EventInfo' component={EventInfo} />
               <Stack.Screen name='GuestList' component={GuestList} />
               <Stack.Screen name='Statistics' component={Statistics} />
-              <Stack.Screen name='StatisticsFilter' component={StatisticsFilter} />
+              <Stack.Screen
+                name='StatisticsFilter'
+                component={StatisticsFilter}
+              />
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />
