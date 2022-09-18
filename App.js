@@ -13,7 +13,7 @@ import {
   useFonts,
   Roboto_400Regular,
   Roboto_500Medium,
-  Roboto_700Bold,
+  Roboto_700Bold
 } from '@expo-google-fonts/roboto';
 
 import NoInternetConnection from '@Components/NoInternetConnection';
@@ -59,6 +59,9 @@ import PushNotification from 'react-native-push-notification';
 import useUser from '@Hooks/useUser';
 import Statistics from '@Screens/Statistics/Statistics';
 import StatisticsFilter from '@Screens/Statistics/StatisticsFilter';
+import useQuery from '@Hooks/useQuery';
+import axios from 'axios';
+import locationService from '@/services/locationService';
 
 const Stack = createNativeStackNavigator();
 
@@ -76,7 +79,7 @@ async function requestUserPermission() {
 async function getPushData(message) {
   PushNotification.createChannel({
     channelId: 'default_notification_channel_id',
-    channelName: 'default_notification_channel',
+    channelName: 'default_notification_channel'
   });
 
   PushNotification.getChannels((channels) => console.log('channels', channels));
@@ -85,7 +88,7 @@ async function getPushData(message) {
     message: message.notification.body,
     title: message.notification.title,
     channelId: 'default_notification_channel_id',
-    ...message,
+    ...message
   });
 
   console.log('getPushData message', message);
@@ -98,7 +101,7 @@ const App = () => {
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
-    Roboto_700Bold,
+    Roboto_700Bold
   });
 
   useEffect(() => {
@@ -116,7 +119,7 @@ const App = () => {
       if (status !== 'granted') {
         Toast.show({
           type: 'error',
-          text1: 'Permission to access location was denied',
+          text1: 'Permission to access location was denied'
         });
         return;
       }
@@ -125,6 +128,8 @@ const App = () => {
       const locationFormatted =
         location.coords.latitude + ', ' + location.coords.longitude;
       actions.setUserLocation(locationFormatted);
+      const selectedAddress = await locationService.getAddressByLocation({ lat: location.coords.latitude, lon: location.coords.longitude })
+      actions.setSelectedAddress(selectedAddress)
     })();
   }, []);
 
@@ -166,7 +171,7 @@ const App = () => {
         <NavigationContainer theme={ThemeOptions}>
           <Stack.Navigator
             screenOptions={{
-              headerShown: false,
+              headerShown: false
             }}
             initialRouteName={authorized ? 'TabNavigation' : 'SignIn'}
           >

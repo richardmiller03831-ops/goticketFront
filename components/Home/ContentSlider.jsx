@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
-import crash from '@Assets/crash.svg';
+import crash from '@Assets/crashIMG.png';
 import { SvgXml } from 'react-native-svg';
 
 const styles = {
@@ -105,7 +105,7 @@ export const ContentSlider = ({ images = [], dotStyle }) => {
             }}
           >
             {!image.img ? (
-              <SvgXml style={{ height: '100%', width: '100%' }} xml={crash} />
+              <Image style={{ height: '100%', width: '100%' }} source={crash} />
             ) : (
               <Image
                 source={{ uri: image.img }}

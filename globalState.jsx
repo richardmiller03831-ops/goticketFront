@@ -6,7 +6,8 @@ export const store = proxy({
   accessToken: null,
   filters: null,
   user: null,
-  favorites: []
+  favorites: [],
+  selectedAddress: null
 });
 
 export const useSnapshot = valtioUseSnapshot;

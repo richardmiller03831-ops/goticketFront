@@ -8,6 +8,8 @@ import stylization from '@Helpers/stylization';
 import { useNavigation, useTheme } from '@react-navigation/native';
 import Card from '@Components/UI/Card/Card';
 import useFavorites from '@Hooks/useFavorites';
+import { ContentSlider } from '@Components/Home/ContentSlider';
+import { imagesToSliderData } from '@Components/UI/Card/CardMedia';
 
 const EventItem = ({ event }) => {
   const { colors } = useTheme();
@@ -18,11 +20,7 @@ const EventItem = ({ event }) => {
   return (
     <Card style={styles.container} onPress={() => navigation.navigate('EventInfo', { eventId: event.id })}>
       <View style={styles.imageContainer}>
-        {event.img ? (
-          <Image borderRadius={15} source={event.img} />
-        ) : (
-          <SvgXml xml={searchCrash} height='100%' width='100%' />
-        )}
+        <ContentSlider images={imagesToSliderData(event.demoLinks)} />
       </View>
       <View style={styles.content}>
         <View style={styles.info}>
@@ -62,7 +60,8 @@ const styles = stylization((theme) => ({
     width: '30%',
     height: 90,
     marginRight: 12,
-    borderRadius: 15
+    overflow: 'hidden',
+    borderRadius: 15,
   }
 }));
 

@@ -4,7 +4,7 @@ import { ContentSlider } from '@Components/Home/ContentSlider';
 import { staticFile } from '@/server';
 
 
-const imagesToSliderData = (images) => {
+export const imagesToSliderData = (images) => {
   return images.map((image, index) => ({
     id: index,
     img: staticFile.getStatic(image)

@@ -64,7 +64,7 @@ const EventInfo = ({ route, ...props }) => {
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
       organizerAvatar: staticFile.getStatic(data.creator.avatar),
-      finished: dayjs().isAfter(item.endDate),
+      finished: dayjs().isAfter(data.endDate),
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
       role: isMe(data.creator.id) ? 'owner' : ''

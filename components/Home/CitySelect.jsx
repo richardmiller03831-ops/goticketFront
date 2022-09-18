@@ -1,81 +1,77 @@
-import React, { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import AppText from '../AppText';
 import { HeaderNavigate } from '../Profile/HeaderNavigate';
 import arrowBackIcon from '@Assets/arrowBackIcon.svg';
 import { useNavigation } from '@react-navigation/native';
 import { AppIconInput } from '../AppIconInput';
-import { store, useSnapshot } from '@/globalState';
 import * as Location from 'expo-location';
 
 import { Wrapper } from '@Components/Wrapper';
 
 import searchIcon from '@Assets/searchIcon.svg';
 import { Divider } from '@react-native-material/core';
-import {Button} from "@Components/UI";
+import { Button } from '@Components/UI';
+import useQuery from '@Hooks/useQuery';
+import { event } from '@/server';
+import Toast from 'react-native-toast-message';
+import { actions } from '@/actions';
+import locationService from '@/services/locationService';
 
-const renderItem = ({ item }) => {
+const RenderItem = ({ item }) => {
+  const navigation = useNavigation();
+
+  const handleSelectCity = () => {
+    actions.setSelectedAddress(item);
+    navigation.goBack()
+  }
+
   return (
-    <View style={{ marginBottom: 20, paddingHorizontal: 26 }}>
-      <View>
-        <AppText weight={500} style={{ fontSize: 24 }}>
-          {item.city}
-        </AppText>
+    <Pressable onPress={handleSelectCity} >
+      <View style={{ marginBottom: 20, paddingHorizontal: 26 }}>
+        <View>
+          <AppText weight={500} style={{ fontSize: 24 }}>
+            {item.city}
+          </AppText>
+        </View>
+        <View>
+          <AppText style={{ color: '#828282' }}>
+            {item.city}, {item.country}
+          </AppText>
+        </View>
       </View>
-      <View>
-        <AppText style={{ color: '#828282' }}>
-          {item.city}, {item.country}
-        </AppText>
-      </View>
-    </View>
+    </Pressable>
   );
 };
 export const CitySelect = () => {
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
-  const [popularLocations, setPopularLocations] = useState([
-    {
-      id: 1,
-      city: 'Kharkiv',
-      country: 'Kiev',
-    },
-    {
-      id: 2,
-      city: 'Tashkent',
-      country: 'Uzbekistan',
-    },
-    {
-      id: 3,
-      city: 'London',
-      country: 'United Kingdom',
-    },
-    {
-      id: 4,
-      city: 'Washington',
-      country: 'United States',
-    },
-    {
-      id: 5,
-      city: 'New York',
-      country: 'United States',
-    },
-    {
-      id: 6,
-      city: 'New York',
-      country: 'United States',
-    },
-    {
-      id: 7,
-      city: 'New York',
-      country: 'United States',
-    },
-    {
-      id: 8,
-      city: 'New York',
-      country: 'United States',
-    },
-  ]);
+  const [popularLocations, setPopularLocations] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const fetchData = async () => {
+    setLoading(true);
+    const { data, message, ok } = await useQuery(event.getPopularLocations());
+
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
+
+    const fullData = await Promise.all(data.map(async  (item) => {
+      return await locationService.getAddressByCity(item)
+    }));
+
+    setPopularLocations(fullData);
+    setLoading(false)
+  };
+
+  useEffect(() => {
+    fetchData();
+  }, []);
 
   const getLocation = async () => {
     try {
@@ -83,14 +79,15 @@ export const CitySelect = () => {
       if (status !== 'granted') {
         Toast.show({
           type: 'error',
-          text1: 'Permission to access location was denied',
+          text1: 'Permission to access location was denied'
         });
         return;
       }
 
       let location = await Location.getCurrentPositionAsync({});
-
-      console.log('getLocation', location);
+      const currentAddress = await locationService.getAddressByLocation({ lon: location.coords.longitude, lat: location.coords.latitude })
+      actions.setSelectedAddress(currentAddress);
+      navigation.goBack();
     } catch (error) {
       console.log('ERROR', error);
     }
@@ -109,8 +106,8 @@ export const CitySelect = () => {
             styles.centeredItem,
             {
               marginLeft: 'auto',
-              marginRight: 'auto',
-            },
+              marginRight: 'auto'
+            }
           ]}
         >
           <AppText>City</AppText>
@@ -127,7 +124,7 @@ export const CitySelect = () => {
 
         <Button variant='text' onPress={getLocation} styleText={{ fontWeight: '400' }}>Use current location</Button>
 
-        <Divider style={{marginBottom: 28 }} />
+        <Divider style={{ marginBottom: 28 }} />
 
         <AppText weight={500} style={{ marginBottom: 20 }}>
           Popular locations
@@ -135,8 +132,10 @@ export const CitySelect = () => {
       </Wrapper>
       <FlatList
         data={popularLocations}
-        renderItem={renderItem}
-        keyExtractor={(item) => item?.id}
+        renderItem={({item}) => <RenderItem item={item} />}
+        refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
+        style={{ opacity: loading ? 0.5 : 1 }}
+        keyExtractor={(item) => item?.city}
       />
     </>
   );
@@ -146,7 +145,7 @@ const styles = StyleSheet.create({
   centeredItem: {
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center',
+    alignItems: 'center'
   },
   headerNavigate: {
     width: '100%',
@@ -156,7 +155,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
     backgroundColor: 'white',
-    marginBottom: 22,
+    marginBottom: 22
   },
 
   checkBoxWrapper: {
@@ -164,18 +163,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30,
+    marginRight: 30
   },
   checkBoxContainer: {
     width: '23.3%',
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30,
+    marginRight: 30
   },
   placeText: {
     color: '#BDBDBD',
-    fontSize: 14,
+    fontSize: 14
   },
 
   textInfo: {
@@ -183,6 +182,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: '#5B5B5B',
-  },
+    color: '#5B5B5B'
+  }
 });

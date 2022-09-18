@@ -63,6 +63,7 @@ const ticket = {
 
 const event = {
   getMe: async () => await axiosJwt.get('/event/me'),
+  getPopularLocations: async () => await axios.get('/event/popular-locations'),
   geEvents: async () => await axios.get('/event'),
   getMeEvents: async () => await axiosJwt.get('/event/me'),
   getList: async (query = '') => await axios.get(`/event${query}`),
