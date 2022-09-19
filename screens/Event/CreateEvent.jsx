@@ -159,7 +159,7 @@ const CreateEvent = () => {
       copyToCacheDirectory: true,
     });
 
-    if (result.size > 100000) {
+    if (result.size > 1000000000000000000000000) {
       return toast.show({ type: 'error', text1: 'Very big size of file' });
     }
 

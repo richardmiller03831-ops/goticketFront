@@ -1,3 +1,4 @@
+import 'react-native-gesture-handler';
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -54,9 +55,12 @@ import Wallet from '@Screens/Profile/Wallet';
 import AddCard from '@Screens/CardPatment/AddCard';
 import SuccesCardCreate from '@Screens/CardPatment/SuccesCardCreate';
 import SuccesBankAccountCreate from '@Screens/BankAccounts/SuccesBankAccountCreate';
+import { DownloadChek } from '@Screens/Tikets/DownloadChek';
+import QRScaner from '@Screens/QRScaner/QRScaner';
+import { QRInfo } from '@Screens/QRScaner/QRInfo';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
-import useUser from '@Hooks/useUser';
+import { getAndSetUser } from '@Hooks/useUser';
 import Statistics from '@Screens/Statistics/Statistics';
 import StatisticsFilter from '@Screens/Statistics/StatisticsFilter';
 import useQuery from '@Hooks/useQuery';
@@ -95,9 +99,8 @@ async function getPushData(message) {
 }
 
 const App = () => {
-  const { authorized } = useSnapshot(store);
+  const { authorized, accessToken } = useSnapshot(store);
   const [connected, setConnected] = useState(null);
-  const { getUser } = useUser();
   const [fontsLoaded] = useFonts({
     Roboto_400Regular,
     Roboto_500Medium,
@@ -109,9 +112,12 @@ const App = () => {
       await requestUserPermission();
       messaging().onMessage(getPushData);
       messaging().setBackgroundMessageHandler(getPushData);
-      getUser();
     })();
   }, []);
+
+  useEffect(() => {
+    if (accessToken) getAndSetUser();
+  }, [accessToken]);
 
   useEffect(() => {
     (async () => {
@@ -137,9 +143,9 @@ const App = () => {
     (async () => {
       const { token } = await initApp();
       if (token) {
-        actions.setAuthorized(true);
         actions.setAccessToken(token);
         setToken(token);
+        actions.setAuthorized(true);
         return;
       }
       actions.setAccessToken(null);
@@ -152,9 +158,7 @@ const App = () => {
       setConnected(state.isConnected);
     });
 
-    return () => {
-      unsubscribe();
-    };
+    return () => unsubscribe();
   }, []);
 
   if (connected === null || !fontsLoaded || authorized === null) {
@@ -184,6 +188,12 @@ const App = () => {
             <Stack.Screen name='BuyTickets3' component={BuyTickets3} />
             <Stack.Screen name='SuccessBuy' component={SuccessBuy} />
             <Stack.Screen name='SuccessBook' component={SuccessBook} />
+            <Stack.Screen name='DownloadChek' component={DownloadChek} />
+
+            <Stack.Group>
+              <Stack.Screen name='QRScaner' component={QRScaner} />
+              <Stack.Screen name='QRInfo' component={QRInfo} />
+            </Stack.Group>
 
             <Stack.Group>
               <Stack.Screen name='CreateEvent' component={CreateEvent} />
@@ -211,7 +221,10 @@ const App = () => {
               <Stack.Screen name='EventInfo' component={EventInfo} />
               <Stack.Screen name='GuestList' component={GuestList} />
               <Stack.Screen name='Statistics' component={Statistics} />
-              <Stack.Screen name='StatisticsFilter' component={StatisticsFilter} />
+              <Stack.Screen
+                name='StatisticsFilter'
+                component={StatisticsFilter}
+              />
             </Stack.Group>
             <Stack.Group>
               <Stack.Screen name='AddBankAccount' component={AddBankAccount} />

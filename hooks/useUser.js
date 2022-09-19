@@ -4,24 +4,23 @@ import { user as userService } from '@/server';
 import { actions } from '@/actions';
 import { useEffect } from 'react';
 
+export const getAndSetUser = async () => {
+  const { ok, data, message } = await useQuery(userService.getUserProfile());
+  if (!ok) {
+    return;
+  }
+  actions.setUser(data);
+  return data;
+};
+
 export const getUser = (newUser = false) => {
   const snapshot = useSnapshot(store);
 
-  const fetchData = async () => {
-    const { ok, data, message } = await useQuery(userService.getUserProfile());
-    if (!ok) {
-      return;
-    }
-    actions.setUser(data);
-    return data;
-  };
-
   useEffect(() => {
     if (!snapshot.user || newUser) {
-      fetchData();
+      getAndSetUser();
     }
   }, []);
-
 
   return snapshot.user;
 };
@@ -33,7 +32,7 @@ const setUser = async () => {
   }
   actions.setUser(data);
   return data;
-}
+};
 
 const useUser = () => {
   const user = getUser();
@@ -45,7 +44,7 @@ const useUser = () => {
   return {
     isMe,
     getUser,
-    setUser
+    setUser,
   };
 };
 
