@@ -56,19 +56,19 @@ const TicketsScreen = () => {
       </View>
     );
 
-  const formatTickets = (guests) => {
-    return guests.map((guest) => ({
-      id: guest.ticket.id,
-      address: guest.ticket.event.address,
-      endDate: guest.ticket.event.endDate,
-      paymentStatus: guest.paymentStatus,
-      creatorName: `${guest.user.name} ${guest.user.surname}`,
-      phone: guest.user.phone,
-      countTickets: guest.ticket.totalCount,
-      priceBonus: guest.ticket.serviceCharge,
-      name: guest.ticket.event.name,
-      type: guest.ticket.type,
-      price: guest.ticket.price,
+  const formatTickets = (tickets) => {
+    return tickets.map((ticket) => ({
+      id: ticket.id,
+      address: ticket.event.address,
+      endDate: ticket.event.endDate,
+      paymentStatus: ticket.paymentStatus,
+      creatorName: `${ticket.event.creator?.name} ${ticket.event.creator?.surname}`,
+      phone: ticket.event.creator?.phone,
+      countTickets: ticket.totalCount,
+      priceBonus: ticket.serviceCharge,
+      name: ticket.event.name,
+      type: ticket.type,
+      price: ticket.price,
     }));
   };
 
