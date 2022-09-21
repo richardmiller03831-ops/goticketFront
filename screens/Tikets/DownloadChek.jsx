@@ -136,7 +136,7 @@ export const DownloadChek = (props) => {
         </View>
 
         <View style={{ alignItems: 'center', marginVertical: 30 }}>
-          <QRCode value={id.toString()} size={230} />
+          <QRCode value={id?.toString()} size={230} />
         </View>
 
         <View

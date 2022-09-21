@@ -50,6 +50,7 @@ const TicketsScreen = () => {
           alignItems: 'center',
           display: 'flex',
           justifyContent: 'center',
+          backgroundColor: '#F6F6F6',
         }}
       >
         <NotAuthorized />
@@ -58,28 +59,35 @@ const TicketsScreen = () => {
 
   const formatTickets = (guests) => {
     return guests.map((guest) => ({
-      id: guest.ticket.id,
-      address: guest.ticket.event.address,
-      endDate: guest.ticket.event.endDate,
-      paymentStatus: guest.paymentStatus,
-      creatorName: `${guest.user.name} ${guest.user.surname}`,
-      phone: guest.user.phone,
-      countTickets: guest.ticket.totalCount,
-      priceBonus: guest.ticket.serviceCharge,
-      name: guest.ticket.event.name,
-      type: guest.ticket.type,
-      price: guest.ticket.price,
+      id: guest?.ticket?.id || '',
+      address: guest?.ticket?.event.address || '',
+      endDate: guest?.ticket?.event.endDate,
+      paymentStatus: guest?.paymentStatus || '',
+      creatorName: `${guest?.user?.name} ${guest?.user?.surname}` || '',
+      phone: guest?.user?.phone || '',
+      countTickets: guest?.ticket?.totalCount || '',
+      priceBonus: guest?.ticket?.serviceCharge || '',
+      name: guest?.ticket?.event.name || '',
+      type: guest?.ticket?.type || '',
+      price: guest?.ticket?.price || '',
     }));
   };
 
   return (
-    <SafeAreaView>
-      <Wrapper style={{ marginTop: 0, paddingVertical: 28 }}>
+    <SafeAreaView style={{ backgroundColor: '#F6F6F6' }}>
+      <Wrapper
+        style={{
+          marginTop: 0,
+          paddingVertical: 28,
+          paddingBottom: 100,
+        }}
+      >
         <HeaderNavigate
           style={{
             backgroundColor: 'inherit',
             height: 20,
             marginBottom: 32,
+            backgroundColor: '#F6F6F6',
           }}
           title='Tickets'
         />

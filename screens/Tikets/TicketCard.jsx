@@ -103,6 +103,7 @@ export const TicketCard = ({ item }) => {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           flexDirection: 'row',
+          marginBottom: 16,
         }}
       >
         <View>
@@ -128,11 +129,14 @@ export const TicketCard = ({ item }) => {
           </View>
         </View>
       </View>
+      <View
+        style={{ height: 1, backgroundColor: '#DCDCDC', width: '100%' }}
+      ></View>
       {[StatusName.booked, StatusName.purchased].filter(
         (status) => status === paymentStatus
       ).length >= 0 && (
         <View
-          style={{ marginTop: 40, marginLeft: 'auto', marginRight: 'auto' }}
+          style={{ marginTop: 20, marginLeft: 'auto', marginRight: 'auto' }}
         >
           <TicketButton title='Share' svg={share} toPress={() => false} />
         </View>
@@ -143,7 +147,7 @@ export const TicketCard = ({ item }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#F0F0F0',
+    backgroundColor: '#FFFFFF',
     paddingHorizontal: 22,
     paddingVertical: 20,
     marginBottom: 10,
