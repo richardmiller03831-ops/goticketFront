@@ -20,7 +20,7 @@ const TicketInfoBottomBlock = ({ tickets, event }) => {
                     <AppText weight={700} size={16} style={{ marginBottom: 8 }}>{tickets.length} ticket</AppText>
                 </View>
                 <View style={{ flexDirection: 'row' }}>
-                    <AppText weight={700}>$ {ticket.price}</AppText>
+                    <AppText weight={700}>$ {ticket.currentPrice}</AppText>
                     <AppText>
                         {' '}
                         + ${ticket.serviceCharge} Fee

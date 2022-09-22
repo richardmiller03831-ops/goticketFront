@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import AppText from '@Components/AppText';
 import { NextButton } from '@Components/NextButton';
 import { Like } from '@Components/Like';
 import crash from '@Assets/crashIMG.png';
 import { ContentSlider } from './ContentSlider';
 import {staticFile} from "@/server";
-import Card from '@Components/UI/Card';
+import Card from '@Components/UI/Card/Card';
+import useFavorites from '@Hooks/useFavorites';
 
 export const HomeCard = (props) => {
   const {
@@ -24,6 +25,7 @@ export const HomeCard = (props) => {
   } = props;
 
   const navigation = useNavigation();
+  const { toggleLike, getLike } = useFavorites(event.id);
 
   const locationAndTime = `${location.split(', ')[0]}... - ${date}`;
 
@@ -32,13 +34,11 @@ export const HomeCard = (props) => {
     img: typeof img === 'string' ? staticFile.getStatic(img) : img,
   }));
 
-    console.log(source)
-
   return (
-    <Card style={styles.container}>
+    <Card style={styles.container} onPress={() => navigation.navigate("EventInfo", { eventId: event.id })}>
       <View style={styles.containerImg}>
         <View>
-          <Like />
+          <Like onPress={toggleLike} isActive={getLike()} />
           <ContentSlider images={source} />
         </View>
       </View>

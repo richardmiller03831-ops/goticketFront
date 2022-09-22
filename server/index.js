@@ -63,16 +63,165 @@ const ticket = {
 
 const event = {
   getMe: async () => await axiosJwt.get('/event/me'),
+  getPopularLocations: async () => await axios.get('/event/popular-locations'),
   geEvents: async () => await axios.get('/event'),
+  getMeEvents: async () => await axiosJwt.get('/event/me'),
   getList: async (query = '') => await axios.get(`/event${query}`),
   getTickets: async (id) => await axios.get(`/event/tickets?id=${id}`),
   buyTickets: async (data) => await axiosJwt.post('/event/buy-tickets', data),
-  edit: async (data) => await axiosJwt.put('/event', data, {
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'multipart/form-data'
-    }
-  }),
+  edit: async ({
+    name,
+    shortDescription,
+    fullDescription,
+    startDate,
+    endDate,
+    files,
+    type,
+    bank,
+    address,
+    isPrivate,
+    isHidden,
+    requiredAdditionalInfo,
+    location,
+    tickets,
+    coupons,
+    editors,
+    id
+  }) => {
+console.log('xdfsfdfs', {
+name,
+shortDescription,
+fullDescription,
+startDate,
+endDate,
+files,
+type,
+bank,
+isPrivate,
+isHidden,
+requiredAdditionalInfo,
+location,
+tickets,
+coupons,
+editors,
+id
+});
+// console.log('asdasfafdfaad', {
+//   name,
+//   shortDescription,
+//   fullDescription,
+//   startDate,
+//   endDate,
+//   files,
+//   type,
+//   bank,
+//   isPrivate,
+//   isHidden,
+//   requiredAdditionalInfo,
+//   location,
+//   tickets,
+//   coupons,
+//   editors,
+// });
+const formData = new FormData();
+
+// formData.append('demoLinks', JSON.stringify([]));
+formData.append('name', name);
+formData.append('shortDescription', shortDescription);
+formData.append('fullDescription', fullDescription);
+formData.append('startDate', startDate);
+formData.append('endDate', endDate);
+// console.log('files', files);
+if (files) {
+files.forEach((file) => {
+formData.append(`files`, {
+uri: file.uri,
+type: file.type,
+name: file.name,
+size: file?.size
+});
+});
+}
+
+if (bank) {
+bank.forEach(({ value }) => {
+formData.append('bank[]', value);
+});
+}
+// formData.append('isHidden', isHidden);
+if (type) {
+type.forEach((value) => {
+formData.append('type[]', value);
+});
+}
+
+if (requiredAdditionalInfo) {
+for (const [key, value] of Object.entries(requiredAdditionalInfo)) {
+formData.append(`requiredAdditionalInfo[${key}]`, value);
+}
+}
+
+if (location) {
+for (const [key, value] of Object.entries(location)) {
+formData.append(`location[${key}]`, value);
+}
+}
+
+// console.log('tickets', tickets);
+if (tickets) {
+tickets.forEach((ticket, index) => {
+if (ticket) {
+for (const [key, value] of Object.entries(ticket)) {
+formData.append(`tickets[${index}][${key}]`, value);
+}
+}
+});
+}
+// formData.append(`tickets[0][type]`, 'VIP');
+// formData.append(`tickets[0][name]`, 'Natura 2021 VIP');
+// formData.append(`tickets[0][price]`, 3500);
+// formData.append(`tickets[0][preOrderPrice]`, 250);
+// formData.append(`tickets[0][lastChancePrice]`, 5000);
+// formData.append(`tickets[0][totalCount]`, 500);
+// formData.append(`tickets[0][canBeBooked]`, false);
+
+// {
+//   "type": "VIP",
+//   "name": "Natura 2021 VIP",
+//   "price": 3500,
+//   "preOrderPrice": 250,
+//   "lastChancePrice": 5000,
+//   "totalCount": 500,
+//   "canBeBooked": true
+// }
+
+if (coupons) {
+coupons.forEach((coupon) => {
+formData.append('coupons[]', coupon);
+});
+}
+
+if (editors) {
+editors.forEach((editor) => {
+formData.append('editors[]', editor);
+});
+}
+
+formData.append('id', id);
+// console.log(formData);
+
+// todo remove it
+// formData.append('isPrivate', JSON.stringify(true));
+// formData.append('demoLinks[]', 'flex');
+
+return await axiosJwt.put('/event', formData, {
+headers: {
+Accept: 'application/json',
+'Content-Type': 'multipart/form-data'
+}
+});
+},
+
   create: async ({
                    name,
                    shortDescription,

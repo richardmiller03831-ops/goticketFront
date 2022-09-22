@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import { SvgXml } from 'react-native-svg';
 import share from '@Assets/svg/share.svg';
 import { useNavigation } from '@react-navigation/native';
+import Card from '@Components/UI/Card/Card';
 
 export const StatusColor = {
   pending: '#BB6BD9',
@@ -61,7 +62,7 @@ export const TicketCard = ({ item }) => {
   const dateTime = `${address} — ${dayjs(endDate).format('MMM D, HH:mm')}`;
 
   return (
-    <Pressable
+    <Card
       onPress={() =>
         navigation.navigate('DownloadChek', {
           id,
@@ -141,7 +142,7 @@ export const TicketCard = ({ item }) => {
           <TicketButton title='Share' svg={share} toPress={() => false} />
         </View>
       )}
-    </Pressable>
+    </Card>
   );
 };
 
@@ -152,6 +153,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     marginBottom: 10,
     borderRadius: 15,
+    marginHorizontal: 5
   },
   spaceBetween: {
     display: 'flex',

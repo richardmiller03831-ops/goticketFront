@@ -43,7 +43,7 @@ const ProfileContainer = () => {
       });
       navigation.navigate('TabNavigation');
     })();
-  }, []);
+  }, [snap.authorized]);
 
   const logOut = async () => {
     await AsyncStorage.removeItem('accessToken');

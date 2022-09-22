@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 import { HomeCard, HomeCardSkeleton } from '@Components/Home/HomeCard';
 import { Wrapper } from '@Components/Wrapper';
 import useQuery from '@/hooks/useQuery';
@@ -29,50 +29,53 @@ export const HomeContainer = () => {
   // TODO: remove this const
   const ACTIVE_PLACE = false;
 
-  useEffect(() => {
-    (async () => {
-      setLoading(true);
-      const params = filters
-        ? objectToQuery({
-            onlyInStock: filters.onlyInStock,
-            eventType: filters.eventType,
-            dateType: filters.dateType,
-            date: filters.date,
-            ...(userCurrentLocation && ACTIVE_PLACE
-              ? {
-                  placeNearInMeters: filters.place,
-                  userLocation: userCurrentLocation,
-                }
-              : {}),
-          })
-        : '';
-      const { data, message, ok } = await useQuery(event.getList(params));
-      if (!ok) {
-        Toast.show({
-          type: 'error',
-          text1: message,
-        });
-        return;
-      }
-      const mappedData = data.map((item) => {
-        const currTicket = item?.tickets[0];
-        return {
-          id: item?.id || 'id:',
-          name: item?.name || 'name',
-          date: dayjs(item?.endDate).format('MMM D, HH:mm'),
-          location: item?.address,
-          totalTicketsCount: currTicket.totalCount,
-          currentTicketsCount: currTicket.currentCount,
-          textInfo: item?.shortDescription,
-          price: `$ ${currTicket.price}`,
-          event: item,
-          imgs: item?.demoLinks || [],
-          taxes: currTicket.serviceCharge
-        };
+  const fetchData = async () => {
+    setLoading(true);
+    const params = filters
+      ? objectToQuery({
+        onlyInStock: filters.onlyInStock,
+        eventType: filters.eventType,
+        dateType: filters.dateType,
+        dateFrom: filters.dateFrom,
+        dateTo: filters.dateTo,
+        ...(userCurrentLocation && ACTIVE_PLACE
+          ? {
+            placeNearInMeters: filters.place,
+            userLocation: userCurrentLocation,
+          }
+          : {}),
+      })
+      : '';
+    const { data, message, ok } = await useQuery(event.getList(params));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message,
       });
-      setData(mappedData);
-      setLoading(false);
-    })();
+      return;
+    }
+    const mappedData = data.map((item) => {
+      const currTicket = item?.tickets[0];
+      return {
+        id: item?.id || 'id:',
+        name: item?.name || 'name',
+        date: dayjs(item?.endDate).format('MMM D, HH:mm'),
+        location: item?.address,
+        totalTicketsCount: currTicket.totalCount,
+        currentTicketsCount: currTicket.currentCount,
+        textInfo: item?.shortDescription,
+        price: `$ ${currTicket.currentPrice}`,
+        event: item,
+        imgs: item?.demoLinks || [],
+        taxes: currTicket.serviceCharge
+      };
+    });
+    setData(mappedData);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    fetchData();
   }, [filters]);
 
   return (
@@ -86,6 +89,7 @@ export const HomeContainer = () => {
       ) : (
         <FlatList
           data={data}
+          refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
           renderItem={renderItem}
           keyExtractor={(item) => item?.id}
         />

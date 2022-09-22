@@ -1,8 +1,8 @@
-import React, { Component } from 'react';
+import React from 'react';
 import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
-import crash from '@Assets/crash.svg';
+import crash from '@Assets/crashIMG.png';
 import { SvgXml } from 'react-native-svg';
 
 const styles = {
@@ -49,13 +49,13 @@ const styles = {
   },
 };
 
-export const ContentSlider = ({ images = [crash] }) => {
+export const ContentSlider = ({ images = [], dotStyle }) => {
   const renderImages = images?.length
     ? images
     : [
         {
           id: 1,
-          img: images[0],
+          img: null,
         },
       ];
 
@@ -74,7 +74,8 @@ export const ContentSlider = ({ images = [crash] }) => {
               height: 5,
               borderRadius: 50,
               marginLeft: 5,
-              marginBottom: 10
+              marginBottom: 10,
+              ...dotStyle
             }}
           />
         }
@@ -86,7 +87,8 @@ export const ContentSlider = ({ images = [crash] }) => {
               height: 5,
               borderRadius: 50,
               marginLeft: 5,
-              marginBottom: 10
+              marginBottom: 10,
+              ...dotStyle
             }}
           />
         }
@@ -103,7 +105,7 @@ export const ContentSlider = ({ images = [crash] }) => {
             }}
           >
             {!image.img ? (
-              <SvgXml style={{ height: '100%', width: '100%' }} xml={crash} />
+              <Image style={{ height: '100%', width: '100%' }} source={crash} />
             ) : (
               <Image
                 source={{ uri: image.img }}

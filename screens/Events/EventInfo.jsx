@@ -17,6 +17,7 @@ import useUser from '@Hooks/useUser';
 import crash from '@Assets/crashIMG.png';
 import { Like } from '@Components/Like';
 import useQuery from '@Hooks/useQuery';
+import useFavorites from '@Hooks/useFavorites';
 
 const reviewsMocks = [
   {
@@ -58,13 +59,12 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
-      demoLinks: (data.demoLinks || [crash]).map((element, index) => ({ id: index, img: element })),
+      demoLinks: data.demoLinks.map((element, index) => ({ id: index, img: staticFile.getStatic(element) })),
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
       organizerAvatar: staticFile.getStatic(data.creator.avatar),
-      // finished: Date.now() - new Date(data.endDate) > 0,
-      finished: false,
+      finished: dayjs().isAfter(data.endDate),
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
       role: isMe(data.creator.id) ? 'owner' : ''
@@ -76,6 +76,7 @@ const EventInfo = ({ route, ...props }) => {
   }, []);
 
   const myEvent = eventInfo?.role !== '';
+  const { getLike, toggleLike } = useFavorites(eventId);
 
   if (!eventInfo) {
     return (
@@ -86,7 +87,7 @@ const EventInfo = ({ route, ...props }) => {
   return (
     <ScrollView>
       <View style={styles.imageContainer}>
-        <Like style={{ marginTop: 20 }} />
+        <Like isActive={getLike()} onPress={toggleLike} style={{ marginTop: 20 }} />
         <ContentSlider
           images={eventInfo.demoLinks || []}
         />
@@ -114,8 +115,7 @@ const EventInfo = ({ route, ...props }) => {
             </View>
             <View>
               <AppText
-                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}
-              >
+                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}>
                 {eventInfo.fullDescription}
               </AppText>
             </View>

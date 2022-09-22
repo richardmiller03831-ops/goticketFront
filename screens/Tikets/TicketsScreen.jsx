@@ -70,6 +70,7 @@ const TicketsScreen = () => {
       name: guest?.ticket?.event.name || '',
       type: guest?.ticket?.type || '',
       price: guest?.ticket?.price || '',
+
     }));
   };
 

@@ -28,13 +28,13 @@ export const BuyTickets3 = () => {
   };
 
   const bookTickets = async () => {
-    setShowPayments({ book: true })
+    await handleSelectCard();
   };
 
   const handleSelectCard = async (cardID) => {
     const { data, message, ok } = await useQuery(eventServer.buyTickets({
       id: event.id,
-      tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: showPayments?.book })),
+      tickets: tickets.map(({ id, count = 1 }) => ({ id, count, isBooking: !showPayments?.buy })),
     }));
 
     if (!ok) {
@@ -53,7 +53,7 @@ export const BuyTickets3 = () => {
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.navigate('Home')} arrowBack>
+        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.goBack()} arrowBack>
           <AppText
             style={{
               color: '#000000',
@@ -79,9 +79,9 @@ export const BuyTickets3 = () => {
               <View>
                 <AppText style={styles.priceText} weight={700}>Price</AppText>
                 <View style={styles.inlineText}>
-                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].currentPrice}</AppText>
                   <AppText style={styles.default}>
-                    + $ {tickets[0].servicePrice || 0} Fee
+                    + $ {tickets[0].serviceCharge || 0} Fee
                   </AppText>
                 </View>
               </View>
@@ -98,9 +98,9 @@ export const BuyTickets3 = () => {
               <View>
                 <AppText style={styles.priceText} weight={700}>Price</AppText>
                 <View style={styles.inlineText}>
-                  <AppText style={styles.default} weight={500}>$ {tickets[0].price}</AppText>
+                  <AppText style={styles.default} weight={500}>$ {tickets[0].currentPrice}</AppText>
                   <AppText style={styles.default}>
-                    + $ {tickets[0].servicePrice || 0} Fee
+                    + $ {tickets[0].serviceCharge || 0} Fee
                   </AppText>
                 </View>
               </View>
