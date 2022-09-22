@@ -4,7 +4,6 @@ import * as yup from 'yup';
 export const EventValidationSchema = yup.object().shape({
   name: yup
       .string()
-      .email("Please enter valid email")
       .required('Name is required'),
       description: yup
       .string()

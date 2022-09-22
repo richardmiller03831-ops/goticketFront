@@ -8,6 +8,7 @@ export const AppInput = ({
   value,
   onChangeText,
   styleInput,
+  onEndEditing,
   styleWrap,
   inputProps = {},
   textAlignVertical = 'auto',
@@ -16,6 +17,7 @@ export const AppInput = ({
     <TextInput
       multiline={multiline}
       numberOfLines={numberOfLines}
+      onEndEditing={onEndEditing}
       textAlignVertical={textAlignVertical}
       onChangeText={onChangeText}
       value={value}

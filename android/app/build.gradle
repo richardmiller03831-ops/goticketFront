@@ -144,6 +144,7 @@ android {
     defaultConfig {
         applicationId 'com.x_p1gas_x.goTicket'
         minSdkVersion rootProject.ext.minSdkVersion
+        missingDimensionStrategy 'react-native-camera', 'general'
         multiDexEnabled true
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

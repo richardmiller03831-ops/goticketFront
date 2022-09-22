@@ -2,7 +2,7 @@ import { AppInput } from '@/components/NewAppInput';
 import AppText from '@/components/AppText';
 import { Wrapper } from '@/components/Wrapper';
 import { useEffect, useState } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, View , Text } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, View , Text ,  TextInput, Button, Alert  } from 'react-native';
 import React from 'react';
 import plusIcon from '@/assets/plusIcon.svg';
 import orangeLocationIcon from '@/assets/orangeLocationIcon.svg';
@@ -21,9 +21,7 @@ import useQuery from '@/hooks/useQuery';
 import { event } from '@/server';
 import AccessToEvent from './AccessToEvent';
 import DatePicker from 'react-native-date-picker';
-import { Formik } from 'formik';
 import { EventValidationSchema } from '@Components/Validation';
-import { TextInput } from 'react-native-web';
 
 const AddButton = ({ text, onPress, style }) => (
   <Pressable
@@ -49,9 +47,11 @@ const EventInput = ({
   onChangeText,
   value,
   textAlignVertical,
+  onEndEditing,
 }) => (
   <AppInput
     multiline={multiline}
+    onEndEditing={onEndEditing}
     numberOfLines={numberOfLines}
     styleInput={[{ marginBottom: 8 }, styleInput]}
     label={label}
@@ -101,6 +101,40 @@ const Line = ({ style }) => (
 
 const CreateEvent = () => {
   const [name, setName] = useState('');
+  const [validationString, setValidationString] = useState(
+    {
+      name: 'Name is required',
+      startDate: 'Start date is required',
+      endDate: 'End date is required',
+      bank: 'Bank account is required',
+      address: 'Address is required',
+      typeEvent: 'Type of event is required',
+      typeTickets: 'Type of tickets is required',
+      typeName: 'Type of name is required',
+      regularPrice: 'Regular price is required',
+      regularCount: 'Regular price is required',
+    }
+);
+  const [validationClick, setValidationClick] = useState(
+    {
+      name: false,
+      startDate: false,
+      endDate: false,
+      bank: false,
+      address: false,
+      typeEvent: false,
+      typeTickets: false,
+      typeName: false,
+      regularPrice: false,
+      regularCount: false,
+    }
+  );
+  const [validationCheck, setValidationCheck] = useState(
+    {
+      bank: false,
+      typeEvent: false,
+    }
+  );
   const [startDateOpen, setStartDateOpen] = useState(false);
   const [endDateOpen, setEndDateOpen] = useState(false);
   const [startDate, setStartDate] = useState(new Date());
@@ -160,6 +194,14 @@ const CreateEvent = () => {
       },
     ]);
   };
+  const clickValid = (filed) => {
+    setValidationClick((prev) => ({ ...prev, [filed]: true }));
+  };
+
+  const checkValid = (filed , bool) => {
+    setValidationCheck((prev) => ({ ...prev, [filed]: bool }));
+  };
+
 
   const chooseDocument = async () => {
     const result = await DocumentPicker.getDocumentAsync({
@@ -208,9 +250,27 @@ const CreateEvent = () => {
   const create = () => {
     const eventType = getActiveTypes();
     const requiredOptions = getActiveRequiredOptions();
-
+    var bankBoolean = false;
+    var typeBoolean = false;
+    checkValid('typeEvent' , false);
+    setValidationClick(prevState => {Object.keys(prevState).forEach(key => prevState[key] = true);  return prevState});
     requiredOptions.minRequiredAge = minAge;
-
+    typeCheckBoxes.forEach(element =>{
+      if(element.active == true){
+        typeBoolean = true;
+        checkValid('typeEvent' , true);
+      }     
+    })
+      
+    if(bankAccounts[0] != undefined){
+      if(bankAccounts[0].value.length > 0 ){
+        bankBoolean = true;
+        checkValid('bank' , true);
+      }
+      else {
+        checkValid('bank' , false);
+      }
+    }
     // todo change hardcode
 
     const location = {
@@ -234,7 +294,13 @@ const CreateEvent = () => {
 
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
-
+   if(name.length > 0 && startDateString.length > 0 && endDateString.length > 0 
+    && typeBoolean && bankBoolean
+    && ticketTypes[0].type.length > 0 && ticketTypes[0].name.length > 0 
+    && ticketTypes[0].regularPrice.length > 0 
+    && ticketTypes[0].regularQuantity.length > 0) {
+      console.log('after if:');
+      console.log(validationCheck);
     const res = useQuery(
       event.create({
         name,
@@ -242,7 +308,7 @@ const CreateEvent = () => {
         description,
         startDate: parsedStartDate,
         endDate: parsedEndDate,
-        filesToUpload,
+        files: filesToUpload,
         type: eventType,
         bank: bankAccounts.map((account) => account.value), // todo change that code to bankAccounts
         address,
@@ -253,8 +319,10 @@ const CreateEvent = () => {
         tickets,
         coupons,
         editors,
-      })
+      })  
     );
+   navigation.navigate('Home');
+   }
    // navigation.navigate('Home')};
 
   };
@@ -402,27 +470,6 @@ const CreateEvent = () => {
       </HeaderNavigate>
       <ScrollView>
         <Wrapper style={{ marginTop: 0, paddingBottom: 100 }}>
-          <Formik
-          
-            validationSchema={EventValidationSchema}
-            initialValues={{ 
-              name: '',
-              description: '',
-              startDate: '',
-              endDate: '',
-              bank: '',
-              address: '',
-            }}
-            onSubmit={(values) => console.log(values)}
-          >
-            {({
-              handleChange,
-              handleSubmit,
-              values,
-              errors,
-              isValid,
-            }) => (
-              <>
                 <View style={{ marginBottom: 32 }}>
                   <AppText weight={500} size={20} style={{ marginBottom: 18 }}>
                     General info
@@ -430,11 +477,13 @@ const CreateEvent = () => {
                   <EventInput
                     name="name"
                     label='Name*'
+                    onEndEditing={() => clickValid('name')}
                     onChangeText={setName}
                     value={name}
                   />
-                  {(errors.name && touched.name) &&
-                  <AppText>{errors.name}</AppText>
+                  
+                  {( name.length <= 0 && validationClick.name) &&
+                  <AppText style={styles.errorText}>{validationString.name}</AppText>
                 }
                   <View
                     style={{
@@ -446,9 +495,11 @@ const CreateEvent = () => {
                     <EventInput
                       styleInput={{ width: '49%' }}
                       label='Start*'
+                      onEndEditing={() => clickValid('startDate')}
                       onChangeText={() => setStartDateOpen(true)}
                       value={startDateString}
                     />
+                  
                     <DatePicker
                       modal
                       open={startDateOpen}
@@ -470,6 +521,7 @@ const CreateEvent = () => {
                     <EventInput
                       styleInput={{ width: '49%' }}
                       label='End*'
+                      onEndEditing={() => clickValid('endDate')}
                       onChangeText={() => setEndDateOpen(true)}
                       value={endDateString}
                     />
@@ -493,7 +545,24 @@ const CreateEvent = () => {
                       }}
                     />
                   </View>
+                  <View
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      flexDirection: 'row',
+                    }}
+                  >
+                  {( startDateString.length <= 0 && validationClick.startDate) &&
+                  <AppText style={[{width: '49%'} , styles.errorText]}>{validationString.startDate}</AppText>
+                }
+                 {( endDateString.length <= 0 && validationClick.endDate) &&
+                  <AppText style={[{width: '49%'} , styles.errorText]}>{validationString.endDate}</AppText>
+                }
+                  </View>
                   <GoogleInput placeholder='Address' />
+                  {( address.length <= 0 && validationClick.address) &&
+                  <AppText style={styles.errorText}>{validationString.address}</AppText>
+                   }
                   <EventInput
                     styleInput={{
                       paddingVertical: 24,
@@ -533,6 +602,9 @@ const CreateEvent = () => {
                     text='add bank account'
                     style={{ marginTop: 10 }}
                   />
+                   {( validationCheck.bank==false && validationClick.bank) &&
+                  <AppText style={styles.errorText}>{validationString.bank}</AppText>
+                   }
                 </View>
                 <Line style={{ marginBottom: 24 }} />
                 <View style={{ marginBottom: 26 }}>
@@ -565,6 +637,9 @@ const CreateEvent = () => {
                         </AppText>
                       </View>
                     ))}
+                    {( validationCheck.typeEvent==false && validationClick.typeEvent) &&
+                  <AppText style={styles.errorText}>{validationString.typeEvent}</AppText>
+                   }
                   </View>
                 </View>
                 <Line style={{ marginBottom: 24 }} />
@@ -629,15 +704,24 @@ const CreateEvent = () => {
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'type', text)
                         }
+                        onEndEditing={() => clickValid('typeTickets')}
                         value={type.type}
                       />
+                       {( ticketTypes[0].type.length <= 0 && validationClick.typeTickets) &&
+                  <AppText style={styles.errorText}>{validationString.typeTickets}</AppText>
+                }
                       <EventInput
                         label='Name of type'
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'name', text)
                         }
+                        onEndEditing={() => clickValid('typeName')}
                         value={type.name}
                       />
+                        {( ticketTypes[0].name.length <= 0 && validationClick.typeName) &&
+                  <AppText style={styles.errorText}>{validationString.typeName}</AppText>
+                }
+                      
                     </View>
                     <View style={{ marginBottom: 25 }}>
                       <TicketsSubtitle>Early Bird</TicketsSubtitle>
@@ -664,15 +748,23 @@ const CreateEvent = () => {
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'regularPrice', text)
                         }
+                        onEndEditing={() => clickValid('regularPrice')}
                         value={type.regularPrice}
                       />
+                      {( ticketTypes[0].regularPrice.length <= 0 && validationClick.regularPrice) &&
+                  <AppText style={styles.errorText}>{validationString.regularPrice}</AppText>
+                }
                       <EventInput
                         label='Quantity'
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'regularQuantity', text)
                         }
                         value={type.regularQuantity}
+                        onEndEditing={() => clickValid('regularCount')}
                       />
+                        {( ticketTypes[0].regularQuantity.length <= 0 && validationClick.regularCount) &&
+                  <AppText style={styles.errorText}>{validationString.regularCount}</AppText>
+                }
                     </View>
                     <View style={{ marginBottom: 10 }}>
                       <TicketsSubtitle>Last Chance</TicketsSubtitle>
@@ -780,9 +872,6 @@ const CreateEvent = () => {
                   />
                 </View>
                 <NextButton onPress={create}>Create event</NextButton>
-              </>
-            )}
-          </Formik>
         </Wrapper>
       </ScrollView>
     </View>
@@ -805,6 +894,11 @@ const styles = StyleSheet.create({
     paddingBottom: 25,
     zIndex: 2,
     backgroundColor: 'white',
+  },
+  errorText: {
+    color: 'red',
+    marginBottom: 10, 
+   marginLeft: 5, 
   },
 });
 

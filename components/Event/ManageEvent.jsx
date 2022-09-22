@@ -7,6 +7,7 @@ import ArrowRight from '@Assets/svg/ArrowRight.svg';
 import { SvgXml } from 'react-native-svg';
 import { Button } from '@Components/UI';
 import exportIcon from '@Assets/export.svg';
+import { RNCamera } from 'react-native-camera';
 
 const roleStyle = {
   manager: {
@@ -62,7 +63,7 @@ const ManageEvent = ({ finished, role, ...eventInfo }) => {
         {!finished && <Params text='Promocodes' isArrow />}
         {!finished && (
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 }}>
-            <Button styleContainer={{ width: '70%' }}>Qr-Scaner</Button>
+            <Button styleContainer={{ width: '70%' }} onPress={() => navigation.navigate('ScanScreen')}>Qr-Scaner</Button>
             <Button styleContainer={{ width: '25%' }} color={'white'} ><SvgXml xml={exportIcon}/></Button>
           </View>
         )}

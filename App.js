@@ -48,6 +48,7 @@ import { setToken } from '@/token';
 import { actions } from './actions';
 import GuestList from '@Screens/Event/GuestList';
 import EventInfo from '@Screens/Events/EventInfo';
+import ScanScreen from '@Screens/ScanScreen';
 import CreateEvent from '@Screens/Event/CreateEvent';
 import EditEvent from '@Screens/Event/EditEvent';
 import { ThemeOptions } from '@/themeOptions';
@@ -206,6 +207,7 @@ const App = () => {
               <Stack.Screen name='EventHistory' component={EventHistory} />
               <Stack.Screen name='SelectedEvents' component={SelectedEvents} />
               <Stack.Screen name='EventInfo' component={EventInfo} />
+              <Stack.Screen name='ScanScreen' component={ScanScreen} />
               <Stack.Screen name='GuestList' component={GuestList} />
               <Stack.Screen name='Statistics' component={Statistics} />
               <Stack.Screen name='StatisticsFilter' component={StatisticsFilter} />
