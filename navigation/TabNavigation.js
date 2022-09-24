@@ -7,8 +7,6 @@ import AppText from '@Components/AppText';
 
 import ProfileContainer from '@Containers/Profile/ProfileContainer';
 import { SvgXml } from 'react-native-svg';
-import tabNavigationStar from '@Assets/tabNavigationStar.svg';
-import tabNavigationStarOn from '@Assets/tabNavigationStarOn.svg';
 import Events from '@Screens/Events/Events';
 
 import events from '@/assets/svg/navigation/events.svg';
@@ -18,9 +16,13 @@ import ticketsActive from '@/assets/svg/navigation/ticketsActive.svg';
 import profile from '@/assets/svg/navigation/profile.svg';
 import profileActive from '@/assets/svg/navigation/profileActive.svg';
 import home from '@/assets/svg/navigation/home.svg';
+import activeIndicator from '@/assets/svg/navigation/activeIndicator.svg';
 import homeActive from '@/assets/svg/navigation/homeActive.svg';
 import { useNavigation } from '@react-navigation/native';
 import messaging from '@react-native-firebase/messaging';
+import { Dimensions, View } from 'react-native';
+
+const DEVICE_WIDTH = Dimensions.get('window').width;
 
 const Tab = createBottomTabNavigator();
 
@@ -52,12 +54,41 @@ const ProfileIcon = ({ focused }) => (
   />
 );
 
-const TabBarIcon = ({ focused, activeIcon, defaultIcon }) =>
-  focused ? (
-    <SvgXml width='20' height='20' xml={activeIcon} />
-  ) : (
-    <SvgXml width='20' height='20' xml={defaultIcon} />
-  );
+const TabBarIcon = ({ focused, activeIcon, defaultIcon }) => (
+  <View style={{ marginTop: 14 }}>
+    {focused ? (
+      <SvgXml width='20' height='20' xml={activeIcon} />
+    ) : (
+      <SvgXml width='20' height='20' xml={defaultIcon} />
+    )}
+  </View>
+);
+
+const TabBarLabel = ({ focused, text }) => (
+  <View>
+    <AppText
+      style={{
+        fontSize: 10,
+        marginBottom: 10,
+        color: focused ? '#4F4F4F' : '#BDBDBD',
+      }}
+    >
+      {text}
+    </AppText>
+    {focused && (
+      <View
+        style={{
+          display: 'flex',
+          alignSelf: 'center',
+          top: 16,
+          position: 'absolute',
+        }}
+      >
+        <SvgXml width='4' height='4' xml={activeIndicator} />
+      </View>
+    )}
+  </View>
+);
 
 const TabNavigation = () => {
   const navigation = useNavigation();
@@ -78,21 +109,20 @@ const TabNavigation = () => {
       initialRouteName='Home'
       screenOptions={{
         headerShown: false,
+        tabBarStyle: {
+          borderTopLeftRadius: 24,
+          borderTopRightRadius: 24,
+          height: 64,
+        },
       }}
     >
       <Tab.Screen
         name='Home'
         component={HomeScreen}
         options={() => ({
-          tabBarLabel: ({ focused }) => {
-            return (
-              <AppText
-                style={{ fontSize: 10, color: focused ? '#4F4F4F' : '#BDBDBD' }}
-              >
-                Home
-              </AppText>
-            );
-          },
+          tabBarLabel: ({ focused }) => (
+            <TabBarLabel focused={focused} text={'Home'} />
+          ),
           tabBarIcon: ({ focused }) => <HomeIcon focused={focused} />,
         })}
       />
@@ -101,11 +131,7 @@ const TabNavigation = () => {
         component={TicketsScreen}
         options={() => ({
           tabBarLabel: ({ focused }) => (
-            <AppText
-              style={{ fontSize: 10, color: focused ? '#4F4F4F' : '#BDBDBD' }}
-            >
-              Tickets
-            </AppText>
+            <TabBarLabel focused={focused} text={'Tickets'} />
           ),
           tabBarIcon: ({ focused }) => <TicketsIcon focused={focused} />,
         })}
@@ -115,11 +141,7 @@ const TabNavigation = () => {
         component={Events}
         options={() => ({
           tabBarLabel: ({ focused }) => (
-            <AppText
-              style={{ fontSize: 10, color: focused ? '#4F4F4F' : '#BDBDBD' }}
-            >
-              Events
-            </AppText>
+            <TabBarLabel focused={focused} text={'Events'} />
           ),
           tabBarIcon: ({ focused }) => <EventsIcon focused={focused} />,
         })}
@@ -129,11 +151,7 @@ const TabNavigation = () => {
         component={ProfileContainer}
         options={() => ({
           tabBarLabel: ({ focused }) => (
-            <AppText
-              style={{ fontSize: 10, color: focused ? '#4F4F4F' : '#BDBDBD' }}
-            >
-              Profile
-            </AppText>
+            <TabBarLabel focused={focused} text={'Profile'} />
           ),
           tabBarIcon: ({ focused }) => <ProfileIcon focused={focused} />,
         })}

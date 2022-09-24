@@ -33,18 +33,18 @@ export const HomeContainer = () => {
     setLoading(true);
     const params = filters
       ? objectToQuery({
-        onlyInStock: filters.onlyInStock,
-        eventType: filters.eventType,
-        dateType: filters.dateType,
-        dateFrom: filters.dateFrom,
-        dateTo: filters.dateTo,
-        ...(userCurrentLocation && ACTIVE_PLACE
-          ? {
-            placeNearInMeters: filters.place,
-            userLocation: userCurrentLocation,
-          }
-          : {}),
-      })
+          onlyInStock: filters.onlyInStock,
+          eventType: filters.eventType,
+          dateType: filters.dateType,
+          dateFrom: filters.dateFrom,
+          dateTo: filters.dateTo,
+          ...(userCurrentLocation && ACTIVE_PLACE
+            ? {
+                placeNearInMeters: filters.place,
+                userLocation: userCurrentLocation,
+              }
+            : {}),
+        })
       : '';
     const { data, message, ok } = await useQuery(event.getList(params));
     if (!ok) {
@@ -61,18 +61,18 @@ export const HomeContainer = () => {
         name: item?.name || 'name',
         date: dayjs(item?.endDate).format('MMM D, HH:mm'),
         location: item?.address,
-        totalTicketsCount: currTicket.totalCount,
-        currentTicketsCount: currTicket.currentCount,
+        totalTicketsCount: currTicket?.totalCount,
+        currentTicketsCount: currTicket?.currentCount,
         textInfo: item?.shortDescription,
-        price: `$ ${currTicket.currentPrice}`,
+        price: `$ ${currTicket?.currentPrice}`,
         event: item,
         imgs: item?.demoLinks || [],
-        taxes: currTicket.serviceCharge
+        taxes: currTicket?.serviceCharge,
       };
     });
     setData(mappedData);
     setLoading(false);
-  }
+  };
 
   useEffect(() => {
     fetchData();
@@ -89,7 +89,9 @@ export const HomeContainer = () => {
       ) : (
         <FlatList
           data={data}
-          refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
+          refreshControl={
+            <RefreshControl refreshing={loading} onRefresh={fetchData} />
+          }
           renderItem={renderItem}
           keyExtractor={(item) => item?.id}
         />
