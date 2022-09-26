@@ -61,13 +61,13 @@ export const HomeContainer = () => {
         name: item?.name || 'name',
         date: dayjs(item?.endDate).format('MMM D, HH:mm'),
         location: item?.address,
-        totalTicketsCount: currTicket.totalCount,
-        currentTicketsCount: currTicket.currentCount,
+        totalTicketsCount: currTicket?.totalCount,
+        currentTicketsCount: currTicket?.currentCount,
         textInfo: item?.shortDescription,
-        price: `$ ${currTicket.currentPrice}`,
+        price: `$ ${currTicket?.currentPrice}`,
         event: item,
         imgs: item?.demoLinks || [],
-        taxes: currTicket.serviceCharge
+        taxes: currTicket?.serviceCharge
       };
     });
     setData(mappedData);

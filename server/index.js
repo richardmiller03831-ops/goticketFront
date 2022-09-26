@@ -4,6 +4,9 @@ import axiosJwt from '@Plugins/axios/axiosJwt';
 import { statistics as statisticsMock } from './mockData';
 import useGraphic from '@Hooks/useGraphic';
 import timeOut from '@Helpers/timeOut';
+import useQuery from '@Hooks/useQuery';
+import { convertFromCamelCaseToCapitalize } from '@Helpers/converters';
+import Toast from 'react-native-toast-message';
 
 axios.defaults.baseURL = 'https://go-ticket-back.herokuapp.com';
 
@@ -231,45 +234,89 @@ const staticFile = {
 };
 
 const statistics = {
-  getGuestsData: async (evenId) => {
-    const { data } =  await timeOut(statisticsMock.getGuestsData);
-    return data;
+  getGuestsData: async (eventId) => {
+    // const { data } =  await timeOut(statisticsMock.getGuestsData);
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/guests-header?id=${eventId}`));
+    if (!data || !ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
+    return Object.entries(data).map(([key, value]) => ({ label: convertFromCamelCaseToCapitalize(key), value }));
   },
   getTicketsData: async (eventId) => {
-    const { data } =  await timeOut(statisticsMock.getTicketsData);
+    // const { data } =  await timeOut(statisticsMock.getTicketsData);
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/money-header?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
+    return Object.entries(data).map(([key, value]) => ({ label: convertFromCamelCaseToCapitalize(key), value }));
+  },
+  getPurchasedTickets: async (eventId) => {
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/purchased-tickets?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
     return data;
   },
+  getPrices: async (eventId) => {
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/prices?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
+    return Object.entries(data).map(([key, value]) => ({ label: convertFromCamelCaseToCapitalize(key), value }));
+  },
   getTypeOfTickets: async (eventId) => {
-    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/type-of-tickets?id=${eventId}`));
-    const { data } = await timeOut(statisticsMock.getTypeOfTickets);
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/prices?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
     const { graphicData } = useGraphic(data, {
       getTitle: (value) => `${value.currentCount}/${value.totalCount}`,
       getData: (value) => value.currentCount
-    })
+    });
     return graphicData;
   },
   getGuestVisitors: async (eventId) => {
-    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/guests-visitors?id=${eventId}`));
-    const { data } = await timeOut(statisticsMock.getGuestVisitors);
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/guests-visitors?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
     const { graphicData } = useGraphic(data, {
-      getPlacement: (value) => {
-        const resultPlacement = value.replace(/([A-Z])/g,' $1');
-        return resultPlacement.charAt(0).toUpperCase()+resultPlacement.slice(1);
-      }
+      getPlacement: convertFromCamelCaseToCapitalize
     });
+
     return graphicData;
   },
   getGuestSex: async (eventId) => {
-    // const { data } = await useQuery(axiosJwt.get(`/event/statistic/guests-sex?id=${eventId}`));
-    const { data } = await timeOut(statisticsMock.getGuestSex);
+    const { data, ok, message } = await useQuery(axiosJwt.get(`/event/statistic/guests-sex?id=${eventId}`));
+    if (!ok) {
+      Toast.show({
+        type: 'error',
+        text1: message
+      });
+    }
     const { graphicData } = useGraphic(data, {
-      getPlacement: (value) => {
-        const resultPlacement = value.replace(/([A-Z])/g,' $1');
-        return resultPlacement.charAt(0).toUpperCase()+resultPlacement.slice(1);
-      }
+      getPlacement: convertFromCamelCaseToCapitalize
     });
     return graphicData;
   }
-}
+};
 
 export { auth, user, guest, ticket, event, profile, bank, staticFile, statistics };

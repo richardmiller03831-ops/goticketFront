@@ -3,21 +3,21 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import { ContentSlider } from '@Components/Home/ContentSlider';
 import Person from '@Components/Person';
 import ManageEvent from '@Components/Event/ManageEvent';
 import { SvgXml } from 'react-native-svg';
 import locationIcon from '@Assets/locationIcon.svg';
 import timeIcon from '@Assets/time.svg';
 import dayjs from 'dayjs';
-import { staticFile, event } from '@/server';
+import { event, staticFile } from '@/server';
 import BuyTicket from '@Components/Event/BuyTicket';
 import GlobalLoader from '@Components/GlobalLoader';
 import useUser from '@Hooks/useUser';
-import crash from '@Assets/crashIMG.png';
 import { Like } from '@Components/Like';
 import useQuery from '@Hooks/useQuery';
 import useFavorites from '@Hooks/useFavorites';
+import { imagesToSliderData } from '@Components/UI/Card/CardMedia';
+import { ContentSlider } from '@Components/Home/ContentSlider';
 
 const reviewsMocks = [
   {
@@ -59,7 +59,7 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
-      demoLinks: data.demoLinks.map((element, index) => ({ id: index, img: staticFile.getStatic(element) })),
+      demoLinks: imagesToSliderData(data.demoLinks),
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
@@ -90,6 +90,7 @@ const EventInfo = ({ route, ...props }) => {
         <Like isActive={getLike()} onPress={toggleLike} style={{ marginTop: 20 }} />
         <ContentSlider
           images={eventInfo.demoLinks || []}
+          size={'large'}
         />
       </View>
       <SafeAreaView>
