@@ -50,6 +50,7 @@ const TicketsScreen = () => {
           alignItems: 'center',
           display: 'flex',
           justifyContent: 'center',
+          backgroundColor: '#F6F6F6',
         }}
       >
         <NotAuthorized />
@@ -73,8 +74,14 @@ const TicketsScreen = () => {
   };
 
   return (
-    <SafeAreaView>
-      <Wrapper style={{ marginTop: 0, paddingVertical: 28 }}>
+    <SafeAreaView style={{ backgroundColor: '#F6F6F6' }}>
+      <Wrapper
+        style={{
+          marginTop: 0,
+          paddingVertical: 28,
+          paddingBottom: 100,
+        }}
+      >
         <HeaderNavigate
           style={{
             backgroundColor: 'inherit',
