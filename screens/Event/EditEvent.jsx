@@ -99,6 +99,7 @@ const Line = ({ style }) => (
 
 const EditEvent = ({ route }) => {
   const { eventId } = route.params;
+  const [name, setName] = useState('');
   const [validationString, setValidationString] = useState(
     {
       name: 'Name is required',
@@ -110,7 +111,7 @@ const EditEvent = ({ route }) => {
       typeTickets: 'Type of tickets is required',
       typeName: 'Type of name is required',
       regularPrice: 'Regular price is required',
-      regularCount: 'Regular price is required',
+      regularCount: 'Regular count is required',
     }
 );
   const [validationClick, setValidationClick] = useState(
@@ -288,7 +289,7 @@ const EditEvent = ({ route }) => {
       totalCount: ticket.regularQuantity,
       lastChanceQuantity: ticket.lastQuantity,
     }));
-
+    console.log(eventId);
     const coupons = [];
     const editors = [];
 
@@ -321,7 +322,6 @@ const EditEvent = ({ route }) => {
         id: eventId,
       })
     );
-    navigation.navigate('Home');
    }
   };
 

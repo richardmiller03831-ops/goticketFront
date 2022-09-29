@@ -48,11 +48,13 @@ const EventInput = ({
   value,
   textAlignVertical,
   onEndEditing,
+  onFocus,
 }) => (
   <AppInput
     multiline={multiline}
     onEndEditing={onEndEditing}
     numberOfLines={numberOfLines}
+    onFocus={onFocus}
     styleInput={[{ marginBottom: 8 }, styleInput]}
     label={label}
     textAlignVertical={textAlignVertical}
@@ -112,7 +114,7 @@ const CreateEvent = () => {
       typeTickets: 'Type of tickets is required',
       typeName: 'Type of name is required',
       regularPrice: 'Regular price is required',
-      regularCount: 'Regular price is required',
+      regularCount: 'Regular count is required',
     }
 );
   const [validationClick, setValidationClick] = useState(
@@ -468,7 +470,9 @@ const CreateEvent = () => {
           Create event
         </AppText>
       </HeaderNavigate>
-      <ScrollView>
+      <ScrollView
+        keyboardShouldPersistTaps={'handled'}
+      >
         <Wrapper style={{ marginTop: 0, paddingBottom: 100 }}>
                 <View style={{ marginBottom: 32 }}>
                   <AppText weight={500} size={20} style={{ marginBottom: 18 }}>
@@ -496,22 +500,21 @@ const CreateEvent = () => {
                       styleInput={{ width: '49%' }}
                       label='Start*'
                       onEndEditing={() => clickValid('startDate')}
-                      onChangeText={() => setStartDateOpen(true)}
                       value={startDateString}
+                      onFocus={() => setStartDateOpen(true)}
+                      //Козырь шляпа
                     />
-                  
+                    
                     <DatePicker
                       modal
                       open={startDateOpen}
                       date={startDate}
                       minimumDate={new Date(Date.now())}
                       mode='datetime'
-                      locale='fr'
                       is24hourSource='locale'
                       onConfirm={(dates) => {
                         setStartDateOpen(false);
                         setStartDate(dates);
-                        //  var string = dates.split(".").reverse().join("-");
                         setStartDateString(dates.toLocaleString('en-US'));
                       }}
                       onCancel={() => {
@@ -522,23 +525,20 @@ const CreateEvent = () => {
                       styleInput={{ width: '49%' }}
                       label='End*'
                       onEndEditing={() => clickValid('endDate')}
-                      onChangeText={() => setEndDateOpen(true)}
+                      onFocus={() => setEndDateOpen(true)}
                       value={endDateString}
                     />
                     <DatePicker
                       modal
                       open={endDateOpen}
                       date={endDate}
-                      minimumDate={new Date(Date.now())}
+                      minimumDate={startDate}
                       mode='datetime'
-                      locale='fr'
                       is24hourSource='locale'
                       onConfirm={(dates) => {
                         setEndDateOpen(false);
                         setEndDate(dates);
-                        //  var string = dates.split(".").reverse().join("-");
                         setEndDateString(dates.toLocaleString('en-US'));
-                        console.log(endDateString);
                       }}
                       onCancel={() => {
                         setEndDateOpen(false);
@@ -550,6 +550,7 @@ const CreateEvent = () => {
                       display: 'flex',
                       justifyContent: 'space-between',
                       flexDirection: 'row',
+                      width: '100%',
                     }}
                   >
                   {( startDateString.length <= 0 && validationClick.startDate) &&

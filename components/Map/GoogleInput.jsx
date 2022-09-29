@@ -1,8 +1,8 @@
 import React from 'react';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { View , ScrollView , StyleSheet , Image } from 'react-native';
+import { View, ScrollView, StyleSheet, Image } from 'react-native';
 import orangeLocationIcon from '@/assets/orangeLocationIcon.svg';
-import { MapView  } from 'react-native-maps';
+import { MapView } from 'react-native-maps';
 import { SvgXml } from 'react-native-svg';
 
 
@@ -13,37 +13,37 @@ const InputIcon = ({ icon }) => (
 const GoogleInput = ({ placeholder }) => {
   return (
     <View style={[{ backgroundColor: '#fff' }, styles.inputWrapper]}>
-    <ScrollView
-      horizontal={true}
-      listViewDisplayed={false}
-      onPress={true}
-      keyboardShouldPersistTaps='handled'
-      keepResultsAfterBlur={true}
-    >
-      
+      <ScrollView
+        horizontal={true}
+        listViewDisplayed={false}
+        keyboardShouldPersistTaps={'handled'}
+        keepResultsAfterBlur={true}
+      >
         <GooglePlacesAutocomplete
           placeholder={placeholder}
-          onPress={(data, details = null) => {
-            // 'details' is provided when fetchDetails = true
-            console.log(data, details);
+          textInputProps={{
+            onBlur: () => {
+              console.warn('Blur');
+            },
           }}
-          style={styles.input}
-          onFail={error => console.error(error)}
+          onPress= {(data, details = null) => {
+            const { lat, lng } = details.geometry.location;
+            console.log(lat);
+             }}
+          // listViewDisplayed={true}
+          fetchDetails={true}
           query={{
             key: 'AIzaSyCbw9T7uDUx3awxEmTA-fQNJzwP3W18SaM',
             language: 'en',
           }}
         />
-    </ScrollView>
-    <InputIcon icon={orangeLocationIcon} />
-          </View>
-
+      </ScrollView>
+      <InputIcon icon={orangeLocationIcon} />
+    </View>
   );
 };
 
 export default GoogleInput;
-
-
 
 const styles = StyleSheet.create({
   inputWrapper: {

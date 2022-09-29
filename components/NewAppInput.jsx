@@ -8,6 +8,7 @@ export const AppInput = ({
   value,
   onChangeText,
   styleInput,
+  onFocus,
   onEndEditing,
   styleWrap,
   inputProps = {},
@@ -18,6 +19,7 @@ export const AppInput = ({
       multiline={multiline}
       numberOfLines={numberOfLines}
       onEndEditing={onEndEditing}
+      onFocus={onFocus}
       textAlignVertical={textAlignVertical}
       onChangeText={onChangeText}
       value={value}
