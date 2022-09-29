@@ -2,8 +2,8 @@ import React from 'react';
 import { View, Image, Dimensions, Pressable, Linking } from 'react-native';
 import Swiper from 'react-native-swiper';
 const { width } = Dimensions.get('window');
+import YoutubePlayer from "react-native-youtube-iframe";
 import crash from '@Assets/crashIMG.png';
-import { SvgXml } from 'react-native-svg';
 
 const styles = {
   container: {
@@ -20,7 +20,7 @@ const styles = {
   slide1: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   },
 
   slide2: {
@@ -49,7 +49,21 @@ const styles = {
   },
 };
 
-export const ContentSlider = ({ images = [], dotStyle }) => {
+const sizePlayer = {
+  "small": {
+    height: 90,
+    width: 160},
+  'medium': {
+    height: 210,
+    width: 370
+  },
+  'large': {
+    height: 300,
+    width: 540
+  }
+}
+
+export const ContentSlider = ({ images = [], dotStyle, size = 'medium' }) => {
   const renderImages = images?.length
     ? images
     : [
@@ -104,13 +118,24 @@ export const ContentSlider = ({ images = [], dotStyle }) => {
               Linking.openURL(image.link || 'https://www.google.com/');
             }}
           >
-            {!image.img ? (
+            {!image.img ?  (
               <Image style={{ height: '100%', width: '100%' }} source={crash} />
             ) : (
-              <Image
-                source={{ uri: image.img }}
-                style={{ height: '100%', width: '100%' }}
-              />
+                image.img.includes('youtube') ? (
+                  <YoutubePlayer
+                    {...sizePlayer[size]}
+                    videoId={image.img.split('?v=')[1]}
+                    play
+                    volume={0}
+                    initialPlayerParams={{
+                      controls: false
+                    }}
+                  />
+                ) : (
+                <Image
+                  source={{ uri: image.img }}
+                  style={{ height: '100%', width: '100%' }}
+                />)
             )}
           </Pressable>
         ))}

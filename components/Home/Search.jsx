@@ -106,7 +106,7 @@ export const HomeSearch = () => {
               }
             ]}
           >
-            <AppText style={{ marginRight: 6 }}>{selectedAddress.city}</AppText>
+            <AppText style={{ marginRight: 6 }}>{selectedAddress?.city}</AppText>
             <SvgXml xml={bottomArrowIcon} />
           </Pressable>
         </HeaderNavigate>

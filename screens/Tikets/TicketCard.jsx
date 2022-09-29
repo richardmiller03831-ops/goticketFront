@@ -148,7 +148,8 @@ export const TicketCard = ({ item }) => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
+
+    backgroundColor: '#F0F0F0',
     paddingHorizontal: 22,
     paddingVertical: 20,
     marginBottom: 10,

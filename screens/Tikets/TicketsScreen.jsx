@@ -57,6 +57,7 @@ const TicketsScreen = () => {
       </View>
     );
 
+
   const formatTickets = (guests) => {
     return guests.map((guest) => ({
       id: guest?.ticket?.id || '',
@@ -71,8 +72,23 @@ const TicketsScreen = () => {
       type: guest?.ticket?.type || '',
       price: guest?.ticket?.price || '',
 
+
+ /* const formatTickets = (tickets) => {
+    return tickets.map((ticket) => ({
+      id: ticket.id,
+      address: ticket.event.address,
+      endDate: ticket.event.endDate,
+      paymentStatus: ticket.paymentStatus,
+      creatorName: `${ticket.event.creator?.name} ${ticket.event.creator?.surname}`,
+      phone: ticket.event.creator?.phone,
+      countTickets: ticket.totalCount,
+      priceBonus: ticket.serviceCharge,
+      name: ticket.event.name,
+      type: ticket.type,
+      price: ticket.price,
+*/
     }));
-  };
+  }
 
   return (
     <SafeAreaView style={{ backgroundColor: '#F6F6F6' }}>
@@ -88,7 +104,6 @@ const TicketsScreen = () => {
             backgroundColor: 'inherit',
             height: 20,
             marginBottom: 32,
-            backgroundColor: '#F6F6F6',
           }}
           title='Tickets'
         />

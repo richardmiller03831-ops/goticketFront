@@ -14,6 +14,7 @@ import ArrowLeft from '@Assets/svg/ArrowLeft.svg';
 import Graphic from '@Components/Statistics/Graphic';
 import { statistics } from '@/server';
 import calendarIcon from '@Assets/svg/navigation/events.svg';
+import GlobalLoader from '@Components/GlobalLoader';
 
 const statisticsData = [
   {
@@ -31,7 +32,13 @@ const statisticsData = [
         id: 2,
         type: 'bar',
         label: 'Purchased tickets',
-        function: statistics.getTypeOfTickets
+        function: statistics.getPurchasedTickets
+      },
+      {
+        id: 3,
+        type: 'pie',
+        label: 'Prices',
+        function: statistics.getPrices
       }
     ]
   },
@@ -59,14 +66,17 @@ const statisticsData = [
 const Statistics = () => {
   const [selectedStatistic, setSelectedStatistic] = useState(statisticsData[0]);
   const [selectedStatisticData, setSelectedStatisticData] = useState([]);
+  const [loading, setLoading] = useState(false);
   const navigation = useNavigation();
   const { params: { event } } = useRoute();
 
   const fetchData = async () => {
+    setLoading(true);
     const data = await selectedStatistic.data(event.id);
     console.log('fetchData', data);
     setSelectedStatisticData(data);
-  }
+    setLoading(false);
+  };
 
   useEffect(() => {
     fetchData();
@@ -82,7 +92,7 @@ const Statistics = () => {
 
   return (
     <SafeAreaView>
-      <Wrapper style={{ marginTop: 20, height: '32%' }}>
+      <Wrapper style={{ marginTop: 20, height: '30%' }}>
         <View>
           <HeaderNavigate
             style={{
@@ -111,23 +121,28 @@ const Statistics = () => {
             </Pressable>
           </HeaderNavigate>
         </View>
-        <Card style={{ marginTop: 30, padding: 20 }}>
+        <Card style={{ marginTop: 30, padding: 20, position: 'relative' }}>
           <View>
             <View style={[styles.infoItem, { marginBottom: 10 }]}>
-              <Pressable style={{ width: 24, height: 24, justifyContent: 'center', alignItems: 'center' }} onPress={handleStatisticsPrev}>
+              <Pressable style={{ width: 24, height: 24, justifyContent: 'center', alignItems: 'center' }}
+                         onPress={handleStatisticsPrev}>
                 <SvgXml xml={ArrowLeft} width={12} height={12} />
               </Pressable>
               <AppText>{selectedStatistic.title}</AppText>
-              <Pressable style={{ width: 24, height: 24, justifyContent: 'center', alignItems: 'center' }} onPress={handleStatisticNext}>
+              <Pressable style={{ width: 24, height: 24, justifyContent: 'center', alignItems: 'center' }}
+                         onPress={handleStatisticNext}>
                 <SvgXml xml={ArrowRight} width={12} height={12} />
               </Pressable>
             </View>
-            {selectedStatisticData?.length ? selectedStatisticData?.map((item) => (
-              <View style={[styles.infoItem, { paddingVertical: 2 }]}>
-                <AppText>{item.label}</AppText>
-                <AppText>{item.value}</AppText>
-              </View>
-            )) : null}
+            <View style={{ opacity: loading ? 0.5 : 1 }}>
+              {selectedStatisticData?.length ? selectedStatisticData?.map((item) => (
+                <View style={[styles.infoItem, { paddingVertical: 2 }]}>
+                  <AppText>{item.label}</AppText>
+                  <AppText>{item.value}</AppText>
+                </View>
+              )) : null}
+              {loading ? <GlobalLoader absolute /> : null}
+            </View>
           </View>
         </Card>
       </Wrapper>
@@ -151,7 +166,7 @@ const styles = stylization({
     borderRadius: 30,
     alignItems: 'center',
     paddingVertical: 10,
-    height: '67%',
+    height: '78%',
     marginBottom: 0
   },
   slide: {
@@ -162,7 +177,7 @@ const styles = stylization({
   infoItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'center'
   }
 });
 

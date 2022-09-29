@@ -20,7 +20,7 @@ const EventItem = ({ event }) => {
   return (
     <Card style={styles.container} onPress={() => navigation.navigate('EventInfo', { eventId: event.id })}>
       <View style={styles.imageContainer}>
-        <ContentSlider images={imagesToSliderData(event.demoLinks)} />
+        <ContentSlider size={"small"} images={imagesToSliderData(event.demoLinks)} />
       </View>
       <View style={styles.content}>
         <View style={styles.info}>

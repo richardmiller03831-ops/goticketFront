@@ -16,6 +16,10 @@ export const BuyTickets2 = () => {
   const navigation = useNavigation();
   const { params: {event, tickets} } = useRoute();
 
+  const onAddMoreTicket = () => {
+
+  };
+
   return (
     <SafeAreaView>
       <View style={styles.container}>
@@ -45,7 +49,8 @@ export const BuyTickets2 = () => {
         <View style={styles.bottom}>
           <NextButton
               style={styles.button}
-          >
+
+              onPress={onAddMoreTicket}>
             ADD ONE MORE TICKET
           </NextButton>
           <NextButton

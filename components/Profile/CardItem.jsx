@@ -32,7 +32,7 @@ const CardItem = (props) => {
   return (
     <Card style={styles.container} disable={finished}
           onPress={() => navigation.navigate('EventInfo', { eventId: id })}>
-      <CardMedia images={images} style={styles.containerImg} dotStyle={{ marginBottom: -20 }} />
+      <CardMedia size={"small"} images={images} style={styles.containerImg} dotStyle={{ marginBottom: -20 }} />
       <CardInfo style={styles.info}>
         <AppText weight={500} size={12}>{location} - {date}</AppText>
         <AppText weight={700} size={14}>{name}</AppText>
