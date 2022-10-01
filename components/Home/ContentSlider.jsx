@@ -59,8 +59,6 @@ export const ContentSlider = ({ images = [], dotStyle }) => {
         },
       ];
 
-  console.log(renderImages);
-
   return (
     <View style={styles.container}>
       <Swiper
@@ -75,7 +73,7 @@ export const ContentSlider = ({ images = [], dotStyle }) => {
               borderRadius: 50,
               marginLeft: 5,
               marginBottom: 10,
-              ...dotStyle
+              ...dotStyle,
             }}
           />
         }
@@ -88,7 +86,7 @@ export const ContentSlider = ({ images = [], dotStyle }) => {
               borderRadius: 50,
               marginLeft: 5,
               marginBottom: 10,
-              ...dotStyle
+              ...dotStyle,
             }}
           />
         }

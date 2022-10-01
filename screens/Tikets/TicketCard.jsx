@@ -52,11 +52,12 @@ export const TicketCard = ({ item }) => {
     paymentStatus,
     creatorName,
     phone,
-    countTickets,
+    totalCount,
     priceBonus,
     name,
     type,
     price,
+    currentCount,
   } = item;
 
   const dateTime = `${address} — ${dayjs(endDate).format('MMM D, HH:mm')}`;
@@ -71,7 +72,7 @@ export const TicketCard = ({ item }) => {
           status: type,
           price,
           bonus: priceBonus,
-          ticket: countTickets,
+          ticket: totalCount,
           paymentStatus,
           phone,
           nameCreator: creatorName,
@@ -81,7 +82,9 @@ export const TicketCard = ({ item }) => {
       style={styles.container}
     >
       <View style={[styles.spaceBetween, styles.ticketTextBottom]}>
-        <AppText size={12}>{dateTime}</AppText>
+        <AppText size={12} style={{ maxWidth: '70%' }}>
+          {dateTime}
+        </AppText>
         <AppText
           size={15}
           weight={700}
@@ -108,7 +111,7 @@ export const TicketCard = ({ item }) => {
         }}
       >
         <View>
-          {StatusName.booked ? (
+          {StatusName.booked === paymentStatus ? (
             <View>
               <AppText size={12} weight={500} style={{ marginBottom: 3 }}>
                 {creatorName}
@@ -118,7 +121,9 @@ export const TicketCard = ({ item }) => {
               </AppText>
             </View>
           ) : (
-            <AppText weight={500}>{countTickets}</AppText>
+            <AppText weight={500}>
+              {currentCount} / {totalCount}
+            </AppText>
           )}
         </View>
         <View style={styles.flexEnd}>
@@ -130,18 +135,21 @@ export const TicketCard = ({ item }) => {
           </View>
         </View>
       </View>
-      <View
-        style={{ height: 1, backgroundColor: '#DCDCDC', width: '100%' }}
-      ></View>
-      {[StatusName.booked, StatusName.purchased].filter(
-        (status) => status === paymentStatus
-      ).length >= 0 && (
-        <View
-          style={{ marginTop: 20, marginLeft: 'auto', marginRight: 'auto' }}
-        >
-          <TicketButton title='Share' svg={share} toPress={() => false} />
-        </View>
-      )}
+
+      <View>
+        {[StatusName.booked, StatusName.purchased].includes(paymentStatus) ? (
+          <>
+            <View
+              style={{ height: 1, backgroundColor: '#DCDCDC', width: '100%' }}
+            ></View>
+            <View
+              style={{ marginTop: 20, marginLeft: 'auto', marginRight: 'auto' }}
+            >
+              <TicketButton title='Share' svg={share} toPress={() => false} />
+            </View>
+          </>
+        ) : null}
+      </View>
     </Card>
   );
 };
@@ -153,7 +161,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     marginBottom: 10,
     borderRadius: 15,
-    marginHorizontal: 5
+    marginHorizontal: 5,
   },
   spaceBetween: {
     display: 'flex',

@@ -10,8 +10,11 @@ import { NotAuthorized } from '@Components/NotAuthorized';
 import { NoTickets } from '@Screens/Tikets/NoTikets';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { TicketCard } from '@Screens/Tikets/TicketCard';
+import { store, useSnapshot } from '@/globalState';
 
 const TicketsScreen = () => {
+  const { user } = useSnapshot(store);
+
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [unathorized, setUnathorized] = useState(false);
@@ -22,7 +25,6 @@ const TicketsScreen = () => {
       const { data, message, ok, status } = await useQuery(
         ticketQuery.getMyTickets()
       );
-
       if (!ok) {
         setLoading(false);
         if (status === 401) {
@@ -57,25 +59,28 @@ const TicketsScreen = () => {
       </View>
     );
 
-  const formatTickets = (guests) => {
-    return guests.map((guest) => ({
-      id: guest?.ticket?.id || '',
-      address: guest?.ticket?.event.address || '',
-      endDate: guest?.ticket?.event.endDate,
-      paymentStatus: guest?.paymentStatus || '',
-      creatorName: `${guest?.user?.name} ${guest?.user?.surname}` || '',
-      phone: guest?.user?.phone || '',
-      countTickets: guest?.ticket?.totalCount || '',
-      priceBonus: guest?.ticket?.serviceCharge || '',
-      name: guest?.ticket?.event.name || '',
-      type: guest?.ticket?.type || '',
-      price: guest?.ticket?.price || '',
-
+  const formatTickets = (tickets) => {
+    return tickets.map((ticket) => ({
+      id: ticket?.id || '',
+      address: ticket?.event.address || '',
+      endDate: ticket?.event.endDate,
+      paymentStatus: user
+        ? ticket?.guests?.find((guest) => guest.user.id === user.id)
+            ?.paymentStatus
+        : '',
+      creatorName: `${ticket?.user?.name} ${ticket?.user?.surname}` || '',
+      phone: ticket?.user?.phone || '',
+      totalCount: ticket?.totalCount || '',
+      currentCount: ticket?.currentCount || '',
+      priceBonus: ticket?.serviceCharge || '',
+      name: ticket?.event.name || '',
+      type: ticket?.type || '',
+      price: ticket?.currentPrice || '',
     }));
   };
 
   return (
-    <SafeAreaView style={{ backgroundColor: '#F6F6F6' }}>
+    <SafeAreaView style={{ backgroundColor: '#F6F6F6', height: '100%' }}>
       <Wrapper
         style={{
           marginTop: 0,
@@ -88,7 +93,6 @@ const TicketsScreen = () => {
             backgroundColor: 'inherit',
             height: 20,
             marginBottom: 32,
-            backgroundColor: '#F6F6F6',
           }}
           title='Tickets'
         />
@@ -108,6 +112,8 @@ const TicketsScreen = () => {
                   name: item.name,
                   type: item.type,
                   price: item.price,
+                  totalCount: item.totalCount,
+                  currentCount: item.currentCount,
                 }}
               />
             )}

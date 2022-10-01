@@ -25,15 +25,6 @@ export const getUser = (newUser = false) => {
   return snapshot.user;
 };
 
-const setUser = async () => {
-  const { ok, data, message } = await useQuery(userService.getUserProfile());
-  if (!ok) {
-    return;
-  }
-  actions.setUser(data);
-  return data;
-};
-
 const useUser = () => {
   const user = getUser();
 
@@ -44,7 +35,7 @@ const useUser = () => {
   return {
     isMe,
     getUser,
-    setUser,
+    setUser: getAndSetUser,
   };
 };
 

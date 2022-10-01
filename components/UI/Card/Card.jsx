@@ -6,10 +6,9 @@ const Card = ({ children, style, disable = false, onPress }) => {
   return (
     <Pressable onPress={onPress}>
       <View style={[styles.card, disable && styles.cardDisable, style]}>
-        {React.Children.map(children, child => {
-          console.log(child.displayName);
+        {React.Children.map(children, (child) => {
           return React.cloneElement(child, {
-            disable: disable
+            disable: disable,
           });
         })}
       </View>
@@ -22,11 +21,11 @@ const styles = stylization((theme) => ({
     ...theme.shadow,
     backgroundColor: '#FFF',
     borderRadius: 15,
-    overflow: 'hidden'
+    overflow: 'hidden',
   },
   cardDisable: {
-    backgroundColor: '#F6F6F6'
-  }
+    backgroundColor: '#F6F6F6',
+  },
 }));
 
 export default Card;
