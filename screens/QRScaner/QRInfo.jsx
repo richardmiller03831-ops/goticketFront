@@ -8,7 +8,7 @@ import { SvgXml } from 'react-native-svg';
 import closeIcon from '@Assets/closeIcon.svg';
 import { NextButton } from '@Components/NextButton';
 import { Wrapper } from '@Components/Wrapper';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import Toast from 'react-native-toast-message';
 import { guest } from '@/server';
 
@@ -54,7 +54,7 @@ export const QRInfo = (props) => {
 
   const nextButton = (id) => {
     (async function () {
-      const { data, ok, message, status } = await useQuery(
+      const { data, ok, message, status } = await makeQuery(
         guest.setStatus({ id, status: 'accepted' })
       );
 

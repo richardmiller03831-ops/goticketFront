@@ -17,7 +17,7 @@ import { AppIconInput } from '@/components/NewAppIconInput';
 import { SvgXml } from 'react-native-svg';
 import { useNavigation } from '@react-navigation/native';
 import { NextButton } from '@/components/NextButton';
-import useQuery from '@/hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { event } from '@/server';
 import AccessToEvent from './AccessToEvent';
 
@@ -239,7 +239,7 @@ const CreateEvent = () => {
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
 
-    const res = useQuery(
+    const res = makeQuery(
       event.create(
         name,
         description,

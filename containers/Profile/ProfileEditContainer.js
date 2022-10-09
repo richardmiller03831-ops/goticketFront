@@ -1,5 +1,5 @@
 import GlobalLoader from '@Components/GlobalLoader';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { useNavigation } from '@react-navigation/native';
 import ProfileScreen from '@Screens/Profile/ProfileScreen';
 import { user as userRequest } from '@Server';
@@ -17,7 +17,7 @@ const ProfileEditContainer = () => {
     if (fetching) {
       (async () => {
         setLoading(true);
-        const { data, ok, message } = await useQuery(
+        const { data, ok, message } = await makeQuery(
           userRequest.getUserProfile()
         );
 

@@ -1,11 +1,11 @@
 import { store, useSnapshot } from '@/globalState';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { user as userService } from '@/server';
 import { actions } from '@/actions';
 import { useEffect } from 'react';
 
 export const getAndSetUser = async () => {
-  const { ok, data, message } = await useQuery(userService.getUserProfile());
+  const { ok, data, message } = await makeQuery(userService.getUserProfile());
   if (!ok) {
     return;
   }

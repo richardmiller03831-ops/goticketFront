@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect } from 'react';
 
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { auth } from '@Server';
 import isValid from '@Helpers/isValid';
 import SignUpProfileScreen from '@Screens/SignUpProfileScreen';
@@ -38,8 +38,8 @@ const SignUpProfileContainer = ({ route }) => {
       return;
     }
 
-    const { ok, data, message } = await useQuery(
-      auth.signUp({...dataPerson, phone: phoneNumber})
+    const { ok, data, message } = await makeQuery(
+      auth.signUp({ ...dataPerson, phone: phoneNumber })
     );
 
     if (!ok) {

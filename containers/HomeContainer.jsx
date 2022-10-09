@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, View } from 'react-native';
 import { HomeCard, HomeCardSkeleton } from '@Components/Home/HomeCard';
 import { Wrapper } from '@Components/Wrapper';
-import useQuery from '@/hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { event } from '@/server';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
@@ -46,7 +46,7 @@ export const HomeContainer = () => {
             : {}),
         })
       : '';
-    const { data, message, ok } = await useQuery(event.getList(params));
+    const { data, message, ok } = await makeQuery(event.getList(params));
     if (!ok) {
       Toast.show({
         type: 'error',

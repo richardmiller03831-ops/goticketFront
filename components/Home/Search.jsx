@@ -1,12 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  FlatList
-} from 'react-native';
+import { Pressable, StyleSheet, View, FlatList } from 'react-native';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
 import arrowBackIcon from '@Assets/arrowBackIcon.svg';
@@ -20,7 +15,7 @@ import dayjs from 'dayjs';
 import { store, useSnapshot } from '@/globalState';
 
 import searchIcon from '@Assets/searchIcon.svg';
-import useQuery from '@/hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { event } from '@/server';
 import objectToQuery from '@Helpers/objectToQuery';
 import EventItem from '@Components/Event/EventItem';
@@ -30,11 +25,7 @@ const renderItem = ({ item }) => {
 
   return (
     <View style={{ marginBottom: 10, marginHorizontal: 15 }}>
-      <EventItem
-        event={
-          { ...item, date: formattedDate }
-        }
-      />
+      <EventItem event={{ ...item, date: formattedDate }} />
     </View>
   );
 };
@@ -43,7 +34,7 @@ export const HomeSearch = () => {
   const { selectedAddress, ...snapshot } = useSnapshot(store);
   const [selectedSort, setSelectedSort] = useState({
     label: 'relevance',
-    value: 'date'
+    value: 'date',
   });
 
   const [showBackdrop, setShowBackdrop] = useState(false);
@@ -55,19 +46,17 @@ export const HomeSearch = () => {
     const params = objectToQuery({
       sortBy: selectedSort.value,
       userLocation: `${selectedAddress?.location.lat}, ${selectedAddress?.location.lon}`,
-      query: searchText
+      query: searchText,
     });
 
     console.log(params);
 
-    const { message, ok, data } = await useQuery(
-      event.getList(params)
-    );
+    const { message, ok, data } = await makeQuery(event.getList(params));
 
     if (!ok) {
       Toast.show({
         type: 'error',
-        text1: message
+        text1: message,
       });
       return;
     }
@@ -76,7 +65,7 @@ export const HomeSearch = () => {
       name: event?.name,
       date: event?.endDate,
       location: event?.address,
-      demoLinks: event.demoLinks
+      demoLinks: event.demoLinks,
     }));
 
     setCards(mappedData);
@@ -102,8 +91,8 @@ export const HomeSearch = () => {
               styles.centeredItem,
               {
                 marginLeft: 'auto',
-                marginRight: 'auto'
-              }
+                marginRight: 'auto',
+              },
             ]}
           >
             <AppText style={{ marginRight: 6 }}>{selectedAddress.city}</AppText>
@@ -123,7 +112,7 @@ export const HomeSearch = () => {
               display: 'flex',
               flexDirection: 'row',
               justifyContent: 'space-between',
-              marginBottom: 20
+              marginBottom: 20,
             }}
           >
             <AppText weight={500}>
@@ -159,7 +148,7 @@ const styles = StyleSheet.create({
   centeredItem: {
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   headerNavigate: {
     width: '100%',
@@ -169,7 +158,7 @@ const styles = StyleSheet.create({
     paddingBottom: 25,
     position: 'absolute',
     zIndex: 2,
-    backgroundColor: 'white'
+    backgroundColor: 'white',
   },
 
   checkBoxWrapper: {
@@ -177,18 +166,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30
+    marginRight: 30,
   },
   checkBoxContainer: {
     width: '23.3%',
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30
+    marginRight: 30,
   },
   placeText: {
     color: '#BDBDBD',
-    fontSize: 14
+    fontSize: 14,
   },
 
   textInfo: {
@@ -198,6 +187,6 @@ const styles = StyleSheet.create({
     color: '#5B5B5B',
     lineHeight: 17,
     flexWrap: 'wrap',
-    maxWidth: '80%'
-  }
+    maxWidth: '80%',
+  },
 });

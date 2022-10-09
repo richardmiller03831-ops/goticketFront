@@ -5,7 +5,7 @@ import { PhoneNumberUtil } from 'google-libphonenumber';
 
 const libphonenumber = PhoneNumberUtil.getInstance();
 
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import SignIn from '@Screens/SignInScreen';
 import { auth } from '@Server';
 
@@ -23,9 +23,9 @@ const SignInContainer = () => {
       });
     }
 
-    const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
+    const { ok, data, message } = await makeQuery(auth.getCode(phoneNumber));
 
-    console.log('DATA 123', data);
+    console.log('DATA 123', ok, data, message);
 
     if (!ok) {
       Toast.show({

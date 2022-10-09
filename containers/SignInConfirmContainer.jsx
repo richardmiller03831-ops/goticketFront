@@ -3,7 +3,7 @@ import { useNavigation } from '@react-navigation/native';
 import React, { useEffect } from 'react';
 import Toast from 'react-native-toast-message';
 
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import SignInConfirmScreen from '@Screens/SignInConfirmScreen';
 import { auth } from '@/server';
 import { actions } from '@/actions';
@@ -23,9 +23,9 @@ const SignInConfirmContainer = ({ route }) => {
   }, [phoneNumber]);
 
   const handleConfirm = async (code) => {
-    const token = await messaging().getToken()
+    const token = await messaging().getToken();
 
-    const { ok, data, message } = await useQuery(
+    const { ok, data, message } = await makeQuery(
       auth.signIn(phoneNumber, Number(code), token)
     );
 
@@ -54,7 +54,7 @@ const SignInConfirmContainer = ({ route }) => {
   };
 
   const handleResendCode = async () => {
-    const { ok, data, message } = await useQuery(auth.getCode(phoneNumber));
+    const { ok, data, message } = await makeQuery(auth.getCode(phoneNumber));
 
     console.log('DATA', data);
 

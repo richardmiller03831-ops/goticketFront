@@ -1,11 +1,17 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { TabsCustom } from '@Components/Tabs';
 import { useNavigation } from '@react-navigation/native';
 import CardItem from '@Components/Profile/CardItem';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import Toast from 'react-native-toast-message';
 import { NextButton } from '@Components/NextButton';
 import { SearchBackdrop } from '@Components/Home/SearchBackdrop';
@@ -24,7 +30,7 @@ import unauthIcon from '@Assets/Unauth.svg';
 
 const EnumEvents = {
   DiscoverEvents: 'discoverEvents',
-  CreateEvents: 'createEvents'
+  CreateEvents: 'createEvents',
 };
 
 const AllEventsTab = ({ sort }) => {
@@ -59,11 +65,13 @@ const AllEventsTab = ({ sort }) => {
 
   const fetchData = async () => {
     setLoading(true);
-    const { data, ok, message } = await useQuery(ticket.getMyTickets());
-    const eventInTickets = data.map(item => item.event.id);
+    const { data, ok, message } = await makeQuery(ticket.getMyTickets());
+    const eventInTickets = data.map((item) => item.event.id);
     const uniqueEvent = [...new Set(favorites.concat(eventInTickets))];
-    const favoritesData = await Promise.all(uniqueEvent.map(item => useQuery(event.getList(`?id=${item}`))));
-    const favoritesDataMap = favoritesData.map(item => item.data);
+    const favoritesData = await Promise.all(
+      uniqueEvent.map((item) => makeQuery(event.getList(`?id=${item}`)))
+    );
+    const favoritesDataMap = favoritesData.map((item) => item.data);
 
     if (ok) {
       const newData = favoritesDataMap.map((item) => ({
@@ -76,14 +84,17 @@ const AllEventsTab = ({ sort }) => {
         role: isMe(item.creator?.id) ? 'owner' : '',
         finished: dayjs().isAfter(item.endDate),
         ticket: item.tickets[0],
-        requests: item.guests?.reduce((acc, next) => next.status = 'request' ? acc + 1 : acc, 0)
+        requests: item.guests?.reduce(
+          (acc, next) => (next.status = 'request' ? acc + 1 : acc),
+          0
+        ),
       }));
       setCards(newData);
       setLoading(false);
     } else {
       Toast.show({
         type: 'error',
-        text1: message
+        text1: message,
       });
       setLoading(false);
       navigation.navigate('TabNavigation');
@@ -96,24 +107,33 @@ const AllEventsTab = ({ sort }) => {
 
   if (!authorized) {
     return (
-      <InfoContainer imageType={'svg'} image={unauthIcon} title={'You need to sign in'}
-                     body={'To save events, buy tickets and leave reviews you need to sign in'} />
-    )
+      <InfoContainer
+        imageType={'svg'}
+        image={unauthIcon}
+        title={'You need to sign in'}
+        body={
+          'To save events, buy tickets and leave reviews you need to sign in'
+        }
+      />
+    );
   }
 
   return (
     <FlatList
       data={sortedCards}
       contentContainerStyle={{ minHeight: '100%' }}
-      ListEmptyComponent={<InfoContainer imageType={'svg'} image={emptyIcon} title={'You don’t have any events yet'}
-                                         body={'Вuy tickets and save events. Then you can find them here'} />}
-      refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
-      renderItem={({ item }) => (
-        <CardItem
-          key={item.id}
-          {...item}
+      ListEmptyComponent={
+        <InfoContainer
+          imageType={'svg'}
+          image={emptyIcon}
+          title={'You don’t have any events yet'}
+          body={'Вuy tickets and save events. Then you can find them here'}
         />
-      )}
+      }
+      refreshControl={
+        <RefreshControl refreshing={loading} onRefresh={fetchData} />
+      }
+      renderItem={({ item }) => <CardItem key={item.id} {...item} />}
     />
   );
 };
@@ -150,7 +170,7 @@ const MyEventsTab = ({ sort }) => {
 
   const fetchData = async () => {
     setLoading(true);
-    const { data, ok, message } = await useQuery(event.getMeEvents());
+    const { data, ok, message } = await makeQuery(event.getMeEvents());
 
     if (ok) {
       const newData = data.map((item) => ({
@@ -163,14 +183,17 @@ const MyEventsTab = ({ sort }) => {
         role: isMe(item.creator.id) ? 'owner' : '',
         finished: dayjs().isAfter(item.endDate),
         ticket: item.tickets[0],
-        requests: item.guests.reduce((acc, next) => next.status = 'request' ? acc + 1 : acc, 0)
+        requests: item.guests.reduce(
+          (acc, next) => (next.status = 'request' ? acc + 1 : acc),
+          0
+        ),
       }));
       setCards(newData);
       setLoading(false);
     } else {
       Toast.show({
         type: 'error',
-        text1: message
+        text1: message,
       });
       setLoading(false);
       navigation.navigate('TabNavigation');
@@ -185,15 +208,18 @@ const MyEventsTab = ({ sort }) => {
     <FlatList
       data={sortedCards}
       contentContainerStyle={{ minHeight: '100%' }}
-      ListEmptyComponent={<InfoContainer imageType={'svg'} image={emptyIcon} title={'You don’t have any events yet'}
-                                         body={'Create event and then you can find it here'} />}
-      refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
-      renderItem={({ item }) => (
-        <CardItem
-          key={item.id}
-          {...item}
+      ListEmptyComponent={
+        <InfoContainer
+          imageType={'svg'}
+          image={emptyIcon}
+          title={'You don’t have any events yet'}
+          body={'Create event and then you can find it here'}
         />
-      )}
+      }
+      refreshControl={
+        <RefreshControl refreshing={loading} onRefresh={fetchData} />
+      }
+      renderItem={({ item }) => <CardItem key={item.id} {...item} />}
     />
   );
 };
@@ -203,7 +229,7 @@ const containerStyle = {
   flexDirection: 'row-reverse',
   justifyContent: 'space-between',
   width: '100%',
-  marginBottom: '7%'
+  marginBottom: '7%',
 };
 
 const Events = () => {
@@ -212,7 +238,7 @@ const Events = () => {
   const [showBackdrop, setShowBackdrop] = useState(false);
   const [selectedSort, setSelectedSort] = useState({
     label: 'All',
-    value: 'all'
+    value: 'all',
   });
 
   const [radioButtons] = useState([
@@ -221,35 +247,35 @@ const Events = () => {
       label: 'All',
       value: 'all',
       containerStyle,
-      selected: true
+      selected: true,
     },
     {
       id: '2',
       label: 'Favorites',
       value: 'favorites',
-      containerStyle
+      containerStyle,
     },
     {
       id: '3',
       label: 'Past',
       value: 'past',
-      containerStyle
+      containerStyle,
     },
     {
       id: '4',
       label: 'Future',
       value: 'future',
-      containerStyle
-    }
+      containerStyle,
+    },
   ]);
 
   const [activeTab, setActiveTab] = useState({
     key: EnumEvents.DiscoverEvents,
-    value: 'Go discover events'
+    value: 'Go discover events',
   });
   const [routes] = React.useState([
     { key: 'allEvents', title: 'All events' },
-    { key: 'myEvents', title: 'My events' }
+    { key: 'myEvents', title: 'My events' },
   ]);
 
   const renderScene = ({ route }) => {
@@ -286,17 +312,20 @@ const Events = () => {
                 backgroundColor: '#FFF',
                 height: 20,
                 marginBottom: 20,
-                justifyContent: 'center'
+                justifyContent: 'center',
               }}
             >
-              <Pressable style={{ flexDirection: 'row', alignItems: 'flex-end' }} onPress={() => setShowBackdrop(true)}>
+              <Pressable
+                style={{ flexDirection: 'row', alignItems: 'flex-end' }}
+                onPress={() => setShowBackdrop(true)}
+              >
                 <AppText
                   style={{
                     color: '#000000',
                     fontSize: 18,
                     fontWeight: '700',
                     marginLeft: 'auto',
-                    marginRight: 'auto'
+                    marginRight: 'auto',
                   }}
                 >
                   Events
@@ -314,20 +343,22 @@ const Events = () => {
                 setActiveTab((prev) =>
                   index === 0
                     ? {
-                      key: EnumEvents.DiscoverEvents,
-                      value: 'Go discover events'
-                    }
+                        key: EnumEvents.DiscoverEvents,
+                        value: 'Go discover events',
+                      }
                     : {
-                      key: EnumEvents.CreateEvents,
-                      value: 'Create event'
-                    }
+                        key: EnumEvents.CreateEvents,
+                        value: 'Create event',
+                      }
                 )
               }
             />
           </View>
-          {authorized && <NextButton onPress={() => onClick(activeTab.key)}>
-            {activeTab.value}
-          </NextButton>}
+          {authorized && (
+            <NextButton onPress={() => onClick(activeTab.key)}>
+              {activeTab.value}
+            </NextButton>
+          )}
         </Wrapper>
 
         <SearchBackdrop
@@ -351,8 +382,8 @@ const styles = StyleSheet.create({
     lineHeight: 17,
     letterSpacing: 0.183471,
     textTransform: 'uppercase',
-    color: '#4F4F4F'
-  }
+    color: '#4F4F4F',
+  },
 });
 
 export default Events;

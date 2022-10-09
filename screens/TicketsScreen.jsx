@@ -3,7 +3,7 @@ import AppText from '@/components/AppText';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Wrapper } from '@/components/Wrapper';
-import useQuery from '@/hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { ticket as ticketQuery } from '@/server';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
@@ -89,7 +89,7 @@ const TicketsScreen = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, message, ok, status } = await useQuery(
+      const { data, message, ok, status } = await makeQuery(
         ticketQuery.getMyTickets()
       );
 
@@ -136,7 +136,7 @@ const TicketsScreen = () => {
             Tickets
           </AppText>
         </View>
-        {tickets.length ? (
+        {tickets && tickets.length ? (
           <FlatList
             renderItem={({ item }) => <TicketCard item={item} />}
             keyExtractor={(item) => item.id}

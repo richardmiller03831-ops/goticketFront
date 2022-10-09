@@ -11,7 +11,7 @@ import { Avatar } from '@Components/Profile/Avatar';
 import userIMG from '@Assets/User.png';
 import AppInput from '@Components/AppInput';
 import { NextButton } from '@Components/NextButton';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { profile } from '@Server';
 import Toast from 'react-native-toast-message';
 import { useNavigation, useTheme } from '@react-navigation/native';
@@ -84,7 +84,7 @@ const ProfileEdit = (props) => {
 
   const onSave = async () => {
     const { idCode: IDcode, birthday: birthdate, ...params } = values;
-    const { data, ok, message } = await useQuery(
+    const { data, ok, message } = await makeQuery(
       profile.updateProfile({ IDcode, birthdate, ...params })
     );
 

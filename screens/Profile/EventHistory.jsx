@@ -5,7 +5,7 @@ import { TabsCustom } from '@Components/Tabs';
 import { useNavigation } from '@react-navigation/native';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import Toast from 'react-native-toast-message';
 import { event } from '@/server';
 import dayjs from 'dayjs';
@@ -36,7 +36,7 @@ const AllEventsTab = (props) => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message } = await useQuery(event.geEvents());
+      const { data, ok, message } = await makeQuery(event.geEvents());
 
       if (ok) {
         const newData = data.map((item) => ({
@@ -114,7 +114,7 @@ const MyEventsTab = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message } = await useQuery(event.getMe());
+      const { data, ok, message } = await makeQuery(event.getMe());
 
       if (ok) {
         const newData = data.map((item) => ({

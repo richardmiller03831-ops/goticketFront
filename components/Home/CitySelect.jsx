@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList, Pressable, RefreshControl, StyleSheet, View } from 'react-native';
+import {
+  FlatList,
+  Pressable,
+  RefreshControl,
+  StyleSheet,
+  View,
+} from 'react-native';
 import { SvgXml } from 'react-native-svg';
 import AppText from '../AppText';
 import { HeaderNavigate } from '../Profile/HeaderNavigate';
@@ -13,7 +19,7 @@ import { Wrapper } from '@Components/Wrapper';
 import searchIcon from '@Assets/searchIcon.svg';
 import { Divider } from '@react-native-material/core';
 import { Button } from '@Components/UI';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { event } from '@/server';
 import Toast from 'react-native-toast-message';
 import { actions } from '@/actions';
@@ -24,11 +30,11 @@ const RenderItem = ({ item }) => {
 
   const handleSelectCity = () => {
     actions.setSelectedAddress(item);
-    navigation.goBack()
-  }
+    navigation.goBack();
+  };
 
   return (
-    <Pressable onPress={handleSelectCity} >
+    <Pressable onPress={handleSelectCity}>
       <View style={{ marginBottom: 20, paddingHorizontal: 26 }}>
         <View>
           <AppText weight={500} style={{ fontSize: 24 }}>
@@ -52,21 +58,23 @@ export const CitySelect = () => {
 
   const fetchData = async () => {
     setLoading(true);
-    const { data, message, ok } = await useQuery(event.getPopularLocations());
+    const { data, message, ok } = await makeQuery(event.getPopularLocations());
 
     if (!ok) {
       Toast.show({
         type: 'error',
-        text1: message
+        text1: message,
       });
     }
 
-    const fullData = await Promise.all(data.map(async  (item) => {
-      return await locationService.getAddressByCity(item)
-    }));
+    const fullData = await Promise.all(
+      data.map(async (item) => {
+        return await locationService.getAddressByCity(item);
+      })
+    );
 
     setPopularLocations(fullData);
-    setLoading(false)
+    setLoading(false);
   };
 
   useEffect(() => {
@@ -79,13 +87,16 @@ export const CitySelect = () => {
       if (status !== 'granted') {
         Toast.show({
           type: 'error',
-          text1: 'Permission to access location was denied'
+          text1: 'Permission to access location was denied',
         });
         return;
       }
 
       let location = await Location.getCurrentPositionAsync({});
-      const currentAddress = await locationService.getAddressByLocation({ lon: location.coords.longitude, lat: location.coords.latitude })
+      const currentAddress = await locationService.getAddressByLocation({
+        lon: location.coords.longitude,
+        lat: location.coords.latitude,
+      });
       actions.setSelectedAddress(currentAddress);
       navigation.goBack();
     } catch (error) {
@@ -106,8 +117,8 @@ export const CitySelect = () => {
             styles.centeredItem,
             {
               marginLeft: 'auto',
-              marginRight: 'auto'
-            }
+              marginRight: 'auto',
+            },
           ]}
         >
           <AppText>City</AppText>
@@ -122,7 +133,13 @@ export const CitySelect = () => {
           style={{ marginBottom: 20 }}
         />
 
-        <Button variant='text' onPress={getLocation} styleText={{ fontWeight: '400' }}>Use current location</Button>
+        <Button
+          variant='text'
+          onPress={getLocation}
+          styleText={{ fontWeight: '400' }}
+        >
+          Use current location
+        </Button>
 
         <Divider style={{ marginBottom: 28 }} />
 
@@ -132,8 +149,10 @@ export const CitySelect = () => {
       </Wrapper>
       <FlatList
         data={popularLocations}
-        renderItem={({item}) => <RenderItem item={item} />}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={fetchData} />}
+        renderItem={({ item }) => <RenderItem item={item} />}
+        refreshControl={
+          <RefreshControl refreshing={loading} onRefresh={fetchData} />
+        }
         style={{ opacity: loading ? 0.5 : 1 }}
         keyExtractor={(item) => item?.city}
       />
@@ -145,7 +164,7 @@ const styles = StyleSheet.create({
   centeredItem: {
     display: 'flex',
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   headerNavigate: {
     width: '100%',
@@ -155,7 +174,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: 2,
     backgroundColor: 'white',
-    marginBottom: 22
+    marginBottom: 22,
   },
 
   checkBoxWrapper: {
@@ -163,18 +182,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30
+    marginRight: 30,
   },
   checkBoxContainer: {
     width: '23.3%',
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 22,
-    marginRight: 30
+    marginRight: 30,
   },
   placeText: {
     color: '#BDBDBD',
-    fontSize: 14
+    fontSize: 14,
   },
 
   textInfo: {
@@ -182,6 +201,6 @@ const styles = StyleSheet.create({
     fontWeight: '400',
     fontSize: 12,
     lineHeight: 17,
-    color: '#5B5B5B'
-  }
+    color: '#5B5B5B',
+  },
 });

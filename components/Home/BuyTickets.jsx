@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  SafeAreaView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { SafeAreaView, StyleSheet, View } from 'react-native';
 import { NextButton } from '@Components/NextButton';
 import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import AppText from '@Components/AppText';
@@ -13,8 +9,9 @@ import { event } from '@/server';
 import GlobalLoader from '../GlobalLoader';
 import Toast from 'react-native-toast-message';
 import dayjs from 'dayjs';
-import RadioButton from "react-native-radio-buttons-group/lib/RadioButton";
+import RadioButton from 'react-native-radio-buttons-group/lib/RadioButton';
 import Card from '@Components/UI/Card/Card';
+import makeQuery from '@/helpers/makeQuery';
 
 export const BuyTickets = () => {
   const [tickets, setTickets] = useState([]);
@@ -24,7 +21,9 @@ export const BuyTickets = () => {
 
   useEffect(() => {
     (async () => {
-      const { data, message } = await event.getTickets(params.event.id);
+      const { data, message } = await makeQuery(
+        event.getTickets(params.event.id)
+      );
 
       if (!data) {
         Toast.show({
@@ -34,18 +33,24 @@ export const BuyTickets = () => {
         return;
       }
 
+      console.log('data', data);
+
       setTickets(data);
       setSelectTicket(data[0]);
     })();
   }, [params.event]);
 
-
-  const locationAndTime = params && `${params.event.address.split(', ')[0]}... - ${dayjs(params.event.startDate).format('MMM D, HH:mm')}`;
-  const salesEnd = params && dayjs(params.event.endDate).format(`MMM D,YYYY HH:mm`)
+  const locationAndTime =
+    params &&
+    `${params.event.address.split(', ')[0]}... - ${dayjs(
+      params.event.startDate
+    ).format('MMM D, HH:mm')}`;
+  const salesEnd =
+    params && dayjs(params.event.endDate).format(`MMM D,YYYY HH:mm`);
 
   const onSelectTicket = (ticket) => {
     setSelectTicket(ticket);
-  }
+  };
 
   if (!tickets.length) {
     return <GlobalLoader />;
@@ -54,7 +59,11 @@ export const BuyTickets = () => {
   return (
     <SafeAreaView>
       <View style={styles.container}>
-        <HeaderNavigate style={styles.headerNavigate} onBack={() => navigation.goBack()} arrowBack >
+        <HeaderNavigate
+          style={styles.headerNavigate}
+          onBack={() => navigation.goBack()}
+          arrowBack
+        >
           <AppText
             style={{
               color: '#000000',
@@ -66,17 +75,15 @@ export const BuyTickets = () => {
           >
             Select tickets
           </AppText>
-          <AppText>
-            1/3
-          </AppText>
+          <AppText>1/3</AppText>
         </HeaderNavigate>
         <Wrapper style={styles.wrapper}>
           <View style={styles.textContainer}>
             <View>
-              <AppText weight={500}>
-                {locationAndTime}
+              <AppText weight={500}>{locationAndTime}</AppText>
+              <AppText size={16} weight={700} style={{ marginVertical: 5 }}>
+                {params.event.name}
               </AppText>
-              <AppText size={16} weight={700} style={{ marginVertical: 5 }}>{params.event.name}</AppText>
               <AppText>Sales end {salesEnd}</AppText>
             </View>
           </View>
@@ -85,9 +92,13 @@ export const BuyTickets = () => {
               <View style={styles.ticket}>
                 <View>
                   <AppText style={styles.bold}>{ticket.name}</AppText>
-                  <AppText style={styles.textLight}>Tikcets: {ticket.currentCount}/{ticket.totalCount}</AppText>
+                  <AppText style={styles.textLight}>
+                    Tikcets: {ticket.currentCount}/{ticket.totalCount}
+                  </AppText>
                   <View style={styles.inlineText}>
-                    <AppText style={styles.bold}>$ {ticket.currentPrice}</AppText>
+                    <AppText style={styles.bold}>
+                      $ {ticket.currentPrice}
+                    </AppText>
                     <AppText style={styles.default}>
                       {' '}
                       + ${ticket.serviceCharge} Fee
@@ -95,7 +106,12 @@ export const BuyTickets = () => {
                   </View>
                 </View>
                 <View>
-                  <RadioButton color={'#FF9100'} id={ticket.id} selected={ticket.id === selectTicket?.id} onClick={() => onSelectTicket(ticket)} />
+                  <RadioButton
+                    color={'#FF9100'}
+                    id={ticket.id}
+                    selected={ticket.id === selectTicket?.id}
+                    onClick={() => onSelectTicket(ticket)}
+                  />
                 </View>
               </View>
             ))}
@@ -104,7 +120,10 @@ export const BuyTickets = () => {
         <NextButton
           style={styles.button}
           onPress={() =>
-            navigation.navigate('BuyTickets2', { event: params.event, tickets: [selectTicket] })
+            navigation.navigate('BuyTickets2', {
+              event: params.event,
+              tickets: [selectTicket],
+            })
           }
         >
           Next
@@ -135,7 +154,7 @@ const styles = StyleSheet.create({
   textContainer: {
     padding: 16,
     backgroundColor: '#FFDBAA',
-    borderRadius: 15
+    borderRadius: 15,
   },
   inlineText: {
     flexDirection: 'row',
@@ -153,13 +172,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     paddingHorizontal: 15,
     marginVertical: 15,
-    borderRadius: 15
+    borderRadius: 15,
   },
   ticket: {
     paddingVertical: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   bold: {
     lineHeight: 22,
@@ -181,6 +200,6 @@ const styles = StyleSheet.create({
   },
   textLight: {
     color: '#999999',
-    marginVertical: 3
-  }
+    marginVertical: 3,
+  },
 });

@@ -1,12 +1,12 @@
 import { useNavigation, useTheme } from '@react-navigation/native';
-import React , {useEffect , useState}  from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import AppText from '@Components/AppText';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { Params, ParamsSkeleton } from '@Components/Profile/Params';
 import { SwitchButton } from '@Components/SwitchButton';
 import { Wrapper } from '@Components/Wrapper';
-import {user as userRequest} from "@/server";
+import { user as userRequest } from '@/server';
 
 export const ParamsContainer = () => {
   const navigation = useNavigation();
@@ -15,31 +15,31 @@ export const ParamsContainer = () => {
   const theme = useTheme();
   useEffect(() => {
     (async () => {
-        setLoading(true);
-        const { data, ok, message, status } = await useQuery(
-          userRequest.getUser()
-        );
+      setLoading(true);
+      const { data, ok, message, status } = await makeQuery(
+        userRequest.getUser()
+      );
 
-        if (ok) {
-          console.log('ffafs');
-            setUser(data);
-            const newData = data.map((item) => ({
-              address: item.address,
-            }));
-            setInformation(newData);
-            return;
-        }
-        if (status === 401) {
-            setLoading(false);
-            return;
-        }
+      if (ok) {
+        console.log('ffafs');
+        setUser(data);
+        const newData = data.map((item) => ({
+          address: item.address,
+        }));
+        setInformation(newData);
+        return;
+      }
+      if (status === 401) {
         setLoading(false);
-        Toast.show({
-            type: 'error',
-            text1: message,
-        });
-      
-        navigation.navigate('TabNavigation');
+        return;
+      }
+      setLoading(false);
+      Toast.show({
+        type: 'error',
+        text1: message,
+      });
+
+      navigation.navigate('TabNavigation');
     })();
     console.log(information);
   }, []);

@@ -1,5 +1,5 @@
 import { NotAuthorized } from '@/components/NotAuthorized';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useNavigation } from '@react-navigation/native';
 import ProfileScreen, {
@@ -23,7 +23,7 @@ const ProfileContainer = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, ok, message, status } = await useQuery(
+      const { data, ok, message, status } = await makeQuery(
         userRequest.getUserProfile()
       );
 

@@ -8,7 +8,7 @@ import { HeaderNavigate } from '@Components/Profile/HeaderNavigate';
 import { QRInfo, StatusColor, StatusName } from '@Screens/QRScaner/QRInfo';
 import { BarCodeScanner } from 'expo-barcode-scanner';
 import { NextButton } from '@Components/NextButton';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { guest as guestRequest } from '@/server';
 import Toast from 'react-native-toast-message';
 
@@ -35,7 +35,7 @@ const QRScaner = () => {
         ok,
         message,
         status,
-      } = await useQuery(guestRequest.getById(data));
+      } = await makeQuery(guestRequest.getById(data));
 
       if (guest.length || !!guest) {
         Toast.show({

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Wrapper } from '@Components/Wrapper';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import { ticket as ticketQuery } from '@/server';
 import Toast from 'react-native-toast-message';
 import GlobalLoader from '@Components/GlobalLoader';
@@ -22,9 +22,11 @@ const TicketsScreen = () => {
   useEffect(() => {
     (async () => {
       setLoading(true);
-      const { data, message, ok, status } = await useQuery(
+      const { data, message, ok, status } = await makeQuery(
         ticketQuery.getMyTickets()
       );
+
+      console.log('data', data, message, ok, status);
       if (!ok) {
         setLoading(false);
         if (status === 401) {
@@ -35,6 +37,7 @@ const TicketsScreen = () => {
           type: 'error',
           text1: message,
         });
+        return;
       }
 
       setTickets(data);
@@ -96,7 +99,7 @@ const TicketsScreen = () => {
           }}
           title='Tickets'
         />
-        {tickets.length ? (
+        {tickets && tickets.length ? (
           <FlatList
             renderItem={({ item }) => (
               <TicketCard

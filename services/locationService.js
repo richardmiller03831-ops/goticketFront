@@ -1,17 +1,17 @@
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import axios from 'axios';
 
 const getAddressByCity = async (city) => {
-  const {
-    data,
-    ok,
-    message
-  } = await useQuery(axios.get(`https://us1.locationiq.com/v1/search?key=pk.77a0ccca9b33810bdc977e150c92d408&q=${city}&format=json`));
+  const { data, ok, message } = await makeQuery(
+    axios.get(
+      `https://us1.locationiq.com/v1/search?key=pk.77a0ccca9b33810bdc977e150c92d408&q=${city}&format=json`
+    )
+  );
 
   if (!ok) {
     Toast.show({
       type: 'error',
-      text1: message
+      text1: message,
     });
 
     return;
@@ -23,22 +23,22 @@ const getAddressByCity = async (city) => {
     country: candidateData.display_name.split(',').slice(-2).join(', '),
     location: {
       lat: candidateData.lat,
-      lon: candidateData.lon
-    }
+      lon: candidateData.lon,
+    },
   };
 };
 
 const getAddressByLocation = async ({ lat, lon }) => {
-  const {
-    data,
-    ok,
-    message
-  } = await useQuery(axios.get(`https://us1.locationiq.com/v1/reverse?key=pk.77a0ccca9b33810bdc977e150c92d408&lon=${lon}&lat=${lat}&format=json`));
+  const { data, ok, message } = await makeQuery(
+    axios.get(
+      `https://us1.locationiq.com/v1/reverse?key=pk.77a0ccca9b33810bdc977e150c92d408&lon=${lon}&lat=${lat}&format=json`
+    )
+  );
 
   if (!ok) {
     Toast.show({
       type: 'error',
-      text1: message
+      text1: message,
     });
 
     return;
@@ -49,12 +49,12 @@ const getAddressByLocation = async ({ lat, lon }) => {
     country: data.address.country,
     location: {
       lat: data.lat,
-      lon: data.lon
-    }
+      lon: data.lon,
+    },
   };
 };
 
 export default {
   getAddressByCity,
-  getAddressByLocation
-}
+  getAddressByLocation,
+};

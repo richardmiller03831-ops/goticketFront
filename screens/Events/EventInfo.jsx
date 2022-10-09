@@ -16,25 +16,25 @@ import GlobalLoader from '@Components/GlobalLoader';
 import useUser from '@Hooks/useUser';
 import crash from '@Assets/crashIMG.png';
 import { Like } from '@Components/Like';
-import useQuery from '@Hooks/useQuery';
+import makeQuery from '@/helpers/makeQuery';
 import useFavorites from '@Hooks/useFavorites';
 
 const reviewsMocks = [
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
-  }
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
+  },
 ];
 
 const EventInfo = ({ route, ...props }) => {
@@ -43,7 +43,7 @@ const EventInfo = ({ route, ...props }) => {
   const { isMe } = useUser();
 
   const fetchData = async () => {
-    const { data, ok, message } = await useQuery(
+    const { data, ok, message } = await makeQuery(
       event.getList(`?id=${eventId}`)
     );
     console.log({ data, ok, message });
@@ -59,7 +59,10 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
-      demoLinks: data.demoLinks.map((element, index) => ({ id: index, img: staticFile.getStatic(element) })),
+      demoLinks: data.demoLinks.map((element, index) => ({
+        id: index,
+        img: staticFile.getStatic(element),
+      })),
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
@@ -67,7 +70,7 @@ const EventInfo = ({ route, ...props }) => {
       finished: dayjs().isAfter(data.endDate),
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
-      role: isMe(data.creator.id) ? 'owner' : ''
+      role: isMe(data.creator.id) ? 'owner' : '',
     });
   };
 
@@ -79,18 +82,18 @@ const EventInfo = ({ route, ...props }) => {
   const { getLike, toggleLike } = useFavorites(eventId);
 
   if (!eventInfo) {
-    return (
-        <GlobalLoader />
-    );
+    return <GlobalLoader />;
   }
 
   return (
     <ScrollView>
       <View style={styles.imageContainer}>
-        <Like isActive={getLike()} onPress={toggleLike} style={{ marginTop: 20 }} />
-        <ContentSlider
-          images={eventInfo.demoLinks || []}
+        <Like
+          isActive={getLike()}
+          onPress={toggleLike}
+          style={{ marginTop: 20 }}
         />
+        <ContentSlider images={eventInfo.demoLinks || []} />
       </View>
       <SafeAreaView>
         <Wrapper style={styles.eventInfo}>
@@ -100,22 +103,32 @@ const EventInfo = ({ route, ...props }) => {
             avatar={eventInfo.organizerAvatar}
           />
           <View style={styles.infoContainer}>
-            <AppText style={[styles.boldText, { marginBottom: 10 }]} weight={700}>{eventInfo.name}</AppText>
+            <AppText
+              style={[styles.boldText, { marginBottom: 10 }]}
+              weight={700}
+            >
+              {eventInfo.name}
+            </AppText>
             <View style={styles.infoItem}>
               <View style={styles.infoItemIcon}>
                 <SvgXml xml={locationIcon} />
               </View>
-              <AppText weight={500} size={12}>{eventInfo.addressShort}</AppText>
+              <AppText weight={500} size={12}>
+                {eventInfo.addressShort}
+              </AppText>
             </View>
             <View style={styles.infoItem}>
               <View style={styles.infoItemIcon}>
                 <SvgXml xml={timeIcon} />
               </View>
-              <AppText weight={500} size={12}>{eventInfo.timeStart}</AppText>
+              <AppText weight={500} size={12}>
+                {eventInfo.timeStart}
+              </AppText>
             </View>
             <View>
               <AppText
-                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}>
+                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}
+              >
                 {eventInfo.fullDescription}
               </AppText>
             </View>
@@ -123,12 +136,10 @@ const EventInfo = ({ route, ...props }) => {
           <View>
             {myEvent ? (
               <ManageEvent {...eventInfo} />
+            ) : eventInfo.finished ? (
+              <></>
             ) : (
-              eventInfo.finished ? (
-                <></>
-              ) : (
-                <BuyTicket {...eventInfo} />
-              )
+              <BuyTicket {...eventInfo} />
             )}
           </View>
         </Wrapper>
@@ -146,7 +157,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 30,
     borderTopLeftRadius: 30,
     backgroundColor: '#fff',
-    paddingVertical: 20
+    paddingVertical: 20,
   },
   imageContainer: {
     backgroundColor: '#ddd',
@@ -154,11 +165,11 @@ const styles = StyleSheet.create({
     height: 300,
   },
   infoContainer: {
-    marginVertical: 20
+    marginVertical: 20,
   },
   infoItem: {
     flexDirection: 'row',
-    marginTop: 5
+    marginTop: 5,
   },
   infoItemIcon: {
     width: 25,
@@ -170,7 +181,7 @@ const styles = StyleSheet.create({
     color: '#4F4F4F',
     fontWeight: '500',
     fontSize: 20,
-    lineHeight: 19
+    lineHeight: 19,
   },
 
   textInfo: {

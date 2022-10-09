@@ -3,7 +3,7 @@ import { store } from '@/globalState';
 import { setToken } from '@/token';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const useQuery = async (query) => {
+const makeQuery = async (query) => {
   try {
     const res = await query;
 
@@ -18,9 +18,9 @@ const useQuery = async (query) => {
     );
     if (error?.response?.status === 401) {
       if (store.accessToken && store.authorized) {
-      await AsyncStorage.removeItem('accessToken');
-      actions.setAccessToken(null);
-      setToken(false);
+        await AsyncStorage.removeItem('accessToken');
+        actions.setAccessToken(null);
+        setToken(false);
       }
     }
 
@@ -33,4 +33,4 @@ const useQuery = async (query) => {
   }
 };
 
-export default useQuery;
+export default makeQuery;
