@@ -10,7 +10,7 @@ const InputIcon = ({ icon }) => (
   <View style={styles.searchIcon}>{!!icon && <SvgXml xml={icon} />}</View>
 );
 
-const GoogleInput = ({ placeholder }) => {
+const GoogleInput = ({ placeholder , setLocation }) => {
   return (
     <View style={[{ backgroundColor: '#fff' }, styles.inputWrapper]}>
       <ScrollView
@@ -21,14 +21,9 @@ const GoogleInput = ({ placeholder }) => {
       >
         <GooglePlacesAutocomplete
           placeholder={placeholder}
-          textInputProps={{
-            onBlur: () => {
-              console.warn('Blur');
-            },
-          }}
           onPress= {(data, details = null) => {
             const { lat, lng } = details.geometry.location;
-            console.log(lat);
+            setLocation(lat , lng);
              }}
           // listViewDisplayed={true}
           fetchDetails={true}

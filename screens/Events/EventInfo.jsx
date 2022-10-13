@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, TouchableOpacity } from 'react-native';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
 import Person from '@Components/Person';
@@ -23,18 +23,18 @@ const reviewsMocks = [
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
   },
   {
     name: 'Petro Ivanov',
     date: '11/11/2022 11:00',
-    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed'
-  }
+    text: 'Vestibulum lorem sed risus ultricies tristique nulla aliquet. Tortor condimentum laciniaquis vel eros donec tortor condimentum. Vestibulum lorem sed',
+  },
 ];
 
 const EventInfo = ({ route, ...props }) => {
@@ -67,7 +67,7 @@ const EventInfo = ({ route, ...props }) => {
       finished: dayjs().isAfter(data.endDate),
       guestsCount: data.guests.length || 0,
       reviewsCount: 0,
-      role: isMe(data.creator.id) ? 'owner' : ''
+      role: isMe(data.creator.id) ? 'owner' : '',
     });
   };
 
@@ -79,50 +79,61 @@ const EventInfo = ({ route, ...props }) => {
   const { getLike, toggleLike } = useFavorites(eventId);
 
   if (!eventInfo) {
-    return (
-        <GlobalLoader />
-    );
+    return <GlobalLoader />;
   }
 
   return (
     <ScrollView>
       <View style={styles.imageContainer}>
-        <Like isActive={getLike()} onPress={toggleLike} style={{ marginTop: 20 }} />
-        <ContentSlider
-          images={eventInfo.demoLinks || []}
-          size={'large'}
+        <Like
+          isActive={getLike()}
+          onPress={toggleLike}
+          style={{ marginTop: 20 }}
         />
+        <ContentSlider images={eventInfo.demoLinks || []} size={'large'} />
       </View>
       <SafeAreaView>
         <Wrapper style={styles.eventInfo}>
-          <Person
-            status={'Organizer'}
-            name={eventInfo.organizer}
-            avatar={eventInfo.organizerAvatar}
-          />
+          <TouchableOpacity onPress={() => navigation.navigate('OrganizerProfile', { eventId: eventId })}>
+            <Person
+              status={'Organizer'}
+              name={eventInfo.organizer}
+              avatar={eventInfo.organizerAvatar}
+            />
+          </TouchableOpacity>
           <View style={styles.infoContainer}>
-            <AppText style={[styles.boldText, { marginBottom: 10 }]} weight={700}>{eventInfo.name}</AppText>
+            <AppText
+              style={[styles.boldText, { marginBottom: 10 }]}
+              weight={700}
+            >
+              {eventInfo.name}
+            </AppText>
             <View style={styles.infoItem}>
               <View style={styles.infoItemIcon}>
                 <SvgXml xml={locationIcon} />
               </View>
-              <AppText weight={500} size={12}>{eventInfo.addressShort}</AppText>
+              <AppText weight={500} size={12}>
+                {eventInfo.addressShort}
+              </AppText>
             </View>
             <View style={styles.infoItem}>
               <View style={styles.infoItemIcon}>
                 <SvgXml xml={timeIcon} />
               </View>
-              <AppText weight={500} size={12}>{eventInfo.timeStart}</AppText>
+              <AppText weight={500} size={12}>
+                {eventInfo.timeStart}
+              </AppText>
             </View>
             <View>
               <AppText
-                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}>
+                style={[styles.textInfo, { fontSize: 14, marginTop: 15 }]}
+              >
                 {eventInfo.fullDescription}
               </AppText>
             </View>
           </View>
           <View>
-            {myEvent ? (
+          {myEvent ? (
               <ManageEvent {...eventInfo} />
             ) : (
               eventInfo.finished ? (
@@ -147,7 +158,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 30,
     borderTopLeftRadius: 30,
     backgroundColor: '#fff',
-    paddingVertical: 20
+    paddingVertical: 20,
   },
   imageContainer: {
     backgroundColor: '#ddd',
@@ -155,11 +166,11 @@ const styles = StyleSheet.create({
     height: 300,
   },
   infoContainer: {
-    marginVertical: 20
+    marginVertical: 20,
   },
   infoItem: {
     flexDirection: 'row',
-    marginTop: 5
+    marginTop: 5,
   },
   infoItemIcon: {
     width: 25,
@@ -171,7 +182,7 @@ const styles = StyleSheet.create({
     color: '#4F4F4F',
     fontWeight: '500',
     fontSize: 20,
-    lineHeight: 19
+    lineHeight: 19,
   },
 
   textInfo: {

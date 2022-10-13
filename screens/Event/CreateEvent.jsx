@@ -46,12 +46,14 @@ const EventInput = ({
   label,
   onChangeText,
   value,
+  inputProps,
   textAlignVertical,
   onEndEditing,
   onFocus,
 }) => (
   <AppInput
     multiline={multiline}
+    inputProps={inputProps}
     onEndEditing={onEndEditing}
     numberOfLines={numberOfLines}
     onFocus={onFocus}
@@ -143,11 +145,15 @@ const CreateEvent = () => {
   const [endDate, setEndDate] = useState(new Date());
   const [startDateString, setStartDateString] = useState('');
   const [endDateString, setEndDateString] = useState('');
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState({
+    lat: '',
+    lon: '',
+  });
   const [description, setDescription] = useState('');
   const [minAge, setMinAge] = useState('');
   const [isPrivate, setIsPrivate] = useState(false);
   const [bankAccounts, setBankAccounts] = useState([]);
+  const [canBeBooked , setCanBeBooked] = useState(true);
   const [ticketTypes, setTicketTypes] = useState([
     {
       id: 1,
@@ -199,6 +205,9 @@ const CreateEvent = () => {
   const clickValid = (filed) => {
     setValidationClick((prev) => ({ ...prev, [filed]: true }));
   };
+  const setLocation = (lat , lon) => {
+     setAddress({lat:lat , lon:lon});
+  };
 
   const checkValid = (filed , bool) => {
     setValidationCheck((prev) => ({ ...prev, [filed]: bool }));
@@ -233,6 +242,7 @@ const CreateEvent = () => {
   };
 
   const changeTicketType = (id, inputName, value) => {
+    console.log(id);
     setTicketTypes((prev) =>
       prev.map((item) =>
         item.id === id ? { ...item, [inputName]: value } : item
@@ -289,11 +299,11 @@ const CreateEvent = () => {
       regularCount: ticket.regularQuantity,
       totalCount: ticket.regularQuantity,
       lastChanceQuantity: ticket.lastQuantity,
-    }));
+      canBeBooked: canBeBooked,
 
+    }));
     const coupons = [];
     const editors = [];
-
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
    if(name.length > 0 && startDateString.length > 0 && endDateString.length > 0 
@@ -306,8 +316,7 @@ const CreateEvent = () => {
     const res = useQuery(
       event.create({
         name,
-        description,
-        description,
+        fullDescription: description,
         startDate: parsedStartDate,
         endDate: parsedEndDate,
         files: filesToUpload,
@@ -317,7 +326,7 @@ const CreateEvent = () => {
         isPrivate,
         undefined,
         requiredOptions,
-        location, // todo change hardcode
+        location: address, 
         tickets,
         coupons,
         editors,
@@ -560,7 +569,7 @@ const CreateEvent = () => {
                   <AppText style={[{width: '49%'} , styles.errorText]}>{validationString.endDate}</AppText>
                 }
                   </View>
-                  <GoogleInput placeholder='Address' />
+                  <GoogleInput placeholder='Address' setLocation={setLocation} />
                   {( address.length <= 0 && validationClick.address) &&
                   <AppText style={styles.errorText}>{validationString.address}</AppText>
                    }
@@ -578,6 +587,7 @@ const CreateEvent = () => {
                   />
                   <EventInput
                     styleInput={{ marginVertical: 0 }}
+                    inputProps={{ keyboardType: 'numeric' }}
                     label='Min age'
                     onChangeText={setMinAge}
                     value={minAge}
@@ -591,6 +601,7 @@ const CreateEvent = () => {
                   {bankAccounts.map((account) => (
                     <EventInput
                       key={account.id}
+                      inputProps={{ keyboardType: 'numeric' }}
                       label='Bank account'
                       onChangeText={(text) =>
                         onBankAccountInputChange(account.id, text)
@@ -728,6 +739,7 @@ const CreateEvent = () => {
                       <TicketsSubtitle>Early Bird</TicketsSubtitle>
                       <EventInput
                         label='Price'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'earlyPrice', text)
                         }
@@ -736,6 +748,7 @@ const CreateEvent = () => {
 
                       <EventInput
                         label='Quantity'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'earlyQuantity', text)
                         }
@@ -746,6 +759,7 @@ const CreateEvent = () => {
                       <TicketsSubtitle>Regular</TicketsSubtitle>
                       <EventInput
                         label='Price'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'regularPrice', text)
                         }
@@ -757,6 +771,7 @@ const CreateEvent = () => {
                 }
                       <EventInput
                         label='Quantity'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'regularQuantity', text)
                         }
@@ -771,6 +786,7 @@ const CreateEvent = () => {
                       <TicketsSubtitle>Last Chance</TicketsSubtitle>
                       <EventInput
                         label='Price'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'lastPrice', text)
                         }
@@ -778,6 +794,7 @@ const CreateEvent = () => {
                       />
                       <EventInput
                         label='Quantity'
+                        inputProps={{ keyboardType: 'numeric' }}
                         onChangeText={(text) =>
                           changeTicketType(type.id, 'lastQuantity', text)
                         }
@@ -837,6 +854,8 @@ const CreateEvent = () => {
                 <Line />
                 <View style={{ marginBottom: 16 }}>
                   <ContentWithSwitchButton
+                    active={!canBeBooked}
+                    setActive={setCanBeBooked}
                     title='Only Card Payment'
                     text='If the switch is on, users will not be able to book tickets and pay for them in cash'
                   />

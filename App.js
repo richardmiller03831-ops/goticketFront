@@ -9,7 +9,7 @@ import { useEffect, useState } from 'react';
 import Toast from 'react-native-toast-message';
 import ErrorBoundary from 'react-native-error-boundary';
 import * as Location from 'expo-location';
-
+import SplashScreen from 'react-native-splash-screen'
 import {
   useFonts,
   Roboto_400Regular,
@@ -107,6 +107,10 @@ const App = () => {
     Roboto_400Regular,
     Roboto_500Medium,
     Roboto_700Bold
+  });
+
+  useEffect(() => {
+    SplashScreen.hide();
   });
 
   useEffect(() => {
