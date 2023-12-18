@@ -59,14 +59,8 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
-<<<<<<< HEAD
-      demoLinks: data.demoLinks.map((element, index) => ({
-        id: index,
-        img: staticFile.getStatic(element),
-      })),
-=======
+
       demoLinks: imagesToSliderData(data.demoLinks),
->>>>>>> final
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
@@ -97,11 +91,7 @@ const EventInfo = ({ route, ...props }) => {
           onPress={toggleLike}
           style={{ marginTop: 20 }}
         />
-<<<<<<< HEAD
-        <ContentSlider images={eventInfo.demoLinks || []} />
-=======
         <ContentSlider images={eventInfo.demoLinks || []} size={'large'} />
->>>>>>> final
       </View>
       <SafeAreaView>
         <Wrapper style={styles.eventInfo}>
