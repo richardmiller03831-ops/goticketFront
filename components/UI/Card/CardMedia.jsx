@@ -7,15 +7,15 @@ import { staticFile } from '@/server';
 export const imagesToSliderData = (images) => {
   return images.map((image, index) => ({
     id: index,
-    img: staticFile.getStatic(image)
+    img: image.includes('youtube') ? image : staticFile.getStatic(image)
   }));
 };
 
-const CardMedia = ({ images, style, dotStyle, disable = false }) => {
+const CardMedia = ({ images, style, dotStyle, disable = false, size }) => {
   return (
     <View style={[{ opacity: disable ? 0.5 : 1 }, style]}>
       <View>
-        <ContentSlider dotStyle={dotStyle} images={imagesToSliderData(images)} />
+        <ContentSlider size={size} dotStyle={dotStyle} images={imagesToSliderData(images)} />
       </View>
     </View>
   );

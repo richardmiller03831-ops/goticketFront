@@ -4,7 +4,6 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen from '@Screens/HomeScreen';
 import TicketsScreen from '@Screens/Tikets/TicketsScreen';
 import AppText from '@Components/AppText';
-
 import ProfileContainer from '@Containers/Profile/ProfileContainer';
 import { SvgXml } from 'react-native-svg';
 import Events from '@Screens/Events/Events';

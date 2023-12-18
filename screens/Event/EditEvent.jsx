@@ -106,34 +106,43 @@ const Line = ({ style }) => (
 
 const EditEvent = ({ route }) => {
   const { eventId } = route.params;
-  const [validationString, setValidationString] = useState({
-    name: 'Name is required',
-    startDate: 'Start date is required',
-    endDate: 'End date is required',
-    bank: 'Bank account is required',
-    address: 'Address is required',
-    typeEvent: 'Type of event is required',
-    typeTickets: 'Type of tickets is required',
-    typeName: 'Type of name is required',
-    regularPrice: 'Regular price is required',
-    regularCount: 'Regular price is required',
-  });
-  const [validationClick, setValidationClick] = useState({
-    name: false,
-    startDate: false,
-    endDate: false,
-    bank: false,
-    address: false,
-    typeEvent: false,
-    typeTickets: false,
-    typeName: false,
-    regularPrice: false,
-    regularCount: false,
-  });
-  const [validationCheck, setValidationCheck] = useState({
-    bank: false,
-    typeEvent: false,
-  });
+
+  const [name, setName] = useState('');
+  const [validationString, setValidationString] = useState(
+    {
+      name: 'Name is required',
+      startDate: 'Start date is required',
+      endDate: 'End date is required',
+      bank: 'Bank account is required',
+      address: 'Address is required',
+      typeEvent: 'Type of event is required',
+      typeTickets: 'Type of tickets is required',
+      typeName: 'Type of name is required',
+      regularPrice: 'Regular price is required',
+      regularCount: 'Regular count is required',
+    }
+);
+  const [validationClick, setValidationClick] = useState(
+    {
+      name: false,
+      startDate: false,
+      endDate: false,
+      bank: false,
+      address: false,
+      typeEvent: false,
+      typeTickets: false,
+      typeName: false,
+      regularPrice: false,
+      regularCount: false,
+    }
+  );
+  const [validationCheck, setValidationCheck] = useState(
+    {
+      bank: false,
+      typeEvent: false,
+    }
+  );
+
   const [startDateOpen, setStartDateOpen] = useState(false);
   const [endDateOpen, setEndDateOpen] = useState(false);
   const [startDate, setStartDate] = useState(new Date());
@@ -291,47 +300,41 @@ const EditEvent = ({ route }) => {
       totalCount: ticket.regularQuantity,
       lastChanceQuantity: ticket.lastQuantity,
     }));
-
+    console.log(eventId);
     const coupons = [];
     const editors = [];
 
     const parsedStartDate = new Date(startDate).toISOString();
     const parsedEndDate = new Date(endDate).toISOString();
 
-    if (
-      name.length > 0 &&
-      startDateString.length > 0 &&
-      endDateString.length > 0 &&
-      typeBoolean &&
-      bankBoolean &&
-      ticketTypes[0].type.length > 0 &&
-      ticketTypes[0].name.length > 0 &&
-      ticketTypes[0].regularPrice.length > 0 &&
-      ticketTypes[0].regularQuantity.length > 0
-    ) {
-      const res = makeQuery(
-        event.edit({
-          name,
-          description,
-          description,
-          startDate: parsedStartDate,
-          endDate: parsedEndDate,
-          files: filesToUpload,
-          type: eventType,
-          bank: bankAccounts.map((account) => account.value), // todo change that code to bankAccounts
-          address,
-          isPrivate,
-          undefined,
-          requiredOptions,
-          location, // todo change hardcode
-          tickets,
-          coupons,
-          editors,
-          id: eventId,
-        })
-      );
-      navigation.navigate('Home');
-    }
+
+    if(name.length > 0 && startDateString.length > 0 && endDateString.length > 0 
+      && typeBoolean && bankBoolean
+      && ticketTypes[0].type.length > 0 && ticketTypes[0].name.length > 0 
+      && ticketTypes[0].regularPrice.length > 0 
+      && ticketTypes[0].regularQuantity.length > 0) {
+    const res = useQuery(
+      event.edit({
+        name,
+        description,
+        description,
+        startDate: parsedStartDate,
+        endDate: parsedEndDate,
+        files: filesToUpload,
+        type: eventType,
+        bank: bankAccounts.map((account) => account.value), // todo change that code to bankAccounts
+        address,
+        isPrivate,
+        undefined,
+        requiredOptions,
+        location, // todo change hardcode
+        tickets,
+        coupons,
+        editors,
+        id: eventId,
+      })
+    );
+   }
   };
 
   const [typeCheckBoxes, setTypeCheckBoxes] = useState([

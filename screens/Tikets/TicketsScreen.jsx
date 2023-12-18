@@ -62,7 +62,8 @@ const TicketsScreen = () => {
       </View>
     );
 
-  const formatTickets = (tickets) => {
+
+    const formatTickets = (tickets) => {
     return tickets.map((ticket) => ({
       id: ticket?.id || '',
       address: ticket?.event.address || '',
@@ -79,8 +80,10 @@ const TicketsScreen = () => {
       name: ticket?.event.name || '',
       type: ticket?.type || '',
       price: ticket?.currentPrice || '',
+
+ 
     }));
-  };
+  }
 
   return (
     <SafeAreaView style={{ backgroundColor: '#F6F6F6', height: '100%' }}>

@@ -11,7 +11,7 @@ const useGraphic = (data, {
       x: Math.round(getData(value) / divider) || 0,
       y: Math.round(getData(value) / divider) || 0,
       placement: getPlacement(key),
-      title: getTitle(value)
+      title: getTitle(value, key)
     };
   });
 

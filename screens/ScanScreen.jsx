@@ -30,13 +30,16 @@ class ScanScreen extends PureComponent  {
             buttonPositive: 'Ok',
             buttonNegative: 'Cancel',
           }}
-          onGoogleVisionBarcodesDetected={({ barcodes }) => {
-            console.log(barcodes);
-          }}
+          onGoogleVisionBarcodesDetected={this.barcodeRecognized}
+
         />
       </View>
+      
     );
   }
+  barcodeRecognized = ({ barcodes }) => {
+    barcodes.forEach(barcode => console.warn(barcode.data))
+  };
 }
 
 const styles = StyleSheet.create({

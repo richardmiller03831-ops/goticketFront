@@ -1,23 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View, TouchableOpacity } from 'react-native';
 import AppText from '@Components/AppText';
 import { Wrapper } from '@Components/Wrapper';
-import { ContentSlider } from '@Components/Home/ContentSlider';
 import Person from '@Components/Person';
 import ManageEvent from '@Components/Event/ManageEvent';
 import { SvgXml } from 'react-native-svg';
 import locationIcon from '@Assets/locationIcon.svg';
 import timeIcon from '@Assets/time.svg';
 import dayjs from 'dayjs';
-import { staticFile, event } from '@/server';
+import { event, staticFile } from '@/server';
 import BuyTicket from '@Components/Event/BuyTicket';
 import GlobalLoader from '@Components/GlobalLoader';
 import useUser from '@Hooks/useUser';
-import crash from '@Assets/crashIMG.png';
 import { Like } from '@Components/Like';
 import makeQuery from '@/helpers/makeQuery';
 import useFavorites from '@Hooks/useFavorites';
+import { imagesToSliderData } from '@Components/UI/Card/CardMedia';
+import { ContentSlider } from '@Components/Home/ContentSlider';
 
 const reviewsMocks = [
   {
@@ -59,10 +59,14 @@ const EventInfo = ({ route, ...props }) => {
 
     setEventInfo({
       ...data,
+<<<<<<< HEAD
       demoLinks: data.demoLinks.map((element, index) => ({
         id: index,
         img: staticFile.getStatic(element),
       })),
+=======
+      demoLinks: imagesToSliderData(data.demoLinks),
+>>>>>>> final
       addressShort: data.address.split(',').slice(0, 2).join(' - '),
       timeStart: dayjs(data.startDate).format('MMM DD - H:mm'),
       organizer: `${data.creator.name} ${data.creator.surname}`,
@@ -93,15 +97,21 @@ const EventInfo = ({ route, ...props }) => {
           onPress={toggleLike}
           style={{ marginTop: 20 }}
         />
+<<<<<<< HEAD
         <ContentSlider images={eventInfo.demoLinks || []} />
+=======
+        <ContentSlider images={eventInfo.demoLinks || []} size={'large'} />
+>>>>>>> final
       </View>
       <SafeAreaView>
         <Wrapper style={styles.eventInfo}>
-          <Person
-            status={'Organizer'}
-            name={eventInfo.organizer}
-            avatar={eventInfo.organizerAvatar}
-          />
+          <TouchableOpacity onPress={() => navigation.navigate('OrganizerProfile', { eventId: eventId })}>
+            <Person
+              status={'Organizer'}
+              name={eventInfo.organizer}
+              avatar={eventInfo.organizerAvatar}
+            />
+          </TouchableOpacity>
           <View style={styles.infoContainer}>
             <AppText
               style={[styles.boldText, { marginBottom: 10 }]}
@@ -134,7 +144,7 @@ const EventInfo = ({ route, ...props }) => {
             </View>
           </View>
           <View>
-            {myEvent ? (
+          {myEvent ? (
               <ManageEvent {...eventInfo} />
             ) : eventInfo.finished ? (
               <></>

@@ -60,7 +60,7 @@ export const ParamsContainer = () => {
   };
 
   const onPrimaryCity = () => {
-    alert('Primary city');
+    alert('This is function have"nt in technikal quest');
   };
 
   const onEditPersonalInfo = () => {
