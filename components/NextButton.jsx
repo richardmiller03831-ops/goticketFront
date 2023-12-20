@@ -54,7 +54,7 @@ const styles = ({ colors }) =>
       flexDirection: 'row',
       justifyContent: 'center',
       borderWidth: 1,
-      borderColor: '#E57D00',
+      borderColor: '#9370DB',
       borderBottomWidth: 2,
     },
     continueButtonVariantText: {

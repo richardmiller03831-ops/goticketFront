@@ -105,7 +105,7 @@ const ContentWithSwitchButton = ({ title, text, active, setActive }) => (
 
 const Line = ({ style }) => (
   <View
-    style={[{ backgroundColor: '#DCDCDC', height: 1, width: '100%' }, style]}
+    style={[{ backgroundColor: '#ddcbff', height: 1, width: '100%' }, style]}
   />
 );
 

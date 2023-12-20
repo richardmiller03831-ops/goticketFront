@@ -15,7 +15,7 @@ const PlaceSlider = ({value, onChange}) => {
             <SliderContainer trackMarks={[100, 200, 300, 400]} sliderValue={value}>
                 <Slider
                     animateTransitions
-                    maximumTrackTintColor='#DCDCDC'
+                    maximumTrackTintColor='#ddcbff'
                     maximumValue={400}
                     minimumTrackTintColor='#9370DB'
                     minimumValue={100}

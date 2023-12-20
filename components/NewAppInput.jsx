@@ -41,6 +41,6 @@ const styles = StyleSheet.create({
     height: 64,
     borderWidth: 1,
     borderRadius: 16,
-    borderColor: '#DCDCDC',
+    borderColor: '#ddcbff',
   },
 });

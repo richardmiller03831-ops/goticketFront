@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderWidth: 1,
     borderRadius: 16,
-    borderColor: '#DCDCDC',
+    borderColor: '#ddcbff',
     position: 'relative',
   },
   inputContainer: {

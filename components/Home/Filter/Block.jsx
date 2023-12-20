@@ -27,7 +27,7 @@ const styles = stylization({
     block: {
         paddingVertical: 20,
         borderBottomWidth: 1,
-        borderColor: '#DCDCDC'
+        borderColor: '#ddcbff'
     },
     children: {
         marginTop: 15,

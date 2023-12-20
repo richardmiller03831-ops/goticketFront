@@ -140,7 +140,7 @@ export const TicketCard = ({ item }) => {
         {[StatusName.booked, StatusName.purchased].includes(paymentStatus) ? (
           <>
             <View
-              style={{ height: 1, backgroundColor: '#DCDCDC', width: '100%' }}
+              style={{ height: 1, backgroundColor: '#ddcbff', width: '100%' }}
             ></View>
             <View
               style={{ marginTop: 20, marginLeft: 'auto', marginRight: 'auto' }}

@@ -247,7 +247,7 @@ const style = StyleSheet.create({
   },
   bottomContainer: {
     borderTopWidth: 1,
-    borderColor: '#DCDCDC',
+    borderColor: '#ddcbff',
     marginTop: 24,
   },
 });

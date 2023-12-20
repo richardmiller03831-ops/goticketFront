@@ -174,6 +174,6 @@ const styles = StyleSheet.create({
       justifyContent: "space-between",
       alignItems: "center",
       borderTopWidth: 1,
-      borderTopColor: '#DCDCDC',
+      borderTopColor: '#ddcbff',
   }
 });

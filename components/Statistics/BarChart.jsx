@@ -31,18 +31,18 @@ const BarChart = ({ style }) => {
           dependentAxis
           label="Incomes, $"
           style={{
-            axis: {stroke: "#DCDCDC", strokeWidth: 2},
+            axis: {stroke: "#ddcbff", strokeWidth: 2},
             axisLabel: {fontSize: 12, padding: 30},
-            ticks: {stroke: "#DCDCDC", size: 5, strokeWidth: 2},
+            ticks: {stroke: "#ddcbff", size: 5, strokeWidth: 2},
             tickLabels: {fontSize: 11, padding: 5, stroke: "#999999"}
           }}
         />
         <VictoryAxis
           label="Date"
           style={{
-            axis: {stroke: "#DCDCDC", strokeWidth: 2},
+            axis: {stroke: "#ddcbff", strokeWidth: 2},
             axisLabel: {fontSize: 12, padding: 30},
-            ticks: {stroke: "#DCDCDC", size: 5, strokeWidth: 2},
+            ticks: {stroke: "#ddcbff", size: 5, strokeWidth: 2},
             tickLabels: {fontSize: 11, padding: 5, stroke: "#999999"}
           }}
         />

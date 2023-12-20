@@ -14,7 +14,7 @@ export const ThemeOptions = {
   colors: {
     ...DefaultTheme.colors,
     primary: '#9370DB',
-    primaryLight: 'rgba(255, 145, 0, 0.15)',
+    primaryLight: '#ddcbff',
     text: '#000',
     background: '#FFFFFF'
   },

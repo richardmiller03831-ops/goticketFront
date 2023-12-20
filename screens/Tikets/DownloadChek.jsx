@@ -143,7 +143,7 @@ export const DownloadChek = (props) => {
           style={{
             paddingVertical: 20,
             borderTopWidth: 2,
-            borderColor: '#DCDCDC',
+            borderColor: '#ddcbff',
           }}
         >
           <View
