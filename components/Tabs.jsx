@@ -15,11 +15,11 @@ const renderTabBarC = (props) => (
     <TabBar
       {...props}
       indicatorStyle={{
-        backgroundColor: '#FFDBAA',
+        backgroundColor: '#ddcbff',
         height: '100%',
         borderRadius: 9,
       }}
-      initialLayout={{ backgroundColor: '#FF9100' }}
+      initialLayout={{ backgroundColor: '#9370DB' }}
       tabStyle={{
         minHeight: 32,
         padding: 0,
@@ -28,7 +28,7 @@ const renderTabBarC = (props) => (
       renderLabel={({ route, focused }) => (
         <Text
           style={{
-            color: focused ? '#FF9100' : '#999999',
+            color: focused ? '#9370DB' : '#999999',
           }}
         >
           {route.title}

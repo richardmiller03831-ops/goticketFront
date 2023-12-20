@@ -3,7 +3,7 @@ import {View} from "react-native";
 import AppText from '@Components/AppText';
 import { VictoryPie } from 'victory-native';
 import stylization from '@Helpers/stylization';
-const colors = ['#FF9100', '#FFC575', '#E57D00', '#FBAD43'];
+const colors = ['#9370DB', '#FFC575', '#E57D00', '#FBAD43'];
 
 const PieChart = ({ chartData, style }) => {
   const maxValue = chartData.sort((item, itemNext) => item.x > itemNext.x )[chartData.length - 1];

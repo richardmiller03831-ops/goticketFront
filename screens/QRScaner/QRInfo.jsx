@@ -14,13 +14,13 @@ import { guest } from '@/server';
 
 export const StatusColor = {
   pending: '#BB6BD9',
-  booked: '#FF9100',
+  booked: '#9370DB',
   purchased: '#27AE60',
   declined: '#DC0042',
 };
 export const StatusName = {
   pending: 'pending',
-  booked: '#FF9100booked',
+  booked: '#9370DBbooked',
   purchased: 'purchased',
   declined: 'declined',
 };

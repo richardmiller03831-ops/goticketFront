@@ -107,7 +107,7 @@ export const BuyTickets = () => {
                 </View>
                 <View>
                   <RadioButton
-                    color={'#FF9100'}
+                    color={'#9370DB'}
                     id={ticket.id}
                     selected={ticket.id === selectTicket?.id}
                     onClick={() => onSelectTicket(ticket)}
@@ -153,7 +153,7 @@ const styles = StyleSheet.create({
   },
   textContainer: {
     padding: 16,
-    backgroundColor: '#FFDBAA',
+    backgroundColor: '#ddcbff',
     borderRadius: 15,
   },
   inlineText: {

@@ -45,7 +45,7 @@ const styles = StyleSheet.create({
         backgroundColor: '#FFF'
     },
     containerSelected: {
-        backgroundColor: '#FFDBAA'
+        backgroundColor: '#ddcbff'
     },
     actions: {
         justifyContent: 'flex-start'

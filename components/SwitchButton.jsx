@@ -11,7 +11,7 @@ export const SwitchButton = ({ style }) => {
       style={[{ transform: [{ scaleX: 1.3 }, { scaleY: 1.3 }] }, style]}
       value={isEnabled}
       onValueChange={toggleSwitch}
-      trackColor={{ false: '#f4f3f4', true: '#FFDBAA' }}
+      trackColor={{ false: '#f4f3f4', true: '#ddcbff' }}
       thumbColor={isEnabled ? colors.primary : '#fff'}
     />
   );

@@ -37,7 +37,7 @@ const EventsRoute = (props) => {
                   fontWeight: '800',
                   textTransform: 'uppercase',
                   letterSpacing: 0.5,
-                  color: '#FF9100',
+                  color: '#9370DB',
                 }}
               >
                 buy tickets

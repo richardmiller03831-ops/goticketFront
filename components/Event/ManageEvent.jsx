@@ -50,7 +50,7 @@ const ManageEvent = ({ finished, role, ...eventInfo }) => {
           text={`Guests list: ${eventInfo.guestsCount || '0'}`}
           contentWithRights={
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              {/*<AppText style={{ color: '#FF9100' }}>200+</AppText>*/}
+              {/*<AppText style={{ color: '#9370DB' }}>200+</AppText>*/}
               <SvgXml xml={ArrowRight} style={{ marginLeft: 10 }} />
             </View>
           }

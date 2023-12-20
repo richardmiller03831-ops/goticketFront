@@ -9,13 +9,13 @@ import Card from '@Components/UI/Card/Card';
 
 export const StatusColor = {
   pending: '#BB6BD9',
-  booked: '#FF9100',
+  booked: '#9370DB',
   purchased: '#27AE60',
   declined: '#DC0042',
 };
 export const StatusName = {
   pending: 'pending',
-  booked: '#FF9100booked',
+  booked: '#9370DBbooked',
   purchased: 'purchased',
   declined: 'declined',
 };
@@ -33,7 +33,7 @@ export const TicketButton = ({ toPress, title, svg, color, style }) => (
     <SvgXml xml={svg} />
     <AppText
       style={{
-        color: color || '#FF9100',
+        color: color || '#9370DB',
         textTransform: 'uppercase',
         marginLeft: 11,
       }}

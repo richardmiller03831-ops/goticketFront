@@ -42,7 +42,7 @@ const AddButton = ({ text, onPress, style }) => (
     <AppText
       size={14}
       weight={500}
-      style={{ color: '#FF9100', textTransform: 'uppercase' }}
+      style={{ color: '#9370DB', textTransform: 'uppercase' }}
     >
       {text}
     </AppText>
@@ -641,8 +641,8 @@ const CreateEvent = () => {
               {typeCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
-                    uncheckedCheckBoxColor='#FFDBAA'
-                    checkedCheckBoxColor='#FF9100'
+                    uncheckedCheckBoxColor='#ddcbff'
+                    checkedCheckBoxColor='#9370DB'
                     onClick={() => setActiveType(item.id)}
                     isChecked={item.active}
                   />
@@ -840,8 +840,8 @@ const CreateEvent = () => {
               {requiredOptionsCheckBoxes.map((item) => (
                 <View key={item.id} style={styles.checkBoxContainer}>
                   <CheckBox
-                    checkBoxColor='#FFDBAA'
-                    checkedCheckBoxColor='#FF9100'
+                    checkBoxColor='#ddcbff'
+                    checkedCheckBoxColor='#9370DB'
                     onClick={() => setActiveRequiredOption(item.id)}
                     isChecked={item.active}
                   />

@@ -157,7 +157,7 @@ const ProfileEdit = (props) => {
               <AppText
                 size={14}
                 weight={500}
-                style={{ color: '#FF9100', textTransform: 'uppercase' }}
+                style={{ color: '#9370DB', textTransform: 'uppercase' }}
               >
                 update photo
               </AppText>

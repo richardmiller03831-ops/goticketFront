@@ -23,7 +23,7 @@ const BarChart = ({ style }) => {
         width={350}
       >
         <VictoryBar
-          style={{ data: { fill: '#FF9100' } }}
+          style={{ data: { fill: '#9370DB' } }}
           data={sampleData}
           labels={({ datum }) => `${datum.y}`}
         />

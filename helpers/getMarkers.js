@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 
 const styleRange = {
     borderRadius: 10,
-    backgroundColor: '#FF9100',
+    backgroundColor: '#9370DB',
 }
 
 const getMarkers = ({start, end, onHold, currentDate}) => {
@@ -19,20 +19,20 @@ const getMarkers = ({start, end, onHold, currentDate}) => {
     }
 
     if (onHold) {
-        return {...dateDefault, [start]: { color: "#FFDBAA", startingDay: true, customContainerStyle: styleRange }}
+        return {...dateDefault, [start]: { color: "#ddcbff", startingDay: true, customContainerStyle: styleRange }}
     }
 
     if (!end) {
         return {...dateDefault, [start]: { selected: true, type: 'custom', customContainerStyle: {
                     borderRadius: 10,
-                    backgroundColor: "#FF9100"
+                    backgroundColor: "#9370DB"
                 },
                 customTextStyle: { color: "#000" }}}
     }
 
     let dateRange = {...dateDefault,
-        [start]: {color: "#FF9100", startingDay: true,  customContainerStyle: styleRange},
-        [end]: {color: "#FF9100", endingDay: true, customContainerStyle: styleRange}
+        [start]: {color: "#9370DB", startingDay: true,  customContainerStyle: styleRange},
+        [end]: {color: "#9370DB", endingDay: true, customContainerStyle: styleRange}
     };
 
     let startDate = dayjs(start).startOf('day').add(1, 'days');

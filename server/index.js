@@ -1,5 +1,4 @@
 import axios from 'axios';
-
 import axiosJwt from '@Plugins/axios/axiosJwt';
 import { statistics as statisticsMock } from './mockData';
 import useGraphic from '@Hooks/useGraphic';
@@ -8,7 +7,7 @@ import useQuery from '@Hooks/useQuery';
 import { convertFromCamelCaseToCapitalize } from '@Helpers/converters';
 import Toast from 'react-native-toast-message';
 
-axios.defaults.baseURL = 'https://go-ticket-back.herokuapp.com';
+axios.defaults.baseURL = 'http://209.38.232.172:5000';
 
 const auth = {
   getCode: async (phone) => await axios.post('/auth/send-code', { phone }),

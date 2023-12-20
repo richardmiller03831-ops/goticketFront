@@ -27,6 +27,6 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
     fontWeight: '800',
     lineHeight: 17,
-    color: '#FF9100',
+    color: '#9370DB',
   },
 });

@@ -17,10 +17,10 @@ const PlaceSlider = ({value, onChange}) => {
                     animateTransitions
                     maximumTrackTintColor='#DCDCDC'
                     maximumValue={400}
-                    minimumTrackTintColor='#FF9100'
+                    minimumTrackTintColor='#9370DB'
                     minimumValue={100}
                     step={2}
-                    thumbTintColor='#FF9100'
+                    thumbTintColor='#9370DB'
                     value={[value]}
                     onSlidingComplete={(date) => onChange(date[0])}
                 />

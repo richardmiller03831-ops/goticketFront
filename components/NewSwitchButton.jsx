@@ -13,8 +13,8 @@ export const SwitchButton = ({ style, active, setActive }) => {
       style={[{ transform: [{ scaleX: 1.3 }, { scaleY: 1.3 }] }, style]}
       value={active ?? isEnabled}
       onValueChange={toggleSwitch}
-      trackColor={{ false: '#FFDBAA', true: '#FFDBAA' }}
-      thumbColor={active ?? isEnabled ? '#FF9100' : '#f4f3f4'}
+      trackColor={{ false: '#ddcbff', true: '#ddcbff' }}
+      thumbColor={active ?? isEnabled ? '#9370DB' : '#f4f3f4'}
     />
   );
 };

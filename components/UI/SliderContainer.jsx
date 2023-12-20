@@ -14,7 +14,7 @@ const styleThumb = stylization({
     container: {
         position: 'absolute',
         alignItems: 'center',
-        backgroundColor: '#FF9100',
+        backgroundColor: '#9370DB',
         height: 30,
         borderRadius: 8,
         justifyContent: 'center',
